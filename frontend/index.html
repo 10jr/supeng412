@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!--
+  姓名：【苏鹏】 | 学号：【24002120412】 | 时间：2026-12-09 | 大模型：Trae 大模型
+  功能：项目首页，展示个人信息与项目信息，主体为已完成页面的导航入口，含 canvas 背景动画
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>三级项目 · 首页</title>
+  <link rel="stylesheet" href="css/sp_style.css">
+</head>
+<body>
+  <!-- canvas 背景动画层 -->
+  <canvas id="sp_bgCanvas" class="sp_bgCanvas"></canvas>
+
+  <div class="sp_wrapper">
+    <!-- 信息卡片 -->
+    <header class="sp_card sp_headerCard">
+      <div class="sp_avatar">SP</div>
+      <h1 class="sp_projectName">三级项目 · 全栈 Web 应用</h1>
+      <p class="sp_projectDesc">原生前端 + Node.js/Express + MySQL，课程项目脚手架</p>
+      <div class="sp_meta">
+        <span class="sp_metaItem">姓名：苏鹏</span>
+        <span class="sp_metaItem">学号：24002120412</span>
+        <span class="sp_metaItem">项目类别：自选</span>
+      </div>
+    </header>
+
+    <!-- 页面导航（主体） -->
+    <nav class="sp_card sp_navCard">
+      <h2 class="sp_navTitle">页面导航</h2>
+      <ul class="sp_navList" id="sp_navList">
+        <li><a href="index.html" class="sp_navLink sp_navLinkActive">首页</a></li>
+        <!-- 后续新增 HTML 页面在此追加超链接（文件名含 detail 的页面除外） -->
+      </ul>
+    </nav>
+
+    <footer class="sp_footer">© 2026 苏鹏 · 24002120412</footer>
+  </div>
+
+  <script src="js/sp_canvas.js"></script>
+  <script>
+    // 前端约定：服务器返回的数据输出到浏览器控制台
+    fetch('/api/health')
+      .then(function (sp_res) { return sp_res.json(); })
+      .then(function (sp_data) { console.log('健康检查返回：', sp_data); })
+      .catch(function (sp_err) { console.error('健康检查请求失败：', sp_err); });
+  </script>
+</body>
+</html>

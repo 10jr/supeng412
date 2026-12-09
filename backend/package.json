@@ -1,0 +1,17 @@
+{
+  "name": "sp-backend",
+  "version": "1.0.0",
+  "description": "三级项目后端 - Node.js + Express + MySQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "苏鹏 24002120412",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "mysql2": "^3.11.0"
+  }
+}
