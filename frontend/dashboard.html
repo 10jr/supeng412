@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!--
+  姓名：【苏鹏】 | 学号：【24002120412】 | 时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash
+  功能：数据仪表盘，展示数据概览卡片与原生 Canvas 绘制的柱状图 / 饼图 / 折线图，数据来自 /api/admin/stats
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/sp_boot.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据仪表盘 - 后台管理</title>
+  <link rel="stylesheet" href="css/sp_admin.css">
+</head>
+<body>
+
+  <div class="sp_adminWrap">
+    <div class="sp_adminHeader">
+      <div class="sp_adminTitle">数据仪表盘<span>高德地图项目运营数据</span></div>
+      <div class="sp_adminHeaderRight">
+        <a href="admin.html">后台管理</a>
+        <a href="index.html">返回前台</a>
+      </div>
+    </div>
+
+    <div class="sp_adminBody">
+      <!-- 数字概览卡片 -->
+      <div class="sp_cards" id="sp_cards">
+        <div class="sp_card">
+          <div class="sp_cardLabel">科技新闻</div>
+          <div class="sp_cardValue" id="sp_cardNews">-<small>条</small></div>
+        </div>
+        <div class="sp_card">
+          <div class="sp_cardLabel">图文内容</div>
+          <div class="sp_cardValue" id="sp_cardGallery">-<small>条</small></div>
+        </div>
+        <div class="sp_card">
+          <div class="sp_cardLabel">地点信息</div>
+          <div class="sp_cardValue" id="sp_cardPoi">-<small>个</small></div>
+        </div>
+        <div class="sp_card">
+          <div class="sp_cardLabel">地点分类</div>
+          <div class="sp_cardValue" id="sp_cardCate">-<small>类</small></div>
+        </div>
+      </div>
+
+      <!-- 图表区 -->
+      <div class="sp_charts">
+        <div class="sp_chartCard">
+          <h3>各分类地点数量（柱状图）</h3>
+          <canvas id="sp_barChart"></canvas>
+        </div>
+        <div class="sp_chartCard">
+          <h3>内容类型占比（饼图）</h3>
+          <canvas id="sp_pieChart"></canvas>
+        </div>
+        <div class="sp_chartCard sp_chartFull">
+          <h3>近 7 天新增内容（折线图）</h3>
+          <canvas id="sp_lineChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/sp_dashboard.js"></script>
+</body>
+</html>

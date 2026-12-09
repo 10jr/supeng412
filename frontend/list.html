@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!--
+  姓名：【苏鹏】 | 学号：【24002120412】 | 时间：2026-12-09 | 大模型：Trae 大模型
+  功能：高德地图移动端 - 探索列表页（分类 + 横滑卡片 + 列表 + 底部导航）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/sp_boot.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>高德地图 - 探索</title>
+  <link rel="stylesheet" href="css/sp_gaode.css">
+</head>
+<body>
+  <div class="sp_app">
+    <!-- 搜索栏（可输入关键词，跳转搜索结果页） -->
+    <form class="sp_searchbar" onsubmit="return sp_goSearch(event)">
+      <span class="sp_sb_city">大连 ▾</span>
+      <input type="text" id="sp_listKeyword" placeholder="在附近搜索">
+      <span style="cursor:pointer;" onclick="sp_goSearch(event)">搜索</span>
+    </form>
+
+    <!-- 分类图标 -->
+    <div class="sp_list_cats">
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#ff7a00">🍜</div><span class="sp_icon_label">美食</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#1890ff">🏨</div><span class="sp_icon_label">酒店</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#52c41a">🏞️</div><span class="sp_icon_label">旅游</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#13c2c2">🅿️</div><span class="sp_icon_label">停车</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#faad14">⛽</div><span class="sp_icon_label">加油</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#2B6CFF">🏦</div><span class="sp_icon_label">银行</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#722ed1">🎬</div><span class="sp_icon_label">电影</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#eb2f96">💄</div><span class="sp_icon_label">丽人</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#13c2c2">🏥</div><span class="sp_icon_label">医院</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#8c8c8c">⋯</div><span class="sp_icon_label">全部分类</span></div>
+    </div>
+
+    <!-- 探索城市绿洲 -->
+    <div class="sp_section_title">探索城市绿洲</div>
+    <div class="sp_hscroll">
+      <a class="sp_card_img" href="detail.html?id=1">
+        <img src="https://picsum.photos/seed/gaode-oasis1/300/220" alt="">
+        <div class="sp_ci_body"><div class="sp_ci_title">低碳公园</div><div class="sp_ci_desc">城市中的绿色氧吧</div><div class="sp_ci_dist">距您 3.2公里</div></div>
+      </a>
+      <a class="sp_card_img" href="detail.html?id=2">
+        <img src="https://picsum.photos/seed/gaode-oasis2/300/220" alt="">
+        <div class="sp_ci_body"><div class="sp_ci_title">西城生态旅游区</div><div class="sp_ci_desc">徒步观景好去处</div><div class="sp_ci_dist">距您 5.8公里</div></div>
+      </a>
+      <a class="sp_card_img" href="detail.html?id=3">
+        <img src="https://picsum.photos/seed/gaode-oasis3/300/220" alt="">
+        <div class="sp_ci_body"><div class="sp_ci_title">滨海木栈道</div><div class="sp_ci_desc">吹海风看日落</div><div class="sp_ci_dist">距您 1.5公里</div></div>
+      </a>
+    </div>
+
+    <!-- 解锁风格灵感 -->
+    <div class="sp_section_title">解锁风格灵感</div>
+    <div class="sp_hscroll">
+      <a class="sp_card_img" href="detail.html?id=4">
+        <img src="https://picsum.photos/seed/gaode-style1/300/220" alt="">
+        <div class="sp_ci_body"><div class="sp_ci_title">文艺咖啡馆</div><div class="sp_ci_desc">打卡拍照圣地</div><div class="sp_ci_dist">距您 2.1公里</div></div>
+      </a>
+      <a class="sp_card_img" href="detail.html?id=5">
+        <img src="https://picsum.photos/seed/gaode-style2/300/220" alt="">
+        <div class="sp_ci_body"><div class="sp_ci_title">复古市集</div><div class="sp_ci_desc">周末淘货天堂</div><div class="sp_ci_dist">距您 4.0公里</div></div>
+      </a>
+      <a class="sp_card_img" href="detail.html?id=6">
+        <img src="https://picsum.photos/seed/gaode-style3/300/220" alt="">
+        <div class="sp_ci_body"><div class="sp_ci_title">独立书店</div><div class="sp_ci_desc">安静阅读时光</div><div class="sp_ci_dist">距您 2.7公里</div></div>
+      </a>
+    </div>
+
+    <!-- 底部导航 -->
+    <nav class="sp_tabbar">
+      <a href="index.html" class="sp_tab"><span class="sp_tab_icon">🏠</span>首页</a>
+      <a href="list.html" class="sp_tab sp_tab_active"><span class="sp_tab_icon">🧭</span>探索</a>
+      <a href="ai.html" class="sp_tab sp_tab_ai"><span class="sp_tab_icon">🤖</span>AI</a>
+      <a href="taxi.html" class="sp_tab"><span class="sp_tab_icon">🚕</span>打车</a>
+      <a href="profile.html" class="sp_tab"><span class="sp_tab_icon">👤</span>我的</a>
+    </nav>
+  </div>
+
+  <script>
+    /* 探索页搜索：输入关键词后跳转搜索结果页 */
+    function sp_goSearch(sp_event) {
+      if (sp_event) sp_event.preventDefault();
+      var sp_kw = document.getElementById('sp_listKeyword').value.trim();
+      window.location.href = 'search.html' + (sp_kw ? ('?keyword=' + encodeURIComponent(sp_kw)) : '');
+      return false;
+    }
+  </script>
+</body>
+</html>

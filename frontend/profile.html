@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!--
+  姓名：【苏鹏】 | 学号：【24002120412】 | 时间：2026-12-09 | 大模型：Trae 大模型
+  功能：高德地图移动端 - 个人中心（我的）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/sp_boot.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>高德地图 - 我的</title>
+  <link rel="stylesheet" href="css/sp_gaode.css">
+</head>
+<body>
+  <div class="sp_app">
+    <!-- 用户信息 -->
+    <div class="sp_profile_top">
+      <img src="https://picsum.photos/seed/avatar-me/120/120" alt="头像">
+      <div>
+        <div class="sp_pf_name">河道在九寨沟</div>
+        <div class="sp_pf_tag">加入达人享专属权益 ›</div>
+      </div>
+      <div class="sp_pf_icons"><span>💬</span><span>✚</span><span>⚙</span></div>
+    </div>
+
+    <!-- 足迹卡片 -->
+    <div class="sp_footprint">
+      <div class="sp_fp_title">以梦为马</div>
+      <div class="sp_fp_sub">星河烟火皆在脚下</div>
+      <div class="sp_fp_enter">进入足迹 ›</div>
+    </div>
+
+    <!-- 个性化导航 -->
+    <div class="sp_profile_grid">
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#ff7a00">🔥</div><span class="sp_icon_label">热门IP</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#722ed1">🎙️</div><span class="sp_icon_label">语音包</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#1890ff">🚗</div><span class="sp_icon_label">车标</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#faad14">👑</div><span class="sp_icon_label">VIP</span></div>
+    </div>
+
+    <!-- 功能图标两行 -->
+    <div class="sp_profile_grid" style="margin-top:0;">
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#2B6CFF">📋</div><span class="sp_icon_label">订单</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#faad14">⭐</div><span class="sp_icon_label">收藏</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#52c41a">✍</div><span class="sp_icon_label">待评价</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#13c2c2">💳</div><span class="sp_icon_label">钱包卡券</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#ff7a00">💰</div><span class="sp_icon_label">借钱</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#1890ff">🛠️</div><span class="sp_icon_label">车辆服务</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#52c41a">🏃</div><span class="sp_icon_label">高德运动</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#eb2f96">👨‍👩‍👧</div><span class="sp_icon_label">家人地图</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#722ed1">🏪</div><span class="sp_icon_label">店铺入驻</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#8c8c8c">🤝</div><span class="sp_icon_label">地图共建</span></div>
+    </div>
+
+    <!-- 达人任务 -->
+    <div class="sp_task_card">
+      <div>
+        <div class="sp_tk_title">达人成长任务</div>
+        <div class="sp_tk_grow">发布笔记 · 互动涨粉 · 升级赢权益</div>
+      </div>
+      <button class="sp_tk_btn">去成长 ›</button>
+    </div>
+
+    <div class="sp_task_card" style="flex-direction:column;align-items:flex-start;">
+      <div class="sp_tk_title">好友动态</div>
+      <div style="font-size:12px;color:#999;margin-top:6px;">查看好友最近的出行与打卡动态 ›</div>
+    </div>
+
+    <div style="text-align:center;padding:14px;font-size:12px;color:#aaa;">
+      <a href="login.html">退出登录</a>
+    </div>
+
+    <!-- 底部导航 -->
+    <nav class="sp_tabbar">
+      <a href="index.html" class="sp_tab"><span class="sp_tab_icon">🏠</span>首页</a>
+      <a href="list.html" class="sp_tab"><span class="sp_tab_icon">🧭</span>探索</a>
+      <a href="ai.html" class="sp_tab sp_tab_ai"><span class="sp_tab_icon">🤖</span>AI</a>
+      <a href="taxi.html" class="sp_tab"><span class="sp_tab_icon">🚕</span>打车</a>
+      <a href="profile.html" class="sp_tab sp_tab_active"><span class="sp_tab_icon">👤</span>我的</a>
+    </nav>
+  </div>
+</body>
+</html>

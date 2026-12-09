@@ -1,0 +1,119 @@
+/*
+  姓名：【苏鹏】 | 学号：【24002120412】 | 时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash
+  功能：后台管理页与仪表盘公共样式（sp_ 前缀命名）
+*/
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+  background: #f2f4f8;
+  color: #333;
+}
+
+/* ===== 登录页 ===== */
+.sp_loginWrap {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #1b4bd8, #4f8bff);
+  padding: 20px;
+}
+.sp_loginCard {
+  width: 100%; max-width: 360px; background: #fff; border-radius: 16px;
+  padding: 30px 26px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+.sp_loginTitle { font-size: 20px; font-weight: 700; text-align: center; margin-bottom: 6px; }
+.sp_loginSub { font-size: 12px; color: #999; text-align: center; margin-bottom: 22px; }
+.sp_formItem { margin-bottom: 14px; }
+.sp_formItem label { display: block; font-size: 12px; color: #666; margin-bottom: 6px; }
+.sp_input, .sp_textarea, .sp_select {
+  width: 100%; border: 1px solid #dfe4ec; border-radius: 8px;
+  padding: 10px 12px; font-size: 13px; outline: none; background: #fafbfd;
+  font-family: inherit;
+}
+.sp_input:focus, .sp_textarea:focus, .sp_select:focus { border-color: #2b6cff; background: #fff; }
+.sp_textarea { min-height: 68px; resize: vertical; }
+.sp_btn {
+  border: none; border-radius: 8px; padding: 10px 16px; font-size: 13px;
+  cursor: pointer; background: #2b6cff; color: #fff; font-family: inherit;
+}
+.sp_btn:hover { opacity: 0.92; }
+.sp_btnGhost { background: #fff; color: #2b6cff; border: 1px solid #2b6cff; }
+.sp_btnDanger { background: #ff4d4f; }
+.sp_btnBlock { width: 100%; padding: 12px; font-size: 14px; }
+.sp_loginTip { font-size: 12px; color: #999; text-align: center; margin-top: 14px; }
+.sp_msg { font-size: 12px; min-height: 18px; margin: 8px 0; color: #ff4d4f; }
+
+/* ===== 后台框架 ===== */
+.sp_adminWrap { min-height: 100vh; }
+.sp_adminHeader {
+  background: #fff; padding: 14px 18px; display: flex; align-items: center;
+  justify-content: space-between; box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+  position: sticky; top: 0; z-index: 10;
+}
+.sp_adminTitle { font-size: 16px; font-weight: 700; }
+.sp_adminTitle span { font-size: 12px; color: #999; font-weight: 400; margin-left: 8px; }
+.sp_adminHeaderRight { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.sp_adminHeaderRight a { color: #2b6cff; text-decoration: none; }
+
+.sp_adminBody { padding: 16px; max-width: 1180px; margin: 0 auto; }
+
+/* 选项卡 */
+.sp_tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.sp_tabs span {
+  padding: 8px 16px; background: #fff; border-radius: 20px; font-size: 13px;
+  color: #666; cursor: pointer; border: 1px solid #e6eaf2;
+}
+.sp_tabs span.sp_active { background: #2b6cff; color: #fff; border-color: #2b6cff; }
+
+/* 工具栏 */
+.sp_toolbar { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+.sp_toolbar .sp_input { max-width: 240px; }
+.sp_toolbarGrow { flex: 1; }
+
+/* 表格 */
+.sp_tableCard { background: #fff; border-radius: 12px; overflow: auto; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); }
+.sp_table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px; }
+.sp_table th, .sp_table td { padding: 11px 12px; text-align: left; border-bottom: 1px solid #f0f2f6; }
+.sp_table th { background: #f7f9fc; color: #666; font-weight: 600; font-size: 12px; white-space: nowrap; }
+.sp_table tbody tr:hover { background: #f9fbff; }
+.sp_table td { color: #444; max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sp_table .sp_op a { color: #2b6cff; margin-right: 10px; cursor: pointer; text-decoration: none; font-size: 12px; }
+.sp_table .sp_op a.sp_del { color: #ff4d4f; }
+.sp_empty { padding: 40px; text-align: center; color: #999; font-size: 13px; }
+
+/* 分页 */
+.sp_pager { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 12px 4px; font-size: 12px; color: #666; }
+
+/* 弹窗 */
+.sp_mask {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 100;
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.sp_mask.sp_hide { display: none; }
+.sp_modal {
+  background: #fff; border-radius: 14px; width: 100%; max-width: 460px;
+  max-height: 88vh; overflow: auto; padding: 20px;
+}
+.sp_modalTitle { font-size: 15px; font-weight: 700; margin-bottom: 16px; }
+.sp_modalFoot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+/* ===== 仪表盘 ===== */
+.sp_cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+.sp_card {
+  background: #fff; border-radius: 14px; padding: 18px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+.sp_cardLabel { font-size: 12px; color: #888; }
+.sp_cardValue { font-size: 26px; font-weight: 700; color: #1b4bd8; margin-top: 8px; }
+.sp_cardValue small { font-size: 12px; color: #aaa; font-weight: 400; margin-left: 4px; }
+
+.sp_charts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.sp_chartCard { background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); }
+.sp_chartCard h3 { font-size: 13px; color: #555; margin-bottom: 10px; font-weight: 600; }
+.sp_chartCard canvas { width: 100%; height: 220px; display: block; }
+.sp_chartFull { grid-column: 1 / -1; }
+
+@media (max-width: 860px) {
+  .sp_cards { grid-template-columns: repeat(2, 1fr); }
+  .sp_charts { grid-template-columns: 1fr; }
+  .sp_adminBody { padding: 12px; }
+}

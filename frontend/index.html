@@ -1,51 +1,158 @@
 <!DOCTYPE html>
 <!--
   姓名：【苏鹏】 | 学号：【24002120412】 | 时间：2026-12-09 | 大模型：Trae 大模型
-  功能：项目首页，展示个人信息与项目信息，主体为已完成页面的导航入口，含 canvas 背景动画
+  功能：高德地图移动端 - 首页（地图底图 + 搜索栏 + 功能图标 + 底部导航）
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>三级项目 · 首页</title>
-  <link rel="stylesheet" href="css/sp_style.css">
+  <script src="js/sp_boot.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>高德地图 - 首页</title>
+  <link rel="stylesheet" href="css/sp_gaode.css">
 </head>
 <body>
-  <!-- canvas 背景动画层 -->
-  <canvas id="sp_bgCanvas" class="sp_bgCanvas"></canvas>
+  <div class="sp_app">
+    <!-- 地图区（高德地图真实渲染） -->
+    <div class="sp_index_map">
+      <div id="sp_indexMap" class="sp_map_canvas"></div>
+      <div class="sp_map_layer"><span>⇲</span><span>⇅</span></div>
+      <div class="sp_map_loc" id="sp_mapLocBtn">⌖</div>
+      <div class="sp_map_scale" id="sp_mapScale">高德地图</div>
+    </div>
 
-  <div class="sp_wrapper">
-    <!-- 信息卡片 -->
-    <header class="sp_card sp_headerCard">
-      <div class="sp_avatar">SP</div>
-      <h1 class="sp_projectName">三级项目 · 全栈 Web 应用</h1>
-      <p class="sp_projectDesc">原生前端 + Node.js/Express + MySQL，课程项目脚手架</p>
-      <div class="sp_meta">
-        <span class="sp_metaItem">姓名：苏鹏</span>
-        <span class="sp_metaItem">学号：24002120412</span>
-        <span class="sp_metaItem">项目类别：自选</span>
+    <!-- 搜索栏（可输入关键词，跳转搜索结果页） -->
+    <form class="sp_searchbar" onsubmit="return sp_goSearch(event)">
+      <span class="sp_sb_icon">🔍</span>
+      <span class="sp_sb_city">大连</span>
+      <input type="text" id="sp_indexKeyword" placeholder="搜索地点、公交、地铁">
+      <span style="cursor:pointer;" onclick="sp_goSearch(event)">搜索</span>
+    </form>
+
+    <!-- 功能图标（两行 10 个） -->
+    <div class="sp_icon_grid">
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#52c41a">🚌</div><span class="sp_icon_label">公交地铁</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#1890ff">📡</div><span class="sp_icon_label">实时公交</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#52c41a">🚴</div><span class="sp_icon_label">骑行</span></div>
+      <div class="sp_icon_item" onclick="location.href='taxi.html'"><div class="sp_icon_circle" style="background:#2B6CFF">🚕</div><span class="sp_icon_label">打车</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#ff7a00">🏨</div><span class="sp_icon_label">订酒店</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#13c2c2">🚆</div><span class="sp_icon_label">火车票机票</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#52c41a">🚗</div><span class="sp_icon_label">顺风车</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#faad14">🏆</div><span class="sp_icon_label">高德扫街榜</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#722ed1">🧑‍✈️</div><span class="sp_icon_label">代驾</span></div>
+      <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#8c8c8c">⊞</div><span class="sp_icon_label">更多工具</span></div>
+    </div>
+
+    <!-- 推荐卡片 -->
+    <a class="sp_index_rec" href="detail.html?id=1">
+      <img src="https://picsum.photos/seed/gaode-rec1/200/200" alt="推荐">
+      <div class="sp_rec_body">
+        <div class="sp_rec_title">七贤岭森林公园</div>
+        <div class="sp_rec_desc">5.0超赞 · 海边木栈道 · 免费</div>
       </div>
-    </header>
+    </a>
 
-    <!-- 页面导航（主体） -->
-    <nav class="sp_card sp_navCard">
-      <h2 class="sp_navTitle">页面导航</h2>
-      <ul class="sp_navList" id="sp_navList">
-        <li><a href="index.html" class="sp_navLink sp_navLinkActive">首页</a></li>
-        <!-- 后续新增 HTML 页面在此追加超链接（文件名含 detail 的页面除外） -->
-      </ul>
+    <!-- 更多页面入口（按规范：新建页面均在首页提供超链接入口） -->
+    <div class="sp_more_links">
+      <a href="login.html">登录/注册</a>
+      <a href="search.html">搜索结果</a>
+      <a href="database.html">数据库连接测试</a>
+      <a href="news.html">科技新闻列表</a>
+      <a href="gallery.html">图文列表</a>
+      <a href="admin.html">后台管理</a>
+      <a href="dashboard.html">数据仪表盘</a>
+    </div>
+
+    <!-- 底部导航（互通） -->
+    <nav class="sp_tabbar">
+      <a href="index.html" class="sp_tab sp_tab_active"><span class="sp_tab_icon">🏠</span>首页</a>
+      <a href="list.html" class="sp_tab"><span class="sp_tab_icon">🧭</span>探索</a>
+      <a href="ai.html" class="sp_tab sp_tab_ai"><span class="sp_tab_icon">🤖</span>AI</a>
+      <a href="taxi.html" class="sp_tab"><span class="sp_tab_icon">🚕</span>打车</a>
+      <a href="profile.html" class="sp_tab"><span class="sp_tab_icon">👤</span>我的</a>
     </nav>
-
-    <footer class="sp_footer">© 2026 苏鹏 · 24002120412</footer>
   </div>
 
-  <script src="js/sp_canvas.js"></script>
+  <script src="js/config.js"></script>
   <script>
-    // 前端约定：服务器返回的数据输出到浏览器控制台
-    fetch('/api/health')
-      .then(function (sp_res) { return sp_res.json(); })
-      .then(function (sp_data) { console.log('健康检查返回：', sp_data); })
-      .catch(function (sp_err) { console.error('健康检查请求失败：', sp_err); });
+    /* 初始化首页地图：默认显示大连市中心，并自动进行浏览器真实定位 */
+    function sp_initIndexMap(sp_AMap) {
+      var sp_default = [121.6186, 38.9160]; /* 默认中心：大连市中山区青泥洼桥 */
+      var sp_map = new sp_AMap.Map('sp_indexMap', {
+        zoom: 15,
+        center: sp_default,
+        viewMode: '2D',
+        resizeEnable: true
+      });
+      var sp_marker = null;
+
+      /* 设置/更新地图标注 */
+      function sp_setMarker(sp_pos, sp_title) {
+        if (sp_marker) {
+          sp_map.remove(sp_marker);
+        }
+        sp_marker = new sp_AMap.Marker({
+          position: sp_pos,
+          title: sp_title,
+          label: {
+            content: '<div class="sp_map_marker_label">' + sp_title + '</div>',
+            direction: 'top'
+          }
+        });
+        sp_marker.setMap(sp_map);
+      }
+
+      sp_setMarker(sp_default, '大连市中山区');
+
+      /* 浏览器真实定位（需允许定位权限） */
+      var sp_geo = new sp_AMap.Geolocation({
+        enableHighAccuracy: true,
+        timeout: 8000,
+        zoomToAccuracy: true
+      });
+      sp_map.addControl(sp_geo);
+
+      function sp_locate() {
+        sp_geo.getCurrentPosition(function (sp_status, sp_result) {
+          var sp_scale = document.getElementById('sp_mapScale');
+          if (sp_status === 'complete' && sp_result.position) {
+            var sp_pos = [sp_result.position.lng, sp_result.position.lat];
+            var sp_addr = sp_result.formattedAddress
+              || (sp_result.addressComponent && sp_result.addressComponent.district)
+              || '当前位置';
+            sp_setMarker(sp_pos, sp_addr);
+            sp_map.setZoomAndCenter(16, sp_pos);
+            sp_scale.textContent = '已定位 · 缩放 ' + sp_map.getZoom();
+            console.log('定位成功：', sp_result);
+          } else {
+            sp_scale.textContent = '定位失败，已显示默认位置';
+            console.error('定位失败：', sp_status, sp_result);
+          }
+        });
+      }
+
+      /* 页面打开后自动定位一次 */
+      sp_locate();
+
+      /* 定位按钮：重新定位到当前位置 */
+      document.getElementById('sp_mapLocBtn').onclick = sp_locate;
+
+      /* 比例尺文字随缩放更新 */
+      sp_map.on('zoomend', function () {
+        document.getElementById('sp_mapScale').textContent = '高德地图  缩放 ' + sp_map.getZoom();
+      });
+      document.getElementById('sp_mapScale').textContent = '高德地图  缩放 ' + sp_map.getZoom();
+    }
+
+    sp_onAMapReady(sp_initIndexMap);
+
+    /* 首页搜索：输入关键词后跳转搜索结果页 */
+    function sp_goSearch(sp_event) {
+      if (sp_event) sp_event.preventDefault();
+      var sp_kw = document.getElementById('sp_indexKeyword').value.trim();
+      window.location.href = 'search.html' + (sp_kw ? ('?keyword=' + encodeURIComponent(sp_kw)) : '');
+      return false;
+    }
   </script>
 </body>
 </html>

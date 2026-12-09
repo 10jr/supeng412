@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<!--
+  姓名：【苏鹏】 | 学号：【24002120412】 | 时间：2026-12-09 | 大模型：Trae 大模型
+  功能：高德地图移动端 - 地点详情页（用户栏 + 大图 + 评分 + 正文 + 操作栏）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/sp_boot.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>高德地图 - 地点详情</title>
+  <link rel="stylesheet" href="css/sp_gaode.css">
+</head>
+<body>
+  <div class="sp_app">
+    <!-- 顶部用户栏 -->
+    <div class="sp_detail_head">
+      <a class="sp_back" href="javascript:history.back()">‹</a>
+      <img src="https://picsum.photos/seed/avatar-author/80/80" alt="头像">
+      <div>
+        <div class="sp_dh_name">水木清华</div>
+        <div class="sp_dh_sub">Lv.7 高德达人 · 近期互动热门博主</div>
+      </div>
+      <button class="sp_follow">+ 关注</button>
+    </div>
+
+    <!-- 大图 -->
+    <img class="sp_detail_cover" id="sp_detailCover" src="https://picsum.photos/seed/gaode-detail-cover/800/460" alt="地点图片">
+
+    <!-- 评分 -->
+    <div class="sp_detail_rating">
+      <span class="sp_stars">★★★★★</span>
+      <span class="sp_score" id="sp_detailScore">5.0</span>
+      <span class="sp_score_label">超赞 · 导航后评价 · 现场拍摄</span>
+      <span class="sp_rate_tags">设施5 景色5 交通5</span>
+    </div>
+
+    <!-- 地点信息（由 URL 参数渲染） -->
+    <div class="sp_detail_info">
+      <h1 class="sp_detail_title" id="sp_detailTitle">七贤岭森林公园</h1>
+      <div class="sp_detail_meta">📍 <span id="sp_detailAddr">大连市甘井子区</span></div>
+      <div class="sp_detail_meta">📞 <span id="sp_detailTel">暂无电话</span></div>
+      <div class="sp_detail_meta">🏷 <span id="sp_detailType">风景名胜</span></div>
+    </div>
+
+    <!-- 位置地图 -->
+    <div id="sp_detailMap" class="sp_detail_map"></div>
+
+    <!-- 正文 -->
+    <div class="sp_detail_body">
+      <p>七贤岭森林公园位于大连市高新区，是一座依山傍海的城市森林公园。园内植被茂密，建有蜿蜒的木栈道和观景平台，是市民休闲徒步、亲近自然的好去处。</p>
+      <p>沿着木栈道一路向上，可远眺黄海，海天一色的景色令人心旷神怡。公园免费开放，适合家庭出游、朋友结伴，也是摄影爱好者捕捉山海风光的绝佳地点。</p>
+      <p>建议游玩时间 1-2 小时，穿舒适的运动鞋，做好防晒。下山后可步行至附近的滨海路继续游览。</p>
+    </div>
+
+    <div style="padding:10px 14px;font-size:11px;color:#bbb;">继续滑动可浏览下一篇笔记内容</div>
+
+    <!-- 底部操作栏 -->
+    <div class="sp_detail_actions">
+      <div class="sp_da_item">↗<span>分享</span></div>
+      <div class="sp_da_item">💬<span>评论</span></div>
+      <div class="sp_da_item">👍<span>11</span></div>
+      <div class="sp_da_item">⭐<span>6</span></div>
+    </div>
+
+    <!-- 底部导航（互通） -->
+    <nav class="sp_tabbar" style="bottom:48px;">
+      <a href="index.html" class="sp_tab"><span class="sp_tab_icon">🏠</span>首页</a>
+      <a href="list.html" class="sp_tab"><span class="sp_tab_icon">🧭</span>探索</a>
+      <a href="ai.html" class="sp_tab sp_tab_ai"><span class="sp_tab_icon">🤖</span>AI</a>
+      <a href="taxi.html" class="sp_tab"><span class="sp_tab_icon">🚕</span>打车</a>
+      <a href="profile.html" class="sp_tab"><span class="sp_tab_icon">👤</span>我的</a>
+    </nav>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script>
+    /* 读取 URL 查询参数 */
+    function sp_getParam(sp_name) {
+      var sp_search = window.location.search.substring(1).split('&');
+      for (var sp_i = 0; sp_i < sp_search.length; sp_i++) {
+        var sp_pair = sp_search[sp_i].split('=');
+        if (decodeURIComponent(sp_pair[0]) === sp_name) {
+          return decodeURIComponent(sp_pair[1] || '');
+        }
+      }
+      return '';
+    }
+
+    /* 用搜索结果传入的参数渲染详情 */
+    var sp_name = sp_getParam('name');
+    var sp_addr = sp_getParam('addr');
+    var sp_tel = sp_getParam('tel');
+    var sp_type = sp_getParam('type');
+    var sp_photo = sp_getParam('photo');
+    var sp_rating = sp_getParam('rating');
+    var sp_lng = parseFloat(sp_getParam('lng'));
+    var sp_lat = parseFloat(sp_getParam('lat'));
+
+    if (sp_name) {
+      document.title = '高德地图 - ' + sp_name;
+      document.getElementById('sp_detailTitle').textContent = sp_name;
+      document.getElementById('sp_detailCover').alt = sp_name;
+      document.getElementById('sp_detailCover').src = sp_photo
+        || ('https://picsum.photos/seed/' + encodeURIComponent(sp_name) + '/800/460');
+    }
+    if (sp_addr) document.getElementById('sp_detailAddr').textContent = sp_addr;
+    if (sp_tel) document.getElementById('sp_detailTel').textContent = sp_tel;
+    if (sp_type) document.getElementById('sp_detailType').textContent = sp_type;
+    if (sp_rating) document.getElementById('sp_detailScore').textContent = sp_rating;
+
+    /* 位置地图：有经纬度则定位到该地点，否则回落大连市中心 */
+    sp_onAMapReady(function (sp_AMap) {
+      var sp_hasPos = sp_lng && sp_lat;
+      var sp_center = sp_hasPos ? [sp_lng, sp_lat] : [121.6186, 38.9160];
+      var sp_map = new sp_AMap.Map('sp_detailMap', {
+        zoom: sp_hasPos ? 16 : 13,
+        center: sp_center,
+        viewMode: '2D',
+        resizeEnable: true
+      });
+      new sp_AMap.Marker({
+        position: sp_center,
+        title: sp_name || '地点'
+      }).setMap(sp_map);
+    });
+  </script>
+</body>
+</html>

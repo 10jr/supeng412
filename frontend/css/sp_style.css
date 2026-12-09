@@ -175,3 +175,213 @@ html, body {
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   }
 }
+
+/* ===== 科技新闻列表页 ===== */
+.sp_newsBack {
+  display: inline-block !important;
+  margin-top: 18px;
+  padding: 8px 18px !important;
+  font-size: 13px !important;
+}
+
+/* 接口地址展示条 */
+.sp_newsApiBar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px 22px;
+}
+.sp_newsApiLabel {
+  font-size: 13px;
+  color: rgba(240, 240, 245, 0.7);
+}
+.sp_newsApiUrl {
+  font-size: 14px;
+  font-family: "Consolas", "Courier New", monospace;
+  color: #8fd3f4;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(143, 211, 244, 0.3);
+  word-break: break-all;
+}
+
+/* 新闻列表卡片 */
+.sp_newsListCard {
+  padding: 28px;
+}
+.sp_newsList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sp_newsItem {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.25s ease;
+}
+.sp_newsItem:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(161, 140, 209, 0.5);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.25);
+}
+.sp_newsTitle {
+  font-size: 17px;
+  font-weight: 600;
+  color: #f0f0f5;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+.sp_newsSummary {
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(240, 240, 245, 0.7);
+  margin-bottom: 12px;
+}
+.sp_newsMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12px;
+  color: rgba(240, 240, 245, 0.5);
+}
+.sp_newsSource {
+  color: #a18cd1;
+}
+.sp_newsTime {
+  color: #8fd3f4;
+}
+.sp_newsLoading,
+.sp_newsEmpty {
+  text-align: center;
+  padding: 30px 0;
+  font-size: 14px;
+  color: rgba(240, 240, 245, 0.55);
+}
+
+@media (max-width: 600px) {
+  .sp_newsApiBar {
+    padding: 14px 16px;
+  }
+  .sp_newsItem {
+    padding: 14px 16px;
+  }
+  .sp_newsTitle {
+    font-size: 15px;
+  }
+}
+
+/* ===== 图文列表页 ===== */
+.sp_galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+.sp_galleryCard {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+.sp_galleryCard:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(161, 140, 209, 0.5);
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+}
+/* 图片容器：固定 3:2 比例，自带背景色，图片加载失败时显示占位色块 */
+.sp_galleryImgBox {
+  position: relative;
+  width: 100%;
+  padding-top: 66.66%; /* 3:2 比例 */
+  background: linear-gradient(135deg, #3a3a5c 0%, #2a2a44 100%);
+  overflow: hidden;
+}
+.sp_galleryImg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* 图片加载失败：占位色块 + 居中提示文字（不出现破图图标） */
+.sp_galleryImgError {
+  background: linear-gradient(135deg, #4a4a6a 0%, #353550 100%);
+}
+.sp_galleryImgError::after {
+  content: "图片加载失败";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 13px;
+  color: rgba(240, 240, 245, 0.5);
+  letter-spacing: 1px;
+}
+.sp_galleryBody {
+  padding: 14px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.sp_galleryCategory {
+  align-self: flex-start;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(102, 126, 234, 0.25);
+  border: 1px solid rgba(102, 126, 234, 0.4);
+  color: #a18cd1;
+}
+.sp_galleryTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #f0f0f5;
+  line-height: 1.4;
+}
+.sp_galleryDesc {
+  font-size: 12px;
+  line-height: 1.7;
+  color: rgba(240, 240, 245, 0.65);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.sp_galleryLoading {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 30px 0;
+  font-size: 14px;
+  color: rgba(240, 240, 245, 0.55);
+}
+
+/* 图文列表移动端适配 */
+@media (max-width: 600px) {
+  .sp_galleryGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .sp_galleryTitle {
+    font-size: 14px;
+  }
+  .sp_galleryDesc {
+    font-size: 11px;
+  }
+}
+@media (max-width: 380px) {
+  .sp_galleryGrid {
+    grid-template-columns: 1fr;
+  }
+}

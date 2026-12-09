@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!--
+  姓名：【苏鹏】 | 学号：【24002120412】 | 时间：2026-12-09 | 大模型：Trae 大模型
+  功能：科技新闻列表页，顶部展示当前调用的接口地址，下方以列表展示新闻标题、摘要、来源、时间
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/sp_boot.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>科技新闻列表 · 三级项目</title>
+  <link rel="stylesheet" href="css/sp_style.css">
+</head>
+<body>
+  <!-- canvas 背景动画层 -->
+  <canvas id="sp_bgCanvas" class="sp_bgCanvas"></canvas>
+
+  <div class="sp_wrapper">
+    <!-- 页面标题卡片 -->
+    <header class="sp_card sp_headerCard">
+      <div class="sp_avatar">NEWS</div>
+      <h1 class="sp_projectName">科技新闻列表</h1>
+      <p class="sp_projectDesc">数据来自后端接口 /api/news，按发布时间倒序展示</p>
+      <a href="index.html" class="sp_navLink sp_newsBack">← 返回首页</a>
+    </header>
+
+    <!-- 接口地址展示条 -->
+    <section class="sp_card sp_newsApiBar">
+      <span class="sp_newsApiLabel">当前调用接口：</span>
+      <code class="sp_newsApiUrl" id="sp_newsApiUrl">加载中…</code>
+    </section>
+
+    <!-- 新闻列表 -->
+    <section class="sp_card sp_newsListCard">
+      <h2 class="sp_navTitle">新闻列表</h2>
+      <ul class="sp_newsList" id="sp_newsList">
+        <li class="sp_newsLoading">正在加载新闻数据…</li>
+      </ul>
+    </section>
+
+    <footer class="sp_footer">© 2026 苏鹏 · 24002120412</footer>
+  </div>
+
+  <script src="js/sp_canvas.js"></script>
+  <script src="js/sp_news.js"></script>
+</body>
+</html>

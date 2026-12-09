@@ -1,0 +1,305 @@
+/*
+  姓名：【苏鹏】 | 学号：【24002120412】 | 时间：2026-12-09 | 大模型：Trae 大模型
+  功能：高德地图移动端项目公共样式（8 个前台页面共用）
+*/
+
+/* ===== 全局重置 ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  background: #e9ebef;
+  color: #111;
+  font-size: 14px;
+}
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; }
+ul, li { list-style: none; }
+
+/* ===== 移动端应用容器 ===== */
+.sp_app {
+  position: relative;
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: #f5f6f8;
+  padding-bottom: 64px; /* 给底部导航留位 */
+  overflow: hidden;
+}
+.sp_app_no_tab { padding-bottom: 0; } /* 无底部导航的页面 */
+
+/* ===== 底部主导航（互通核心） ===== */
+.sp_tabbar {
+  position: fixed;
+  bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px;
+  height: 56px;
+  background: #fff;
+  display: flex;
+  border-top: 1px solid #eee;
+  z-index: 100;
+}
+.sp_tab {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px;
+  font-size: 11px; color: #999;
+}
+.sp_tab .sp_tab_icon { font-size: 20px; line-height: 1; }
+.sp_tab_active { color: #2B6CFF; }
+.sp_tab_ai { position: relative; }
+.sp_tab_ai .sp_tab_icon { font-size: 22px; }
+
+/* ===== 通用：搜索栏 ===== */
+.sp_searchbar {
+  display: flex; align-items: center; gap: 8px;
+  background: #fff; border-radius: 20px;
+  padding: 9px 14px; margin: 10px 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.sp_searchbar .sp_sb_icon { color: #2B6CFF; font-size: 16px; }
+.sp_searchbar input {
+  flex: 1; border: none; outline: none; background: transparent;
+  font-size: 14px; color: #333;
+}
+.sp_searchbar .sp_sb_city { color: #333; font-size: 14px; font-weight: 600; }
+
+/* ===== 通用：功能图标网格 ===== */
+.sp_icon_grid {
+  background: #fff; border-radius: 12px;
+  margin: 10px 12px; padding: 16px 6px 10px;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  row-gap: 16px;
+}
+.sp_icon_item {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  cursor: pointer;
+}
+.sp_icon_circle {
+  width: 42px; height: 42px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; color: #fff;
+}
+.sp_icon_label { font-size: 11px; color: #333; }
+
+/* ===== 通用：区块标题 ===== */
+.sp_section_title {
+  font-size: 17px; font-weight: 700; color: #111;
+  padding: 12px 14px 6px;
+}
+
+/* ===== 通用：卡片横滑 ===== */
+.sp_hscroll {
+  display: flex; gap: 12px; overflow-x: auto;
+  padding: 4px 12px 12px; scrollbar-width: none;
+}
+.sp_hscroll::-webkit-scrollbar { display: none; }
+.sp_card_img {
+  flex: 0 0 150px; width: 150px;
+  background: #fff; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.sp_card_img img { width: 150px; height: 110px; object-fit: cover; }
+.sp_card_img .sp_ci_body { padding: 6px 8px 8px; }
+.sp_card_img .sp_ci_title { font-size: 13px; font-weight: 600; color: #111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp_card_img .sp_ci_desc { font-size: 11px; color: #888; margin-top: 2px; }
+.sp_card_img .sp_ci_dist { font-size: 10px; color: #aaa; margin-top: 2px; }
+
+/* ===== 通用按钮 ===== */
+.sp_btn {
+  display: block; width: 100%; border: none; border-radius: 22px;
+  padding: 12px; font-size: 15px; font-weight: 600; cursor: pointer;
+}
+.sp_btn_blue { background: #2B6CFF; color: #fff; }
+.sp_btn_blue:active { background: #1f56d6; }
+
+/* ===== 首页 ===== */
+.sp_index_map {
+  position: relative; height: 340px;
+  background: linear-gradient(160deg, #cfe8c9 0%, #bfe0b6 50%, #a7d4ef 100%);
+  overflow: hidden;
+}
+.sp_map_roads { position: absolute; inset: 0; background:
+  linear-gradient(115deg, transparent 0 38%, rgba(255,255,255,0.5) 38% 40%, transparent 40%),
+  linear-gradient(70deg, transparent 0 55%, rgba(255,255,255,0.45) 55% 57%, transparent 57%),
+  radial-gradient(circle at 70% 40%, rgba(255,255,255,0.3), transparent 40%);
+}
+.sp_map_pin {
+  position: absolute; left: 46%; top: 52%; transform: translate(-50%,-100%);
+  font-size: 30px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3));
+}
+.sp_map_label {
+  position: absolute; left: 50%; top: 58%; transform: translateX(-50%);
+  background: #fff; border-radius: 8px; padding: 4px 9px;
+  font-size: 12px; font-weight: 600; white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+.sp_map_layer { position: absolute; right: 10px; top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.sp_map_layer span {
+  width: 34px; height: 34px; border-radius: 50%; background: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+.sp_map_loc { position: absolute; right: 10px; bottom: 70px;
+  width: 34px; height: 34px; border-radius: 50%; background: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+.sp_map_scale { position: absolute; left: 10px; bottom: 70px; font-size: 11px; color: #555; }
+.sp_index_rec { background: #fff; margin: 10px 12px; border-radius: 12px; padding: 10px; display: flex; gap: 10px; }
+.sp_index_rec img { width: 70px; height: 70px; border-radius: 8px; object-fit: cover; }
+.sp_index_rec .sp_rec_body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+.sp_index_rec .sp_rec_title { font-size: 14px; font-weight: 600; }
+.sp_index_rec .sp_rec_desc { font-size: 11px; color: #888; }
+
+/* ===== 探索列表 ===== */
+.sp_list_cats { background: #fff; margin: 10px 12px 0; border-radius: 12px; padding: 14px 6px; display: grid; grid-template-columns: repeat(5,1fr); row-gap: 16px; }
+.sp_list_tabs { display: flex; gap: 18px; padding: 10px 14px; background: #fff; margin: 0 12px; border-radius: 12px 12px 0 0; overflow-x: auto; }
+.sp_list_tabs li { font-size: 13px; color: #666; white-space: nowrap; cursor: pointer; }
+.sp_list_tabs li.sp_tab_active { color: #2B6CFF; font-weight: 600; }
+.sp_list_main { background: #fff; margin: 0 12px 12px; border-radius: 0 0 12px 12px; padding: 6px 0; }
+.sp_list_item { display: flex; gap: 10px; padding: 10px 12px; border-bottom: 1px solid #f2f2f2; }
+.sp_list_item:last-child { border-bottom: none; }
+.sp_list_item img { width: 72px; height: 72px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+.sp_list_item .sp_li_body { flex: 1; min-width: 0; }
+.sp_list_item .sp_li_title { font-size: 14px; font-weight: 600; }
+.sp_list_item .sp_li_addr { font-size: 11px; color: #888; margin: 3px 0; }
+.sp_list_item .sp_li_tags { font-size: 11px; color: #2B6CFF; }
+.sp_list_item .sp_li_dist { font-size: 11px; color: #aaa; align-self: center; flex-shrink: 0; }
+
+/* ===== 详情页 ===== */
+.sp_detail_head { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #fff; }
+.sp_detail_head .sp_back { font-size: 20px; color: #333; }
+.sp_detail_head img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.sp_detail_head .sp_dh_name { font-size: 14px; font-weight: 600; }
+.sp_detail_head .sp_dh_sub { font-size: 11px; color: #888; }
+.sp_detail_head .sp_follow { margin-left: auto; background: #2B6CFF; color: #fff; border: none; border-radius: 14px; padding: 5px 14px; font-size: 12px; }
+.sp_detail_cover { width: 100%; height: 230px; object-fit: cover; }
+.sp_detail_rating { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #fff; }
+.sp_detail_rating .sp_stars { color: #ffb400; font-size: 16px; }
+.sp_detail_rating .sp_score { font-size: 16px; font-weight: 700; color: #ff7a00; }
+.sp_detail_rating .sp_score_label { font-size: 12px; color: #888; }
+.sp_detail_rating .sp_rate_tags { font-size: 11px; color: #2B6CFF; margin-left: auto; }
+.sp_detail_body { background: #fff; margin-top: 8px; padding: 12px 14px; line-height: 1.8; font-size: 13px; color: #333; }
+.sp_detail_body p { margin-bottom: 10px; }
+.sp_detail_actions { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #fff; border-top: 1px solid #eee; display: flex; padding: 8px 0; z-index: 100; }
+.sp_detail_actions .sp_da_item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; color: #666; }
+
+/* ===== 个人中心 ===== */
+.sp_profile_top { background: #fff; padding: 16px 14px; display: flex; align-items: center; gap: 12px; }
+.sp_profile_top img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.sp_profile_top .sp_pf_name { font-size: 17px; font-weight: 700; }
+.sp_profile_top .sp_pf_tag { font-size: 11px; color: #2B6CFF; margin-top: 4px; }
+.sp_profile_top .sp_pf_icons { margin-left: auto; display: flex; gap: 14px; font-size: 20px; color: #555; }
+.sp_footprint { margin: 10px 12px; border-radius: 12px; height: 90px; background: linear-gradient(120deg, #4a90d9, #6bb6f0); position: relative; overflow: hidden; padding: 14px; color: #fff; }
+.sp_footprint .sp_fp_title { font-size: 16px; font-weight: 700; }
+.sp_footprint .sp_fp_sub { font-size: 12px; margin-top: 4px; opacity: 0.9; }
+.sp_footprint .sp_fp_enter { position: absolute; right: 14px; bottom: 12px; font-size: 12px; }
+.sp_profile_grid { background: #fff; margin: 10px 12px; border-radius: 12px; padding: 16px 6px; display: grid; grid-template-columns: repeat(5,1fr); row-gap: 16px; }
+.sp_task_card { background: #fff; margin: 10px 12px; border-radius: 12px; padding: 14px; display: flex; align-items: center; justify-content: space-between; }
+.sp_task_card .sp_tk_title { font-size: 14px; font-weight: 600; }
+.sp_task_card .sp_tk_grow { font-size: 11px; color: #ff7a00; margin-top: 3px; }
+.sp_task_card .sp_tk_btn { background: #f2f4f8; color: #2B6CFF; border: none; border-radius: 14px; padding: 6px 14px; font-size: 12px; }
+
+/* ===== 登录/注册 ===== */
+.sp_login_wrap { background: #fff; min-height: 100vh; padding: 20px 24px; }
+.sp_login_close { font-size: 26px; color: #333; }
+.sp_login_logo { width: 84px; height: 84px; border-radius: 50%; background: #e8f0ff; margin: 30px auto 16px; display: flex; align-items: center; justify-content: center; font-size: 46px; }
+.sp_login_title { text-align: center; font-size: 22px; font-weight: 700; margin-bottom: 28px; }
+.sp_login_tabs { display: flex; justify-content: center; gap: 40px; margin-bottom: 20px; }
+.sp_login_tabs span { font-size: 15px; color: #999; padding-bottom: 6px; cursor: pointer; }
+.sp_login_tabs span.sp_active { color: #111; font-weight: 600; border-bottom: 2px solid #2B6CFF; }
+.sp_form_row { display: flex; align-items: center; border-bottom: 1px solid #eee; padding: 12px 0; }
+.sp_form_row .sp_prefix { font-size: 14px; color: #333; margin-right: 10px; }
+.sp_form_row input { flex: 1; border: none; outline: none; font-size: 15px; }
+.sp_agree { display: flex; align-items: flex-start; gap: 6px; font-size: 11px; color: #999; margin: 16px 0; line-height: 1.6; }
+.sp_agree a { color: #2B6CFF; }
+.sp_other_login { text-align: center; margin-top: 60px; }
+.sp_other_login .sp_ol_title { font-size: 12px; color: #999; margin-bottom: 16px; }
+.sp_other_login .sp_ol_icons { display: flex; justify-content: center; gap: 14px; }
+.sp_other_login .sp_ol_icons span { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #fff; }
+
+/* ===== 搜索结果 ===== */
+.sp_search_head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #fff; }
+.sp_search_head .sp_back { font-size: 20px; color: #333; }
+.sp_city_switch { display: flex; gap: 10px; padding: 8px 12px; background: #fff; border-bottom: 1px solid #f2f2f2; }
+.sp_city_switch span { flex: 1; text-align: center; padding: 8px; border-radius: 18px; font-size: 13px; color: #666; background: #f2f4f8; }
+.sp_city_switch span.sp_active { background: #2B6CFF; color: #fff; }
+.sp_result_main { display: flex; gap: 10px; background: #fff; margin: 8px 12px; border-radius: 12px; padding: 12px; }
+.sp_result_main img { width: 90px; height: 90px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+.sp_result_main .sp_rm_body { flex: 1; min-width: 0; }
+.sp_result_main .sp_rm_title { font-size: 15px; font-weight: 700; }
+.sp_result_main .sp_rm_addr { font-size: 11px; color: #888; margin: 3px 0; }
+.sp_result_main .sp_rm_score { font-size: 12px; color: #ff7a00; font-weight: 600; }
+.sp_result_main .sp_rm_dist { font-size: 11px; color: #aaa; }
+.sp_result_main .sp_rm_tags { font-size: 11px; color: #2B6CFF; margin-top: 3px; }
+.sp_result_main .sp_rm_status { font-size: 11px; color: #09bb07; margin-top: 3px; }
+.sp_notes { margin-top: 10px; background: #fff; padding-bottom: 10px; }
+
+/* ===== AI 助手 ===== */
+.sp_ai_wrap { background: linear-gradient(180deg, #ffffff 0%, #eef4ff 100%); min-height: 100vh; padding: 14px; }
+.sp_ai_top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 50px; }
+.sp_ai_top span { font-size: 22px; color: #555; }
+.sp_ai_greet { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+.sp_ai_sub { font-size: 14px; color: #888; margin-bottom: 24px; }
+.sp_ai_suggest { display: inline-block; background: #fff; border: 1px solid #e5e7eb; border-radius: 18px; padding: 10px 16px; font-size: 13px; color: #333; margin: 0 10px 12px 0; cursor: pointer; }
+.sp_ai_suggest:hover { border-color: #2B6CFF; }
+.sp_ai_inputbar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; background: #fff; border-top: 1px solid #eee; padding: 10px 12px; }
+.sp_ai_tags { display: flex; gap: 10px; padding: 6px 2px 10px; overflow-x: auto; }
+.sp_ai_tags span { flex-shrink: 0; background: #f2f4f8; border-radius: 14px; padding: 6px 12px; font-size: 12px; color: #555; }
+.sp_ai_input { display: flex; align-items: center; gap: 8px; }
+.sp_ai_input input { flex: 1; border: none; outline: none; background: #f2f4f8; border-radius: 20px; padding: 10px 14px; font-size: 14px; }
+.sp_ai_input .sp_ai_mic { font-size: 22px; color: #2B6CFF; }
+.sp_ai_footer { text-align: center; font-size: 10px; color: #bbb; padding: 6px 0 2px; }
+.sp_ai_reply { background: #f2f4f8; border-radius: 12px; padding: 12px; margin: 10px 0; font-size: 13px; color: #333; line-height: 1.7; }
+.sp_ai_user { background: #2B6CFF; color: #fff; border-radius: 12px; padding: 10px 14px; margin: 10px 0 10px 30px; font-size: 13px; text-align: right; }
+
+/* ===== 打车 ===== */
+.sp_taxi_map { position: relative; height: 300px; background: linear-gradient(160deg, #cfe8c9, #bfe0b6); overflow: hidden; }
+.sp_taxi_pin { position: absolute; left: 50%; top: 42%; transform: translate(-50%,-100%); font-size: 28px; }
+.sp_taxi_tip { position: absolute; left: 50%; top: 48%; transform: translateX(-50%); background: #fff; border-radius: 10px; padding: 6px 12px; font-size: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.15); white-space: nowrap; }
+.sp_taxi_tip .sp_tt_sub { font-size: 10px; color: #888; }
+.sp_taxi_safety { position: absolute; left: 10px; bottom: 14px; background: rgba(255,255,255,0.9); border-radius: 18px; padding: 6px 12px; font-size: 11px; display: flex; align-items: center; gap: 4px; }
+.sp_taxi_panel { background: #fff; border-radius: 18px 18px 0 0; margin-top: -14px; position: relative; padding: 14px; }
+.sp_taxi_row { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
+.sp_taxi_row .sp_dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.sp_taxi_row .sp_dot_on { background: #09bb07; }
+.sp_taxi_row .sp_dot_off { background: #ff3b30; }
+.sp_taxi_row .sp_addr { flex: 1; font-size: 14px; }
+.sp_taxi_row .sp_addr_placeholder { color: #aaa; font-weight: 600; }
+.sp_taxi_quick { display: flex; gap: 18px; padding: 10px 0; border-bottom: 1px solid #f2f2f2; }
+.sp_taxi_quick span { font-size: 12px; color: #555; display: flex; align-items: center; gap: 3px; }
+.sp_taxi_home { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 0; }
+.sp_taxi_home .sp_th { background: #f7f8fa; border-radius: 10px; padding: 10px; }
+.sp_taxi_home .sp_th_title { font-size: 13px; font-weight: 600; }
+.sp_taxi_home .sp_th_sub { font-size: 11px; color: #999; margin-top: 2px; }
+
+/* ===== 高德地图画布与覆盖层层级 ===== */
+.sp_map_canvas { position: absolute; inset: 0; z-index: 1; }
+.sp_index_map .sp_map_layer,
+.sp_index_map .sp_map_loc,
+.sp_index_map .sp_map_scale { z-index: 2; }
+.sp_taxi_map .sp_taxi_tip,
+.sp_taxi_map .sp_taxi_safety { z-index: 2; }
+/* 地图 marker 文本标注 */
+.sp_map_marker_label {
+  background: #fff; border-radius: 8px; padding: 4px 9px;
+  font-size: 12px; font-weight: 600; white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+
+/* ===== 详情页：地点信息与位置地图 ===== */
+.sp_detail_info { background: #fff; padding: 12px 14px 10px; }
+.sp_detail_title { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.sp_detail_meta { font-size: 12px; color: #666; line-height: 1.9; }
+.sp_detail_map { height: 170px; width: 100%; background: #eef1f5; }
+
+/* ===== 首页：更多页面入口 ===== */
+.sp_more_links {
+  background: #fff; margin: 10px 12px; border-radius: 12px;
+  padding: 12px 14px; display: flex; flex-wrap: wrap; gap: 8px 14px;
+}
+.sp_more_links a { font-size: 12px; color: #2B6CFF; }
+
+
+

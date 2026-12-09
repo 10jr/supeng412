@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!--
+  姓名：【苏鹏】 | 学号：【24002120412】 | 时间：2026-12-09 | 大模型：Trae 大模型
+  功能：高德地图移动端 - AI 智能助手页（LLM 调用入口）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/sp_boot.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>高德地图 - AI 助手</title>
+  <link rel="stylesheet" href="css/sp_gaode.css">
+</head>
+<body>
+  <div class="sp_app sp_app_no_tab">
+    <div class="sp_ai_wrap">
+      <!-- 顶部 -->
+      <div class="sp_ai_top">
+        <span>☰</span>
+        <span>🔊</span>
+        <a href="index.html" style="color:#555;">✕</a>
+      </div>
+
+      <!-- 问候 -->
+      <div class="sp_ai_greet">下午，想做点什么？</div>
+      <div class="sp_ai_sub">附近咖啡店和散步路线，都能查。</div>
+
+      <!-- 推荐问题 -->
+      <div id="sp_ai_questions">
+        <div class="sp_ai_suggest" onclick="sp_fillQuestion('沈阳有海底隧道的室内乐园')">沈阳有海底隧道的室内乐园</div>
+        <div class="sp_ai_suggest" onclick="sp_fillQuestion('大连十五冬越野滑雪场有何特色？')">大连十五冬越野滑雪场有何特色？</div>
+        <div class="sp_ai_suggest" onclick="sp_fillQuestion('附近哪里适合朋友聚餐？')">附近哪里适合朋友聚餐？</div>
+      </div>
+
+      <!-- AI 回答区 -->
+      <div id="sp_ai_reply_box"></div>
+
+      <div style="height:140px;"></div>
+    </div>
+
+    <!-- 底部输入栏 -->
+    <div class="sp_ai_inputbar">
+      <div class="sp_ai_tags">
+        <span>思考</span><span>订酒店</span><span>特色美食</span><span>发现目的地</span>
+      </div>
+      <div class="sp_ai_input">
+        <span style="font-size:22px;color:#888;">＋</span>
+        <input type="text" id="sp_ai_input" placeholder="发消息或按住说话...">
+        <span class="sp_ai_mic" onclick="sp_sendQuestion()">➤</span>
+      </div>
+      <div class="sp_ai_footer">内容由 AI 生成</div>
+    </div>
+  </div>
+  <script>
+    function sp_fillQuestion(sp_q) {
+      document.getElementById('sp_ai_input').value = sp_q;
+      sp_sendQuestion();
+    }
+    function sp_sendQuestion() {
+      var sp_input = document.getElementById('sp_ai_input');
+      var sp_q = sp_input.value.trim();
+      if (!sp_q) return;
+      var sp_box = document.getElementById('sp_ai_reply_box');
+
+      /* 用户提问 */
+      var sp_userMsg = document.createElement('div');
+      sp_userMsg.className = 'sp_ai_user';
+      sp_userMsg.textContent = sp_q;
+      sp_box.appendChild(sp_userMsg);
+
+      /* AI 回答占位 */
+      var sp_reply = document.createElement('div');
+      sp_reply.className = 'sp_ai_reply';
+      sp_reply.textContent = '正在思考中…';
+      sp_box.appendChild(sp_reply);
+
+      sp_input.value = '';
+
+      /* 调用后端 /api/ai/chat（后端代理硅基流动大模型） */
+      var sp_apiBase = (window.location.protocol === 'file:') ? 'http://localhost:8412' : window.location.origin;
+      fetch(sp_apiBase + '/api/ai/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: sp_q })
+      }).then(function (sp_r) {
+        return sp_r.json();
+      }).then(function (sp_data) {
+        console.log('/api/ai/chat 返回：', sp_data);
+        if (sp_data && sp_data.code === 0 && sp_data.data && sp_data.data.answer) {
+          sp_reply.textContent = sp_data.data.answer;
+        } else {
+          console.error('AI 接口返回失败：', sp_data);
+          sp_reply.textContent = 'AI 回答失败：' + ((sp_data && sp_data.msg) || '未知错误');
+        }
+      }).catch(function (sp_err) {
+        console.error('AI 请求异常：', sp_err);
+        sp_reply.textContent = '请求异常，请确认后端已启动（http://localhost:8412）';
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!--
+  姓名：【苏鹏】 | 学号：【24002120412】 | 时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash
+  功能：后台管理页，管理员登录后对新闻 / 图集 / 地点三个实体进行增删改查、关键字搜索与分页
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/sp_boot.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理 - 高德地图项目</title>
+  <link rel="stylesheet" href="css/sp_admin.css">
+</head>
+<body>
+
+  <!-- 登录界面 -->
+  <div class="sp_loginWrap" id="sp_loginView">
+    <div class="sp_loginCard">
+      <div class="sp_loginTitle">后台管理系统</div>
+      <div class="sp_loginSub">高德地图移动端 · 数据维护</div>
+      <div class="sp_formItem">
+        <label>管理员账号</label>
+        <input type="text" class="sp_input" id="sp_loginUser" placeholder="请输入账号" value="admin">
+      </div>
+      <div class="sp_formItem">
+        <label>登录密码</label>
+        <input type="password" class="sp_input" id="sp_loginPass" placeholder="请输入密码">
+      </div>
+      <div class="sp_msg" id="sp_loginMsg"></div>
+      <button class="sp_btn sp_btnBlock" onclick="sp_doLogin()">登 录</button>
+      <div class="sp_loginTip">默认账号 admin / 060701</div>
+    </div>
+  </div>
+
+  <!-- 管理界面 -->
+  <div class="sp_adminWrap" id="sp_adminView" style="display:none;">
+    <div class="sp_adminHeader">
+      <div class="sp_adminTitle">后台管理<span>数据维护中心</span></div>
+      <div class="sp_adminHeaderRight">
+        <a href="dashboard.html">数据仪表盘</a>
+        <a href="index.html">返回前台</a>
+        <a href="javascript:;" onclick="sp_logout()">退出登录</a>
+      </div>
+    </div>
+
+    <div class="sp_adminBody">
+      <!-- 实体选项卡 -->
+      <div class="sp_tabs" id="sp_tabs">
+        <span class="sp_active" data-entity="news">科技新闻</span>
+        <span data-entity="gallery">图文内容</span>
+        <span data-entity="poi">地点信息</span>
+      </div>
+
+      <!-- 工具栏：搜索 + 新增 -->
+      <div class="sp_toolbar">
+        <input type="text" class="sp_input" id="sp_keyword" placeholder="输入关键字搜索">
+        <button class="sp_btn sp_btnGhost" onclick="sp_search()">搜索</button>
+        <div class="sp_toolbarGrow"></div>
+        <button class="sp_btn" onclick="sp_openModal('create')">＋ 新增</button>
+      </div>
+
+      <!-- 数据表格 -->
+      <div class="sp_tableCard">
+        <table class="sp_table">
+          <thead id="sp_tableHead"></thead>
+          <tbody id="sp_tableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- 分页 -->
+      <div class="sp_pager">
+        <span id="sp_pageInfo">共 0 条</span>
+        <button class="sp_btn sp_btnGhost" onclick="sp_changePage(-1)">上一页</button>
+        <button class="sp_btn sp_btnGhost" onclick="sp_changePage(1)">下一页</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新增 / 编辑弹窗 -->
+  <div class="sp_mask sp_hide" id="sp_modalMask">
+    <div class="sp_modal">
+      <div class="sp_modalTitle" id="sp_modalTitle">新增</div>
+      <div id="sp_modalForm"></div>
+      <div class="sp_modalFoot">
+        <button class="sp_btn sp_btnGhost" onclick="sp_closeModal()">取消</button>
+        <button class="sp_btn" onclick="sp_save()">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/sp_admin.js"></script>
+</body>
+</html>

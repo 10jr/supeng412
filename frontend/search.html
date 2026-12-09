@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<!--
+  姓名：【苏鹏】 | 学号：【24002120412】 | 时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash
+  功能：高德地图移动端 - 搜索结果页（调用后端 /api/amap/search 代理高德 POI 搜索，动态渲染结果）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/sp_boot.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>高德地图 - 搜索结果</title>
+  <link rel="stylesheet" href="css/sp_gaode.css">
+</head>
+<body>
+  <div class="sp_app">
+    <!-- 顶部搜索 -->
+    <div class="sp_search_head">
+      <a class="sp_back" href="index.html">‹</a>
+      <form class="sp_searchbar" style="flex:1;margin:0;" onsubmit="return sp_doSearch(event)">
+        <span class="sp_sb_icon">🔍</span>
+        <input type="text" id="sp_searchInput" placeholder="搜索地点、公交、地铁">
+        <span style="cursor:pointer;" onclick="sp_doSearch(event)">搜索</span>
+      </form>
+    </div>
+
+    <!-- 搜索状态提示 -->
+    <div style="background:#fff;padding:8px 14px;font-size:12px;color:#666;" id="sp_searchHint">输入地点名称开始搜索</div>
+
+    <!-- 城市切换 -->
+    <div class="sp_city_switch" id="sp_citySwitch">
+      <span class="sp_active" data-city="大连">大连市</span>
+      <span data-city="济南">济南市</span>
+      <span data-city="沈阳">沈阳市</span>
+    </div>
+
+    <!-- 首条结果（主卡片） -->
+    <div id="sp_mainResult"></div>
+
+    <!-- 其余结果列表 -->
+    <div class="sp_list_main" id="sp_resultList"></div>
+
+    <!-- 底部导航 -->
+    <nav class="sp_tabbar">
+      <a href="index.html" class="sp_tab sp_tab_active"><span class="sp_tab_icon">🏠</span>首页</a>
+      <a href="list.html" class="sp_tab"><span class="sp_tab_icon">🧭</span>探索</a>
+      <a href="ai.html" class="sp_tab sp_tab_ai"><span class="sp_tab_icon">🤖</span>AI</a>
+      <a href="taxi.html" class="sp_tab"><span class="sp_tab_icon">🚕</span>打车</a>
+      <a href="profile.html" class="sp_tab"><span class="sp_tab_icon">👤</span>我的</a>
+    </nav>
+  </div>
+
+  <script>
+    /* 后端地址：兼容 file:// 直接打开页面 */
+    var sp_apiBase = (window.location.protocol === 'file:') ? 'http://localhost:8412' : window.location.origin;
+    var sp_city = '大连';
+
+    /* 读取 URL 查询参数 */
+    function sp_getParam(sp_name) {
+      var sp_search = window.location.search.substring(1).split('&');
+      for (var sp_i = 0; sp_i < sp_search.length; sp_i++) {
+        var sp_pair = sp_search[sp_i].split('=');
+        if (decodeURIComponent(sp_pair[0]) === sp_name) {
+          return decodeURIComponent(sp_pair[1] || '');
+        }
+      }
+      return '';
+    }
+
+    /* 执行搜索：写入 URL 参数后请求后端 */
+    function sp_doSearch(sp_event) {
+      if (sp_event) sp_event.preventDefault();
+      var sp_kw = document.getElementById('sp_searchInput').value.trim();
+      if (!sp_kw) {
+        alert('请输入要搜索的地点');
+        return false;
+      }
+      window.history.replaceState(null, '', 'search.html?keyword=' + encodeURIComponent(sp_kw));
+      sp_fetchSearch(sp_kw);
+      return false;
+    }
+
+    /* 请求后端高德搜索代理接口 */
+    function sp_fetchSearch(sp_kw) {
+      var sp_hint = document.getElementById('sp_searchHint');
+      sp_hint.textContent = '正在搜索「' + sp_kw + '」…';
+      document.getElementById('sp_mainResult').innerHTML = '';
+      document.getElementById('sp_resultList').innerHTML = '';
+
+      var sp_url = sp_apiBase + '/api/amap/search?keywords=' + encodeURIComponent(sp_kw)
+        + '&city=' + encodeURIComponent(sp_city) + '&offset=20';
+      fetch(sp_url)
+        .then(function (sp_r) { return sp_r.json(); })
+        .then(function (sp_res) {
+          console.log('/api/amap/search 返回：', sp_res);
+          if (sp_res.code !== 0) {
+            console.error('搜索失败：', sp_res.msg);
+            sp_hint.textContent = '搜索失败：' + sp_res.msg;
+            return;
+          }
+          sp_render(sp_kw, sp_res.data.list || []);
+        })
+        .catch(function (sp_err) {
+          console.error('搜索请求异常：', sp_err);
+          sp_hint.textContent = '搜索请求异常，请确认后端已启动（http://localhost:8412）';
+        });
+    }
+
+    /* 拼装详情页跳转地址 */
+    function sp_detailUrl(sp_item) {
+      return 'detail.html?name=' + encodeURIComponent(sp_item.sp_name || '')
+        + '&addr=' + encodeURIComponent(sp_item.sp_address || '')
+        + '&tel=' + encodeURIComponent(sp_item.sp_tel || '')
+        + '&type=' + encodeURIComponent(sp_item.sp_type || '')
+        + '&lng=' + encodeURIComponent(sp_item.sp_lng || '')
+        + '&lat=' + encodeURIComponent(sp_item.sp_lat || '')
+        + '&photo=' + encodeURIComponent(sp_item.sp_photo || '')
+        + '&rating=' + encodeURIComponent(sp_item.sp_rating || '');
+    }
+
+    /* 渲染搜索结果 */
+    function sp_render(sp_kw, sp_list) {
+      var sp_hint = document.getElementById('sp_searchHint');
+      var sp_mainBox = document.getElementById('sp_mainResult');
+      var sp_listBox = document.getElementById('sp_resultList');
+
+      if (!sp_list.length) {
+        sp_hint.textContent = '未找到与「' + sp_kw + '」相关的地点';
+        return;
+      }
+      sp_hint.textContent = '在「' + sp_city + '」找到 ' + sp_list.length + ' 个与「' + sp_kw + '」相关的地点';
+
+      /* 首条：大卡片 */
+      var sp_first = sp_list[0];
+      var sp_main = document.createElement('a');
+      sp_main.className = 'sp_result_main';
+      sp_main.href = sp_detailUrl(sp_first);
+
+      var sp_mainImg = document.createElement('img');
+      sp_mainImg.src = sp_first.sp_photo || ('https://picsum.photos/seed/' + encodeURIComponent(sp_first.sp_name) + '/200/200');
+      sp_mainImg.alt = sp_first.sp_name;
+      sp_main.appendChild(sp_mainImg);
+
+      var sp_mainBody = document.createElement('div');
+      sp_mainBody.className = 'sp_rm_body';
+
+      var sp_mainTitle = document.createElement('div');
+      sp_mainTitle.className = 'sp_rm_title';
+      sp_mainTitle.textContent = sp_first.sp_name;
+      sp_mainBody.appendChild(sp_mainTitle);
+
+      var sp_mainAddr = document.createElement('div');
+      sp_mainAddr.className = 'sp_rm_addr';
+      sp_mainAddr.textContent = sp_first.sp_address || (sp_first.sp_cityname + sp_first.sp_adname);
+      sp_mainBody.appendChild(sp_mainAddr);
+
+      var sp_mainScore = document.createElement('div');
+      sp_mainScore.innerHTML = '<span class="sp_rm_score">' + (sp_first.sp_rating || '暂无评分') + '</span>';
+      sp_mainBody.appendChild(sp_mainScore);
+
+      var sp_mainTags = document.createElement('div');
+      sp_mainTags.className = 'sp_rm_tags';
+      sp_mainTags.textContent = sp_first.sp_type || '';
+      sp_mainBody.appendChild(sp_mainTags);
+
+      var sp_mainStatus = document.createElement('div');
+      sp_mainStatus.className = 'sp_rm_status';
+      sp_mainStatus.textContent = sp_first.sp_tel ? '☎ ' + sp_first.sp_tel : '● 营业信息以现场为准';
+      sp_mainBody.appendChild(sp_mainStatus);
+
+      sp_main.appendChild(sp_mainBody);
+      sp_mainBox.appendChild(sp_main);
+
+      /* 其余：列表 */
+      sp_list.slice(1).forEach(function (sp_item) {
+        var sp_a = document.createElement('a');
+        sp_a.className = 'sp_list_item';
+        sp_a.href = sp_detailUrl(sp_item);
+
+        var sp_img = document.createElement('img');
+        sp_img.src = sp_item.sp_photo || ('https://picsum.photos/seed/' + encodeURIComponent(sp_item.sp_name) + '/140/140');
+        sp_img.alt = sp_item.sp_name;
+        sp_a.appendChild(sp_img);
+
+        var sp_body = document.createElement('div');
+        sp_body.className = 'sp_li_body';
+
+        var sp_title = document.createElement('div');
+        sp_title.className = 'sp_li_title';
+        sp_title.textContent = sp_item.sp_name;
+        sp_body.appendChild(sp_title);
+
+        var sp_addr = document.createElement('div');
+        sp_addr.className = 'sp_li_addr';
+        sp_addr.textContent = sp_item.sp_address || (sp_item.sp_cityname + sp_item.sp_adname);
+        sp_body.appendChild(sp_addr);
+
+        var sp_tags = document.createElement('div');
+        sp_tags.className = 'sp_li_tags';
+        sp_tags.textContent = (sp_item.sp_rating ? sp_item.sp_rating + '分 · ' : '') + (sp_item.sp_type || '');
+        sp_body.appendChild(sp_tags);
+
+        sp_a.appendChild(sp_body);
+
+        var sp_dist = document.createElement('div');
+        sp_dist.className = 'sp_li_dist';
+        sp_dist.textContent = sp_item.sp_adname || '';
+        sp_a.appendChild(sp_dist);
+
+        sp_listBox.appendChild(sp_a);
+      });
+    }
+
+    /* 城市切换 */
+    document.getElementById('sp_citySwitch').addEventListener('click', function (sp_e) {
+      var sp_target = sp_e.target;
+      if (sp_target.tagName !== 'SPAN') return;
+      var sp_spans = this.querySelectorAll('span');
+      for (var sp_j = 0; sp_j < sp_spans.length; sp_j++) {
+        sp_spans[sp_j].classList.remove('sp_active');
+      }
+      sp_target.classList.add('sp_active');
+      sp_city = sp_target.getAttribute('data-city');
+      var sp_kw = document.getElementById('sp_searchInput').value.trim();
+      if (sp_kw) sp_fetchSearch(sp_kw);
+    });
+
+    /* 页面加载：带 keyword 参数则自动搜索，否则显示默认关键词 */
+    (function sp_init() {
+      var sp_kw = sp_getParam('keyword');
+      if (sp_kw) {
+        document.getElementById('sp_searchInput').value = sp_kw;
+        sp_fetchSearch(sp_kw);
+      } else {
+        document.getElementById('sp_searchInput').value = '高新万达';
+        sp_fetchSearch('高新万达');
+      }
+    })();
+  </script>
+</body>
+</html>

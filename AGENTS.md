@@ -6,7 +6,7 @@
   - 目录结构：frontend/ 下建 css/、js/、fonts/、images/ 子目录；
     fonts/ 存放 iconfont 图标文件（如果有）
 - 后端：backend/ 目录，Node.js + Express，RESTful+MVC 风格，
-  所有接口以 /api/ 为前缀，端口固定为 8412
+  所有接口以 /api/ 为前缀，端口固定为 8412。
 - 使用 express.static 托管 frontend/ 静态资源目录。
 - 后端通过 cors 中间件开放全部跨域访问，本配置仅用于课程作业。
 - 后端依赖安装：预先将 npm 源切换为国内镜像：

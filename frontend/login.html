@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!--
+  姓名：【苏鹏】 | 学号：【24002120412】 | 时间：2026-12-09 | 大模型：Trae 大模型
+  功能：高德地图移动端 - 登录 / 注册页（tab 切换合一）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/sp_boot.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>高德地图 - 登录 / 注册</title>
+  <link rel="stylesheet" href="css/sp_gaode.css">
+</head>
+<body>
+  <div class="sp_app sp_app_no_tab">
+    <div class="sp_login_wrap">
+      <a class="sp_login_close" href="index.html">✕</a>
+
+      <div class="sp_login_logo">📍</div>
+      <div class="sp_login_title" id="sp_loginTitle">嗨，欢迎回来</div>
+
+      <!-- tab 切换 -->
+      <div class="sp_login_tabs">
+        <span class="sp_active" id="sp_tab_login" onclick="sp_switchTab('login')">登录</span>
+        <span id="sp_tab_register" onclick="sp_switchTab('register')">注册</span>
+      </div>
+
+      <!-- 登录表单 -->
+      <form id="sp_form_login" onsubmit="return sp_submitLogin(event)">
+        <div class="sp_form_row">
+          <span class="sp_prefix">+86 ▾</span>
+          <input type="tel" id="sp_login_phone" placeholder="请输入手机号" maxlength="11">
+        </div>
+        <div class="sp_form_row">
+          <input type="password" id="sp_login_pwd" placeholder="请输入密码">
+        </div>
+        <div class="sp_agree">
+          <input type="checkbox" id="sp_login_agree" checked>
+          <label for="sp_login_agree">我已阅读并同意<a href="#">《服务条款》</a>和<a href="#">《隐私政策》</a></label>
+        </div>
+        <button type="submit" class="sp_btn sp_btn_blue">登录</button>
+      </form>
+
+      <!-- 注册表单（默认隐藏） -->
+      <form id="sp_form_register" onsubmit="return sp_submitRegister(event)" style="display:none;">
+        <div class="sp_form_row">
+          <input type="text" id="sp_reg_user" placeholder="请设置用户名">
+        </div>
+        <div class="sp_form_row">
+          <span class="sp_prefix">+86 ▾</span>
+          <input type="tel" id="sp_reg_phone" placeholder="请输入手机号" maxlength="11">
+        </div>
+        <div class="sp_form_row">
+          <input type="password" id="sp_reg_pwd" placeholder="请设置密码（6-16位）">
+        </div>
+        <div class="sp_agree">
+          <input type="checkbox" id="sp_reg_agree" checked>
+          <label for="sp_reg_agree">我已阅读并同意<a href="#">《服务条款》</a>和<a href="#">《隐私政策》</a></label>
+        </div>
+        <button type="submit" class="sp_btn sp_btn_blue">注册</button>
+      </form>
+
+      <div style="text-align:center;margin-top:14px;font-size:12px;color:#2B6CFF;">
+        <a href="#">账号密码登录</a> &nbsp;|&nbsp; <a href="#">登录遇到问题？</a>
+      </div>
+
+      <!-- 其他登录方式 -->
+      <div class="sp_other_login">
+        <div class="sp_ol_title">其他登录方式</div>
+        <div class="sp_ol_icons">
+          <span style="background:#00b4ff">📱</span>
+          <span style="background:#1677ff">支</span>
+          <span style="background:#ff5500">淘</span>
+          <span style="background:#09bb07">💬</span>
+          <span style="background:#12b7f5">Q</span>
+          <span style="background:#e6162d">微</span>
+        </div>
+        <div style="font-size:10px;color:#bbb;margin-top:16px;line-height:1.6;">
+          高德将根据第三方账号服务平台的授权范围获取您的信息
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    function sp_switchTab(sp_type) {
+      var sp_tl = document.getElementById('sp_tab_login');
+      var sp_tr = document.getElementById('sp_tab_register');
+      var sp_fl = document.getElementById('sp_form_login');
+      var sp_fr = document.getElementById('sp_form_register');
+      var sp_title = document.getElementById('sp_loginTitle');
+      if (sp_type === 'login') {
+        sp_tl.classList.add('sp_active'); sp_tr.classList.remove('sp_active');
+        sp_fl.style.display = ''; sp_fr.style.display = 'none';
+        sp_title.textContent = '嗨，欢迎回来';
+      } else {
+        sp_tr.classList.add('sp_active'); sp_tl.classList.remove('sp_active');
+        sp_fr.style.display = ''; sp_fl.style.display = 'none';
+        sp_title.textContent = '创建新账号';
+      }
+    }
+    function sp_submitLogin(e) {
+      e.preventDefault();
+      var sp_phone = document.getElementById('sp_login_phone').value.trim();
+      var sp_pwd = document.getElementById('sp_login_pwd').value;
+      if (!/^1\d{10}$/.test(sp_phone)) { alert('请输入正确的手机号'); return false; }
+      if (sp_pwd.length < 6) { alert('密码至少 6 位'); return false; }
+      if (!document.getElementById('sp_login_agree').checked) { alert('请先同意服务条款'); return false; }
+      alert('登录成功');
+      location.href = 'profile.html';
+      return false;
+    }
+    function sp_submitRegister(e) {
+      e.preventDefault();
+      var sp_user = document.getElementById('sp_reg_user').value.trim();
+      var sp_phone = document.getElementById('sp_reg_phone').value.trim();
+      var sp_pwd = document.getElementById('sp_reg_pwd').value;
+      if (!sp_user) { alert('请输入用户名'); return false; }
+      if (!/^1\d{10}$/.test(sp_phone)) { alert('请输入正确的手机号'); return false; }
+      if (!/^.{6,16}$/.test(sp_pwd)) { alert('密码需 6-16 位'); return false; }
+      if (!document.getElementById('sp_reg_agree').checked) { alert('请先同意服务条款'); return false; }
+      alert('注册成功，请登录');
+      sp_switchTab('login');
+      document.getElementById('sp_login_phone').value = sp_phone;
+      return false;
+    }
+  </script>
+</body>
+</html>

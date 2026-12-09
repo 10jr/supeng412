@@ -68,3 +68,174 @@
 > 3、创建前端首页 index.html，包括姓名苏鹏、学号24002120412、项目名称、项目类别（自选、模仿），所有完成的 html 页面的超链接。有 canvas 背景动画。主体是页面链接导航。页面美观。
 > 4、创建 readme.md，在根目录下，包括学号、姓名。
 ---
+---
+时间：2026-12-09
+大模型名称：Trae 大模型
+提示词全文：
+> 创建运行后台的 bat 文件，放在项目根目录：
+> 1、自动切换到 backend 目录再启动（用 %~dp0，双击时不受当前路径影响）；
+> 2、使用 chcp 65001 避免中文日志乱码；
+> 3、启动命令与 package.json 中的脚本保持一致；
+> 4、结尾加 pause，出错时窗口不关闭。
+---
+---
+时间：2026-12-09
+大模型名称：Trae 大模型
+提示词全文：
+> 在 frontend/ 下创建 database.html：
+> 1、页面有用户名、密码两个输入框，默认用户名 root，密码默认 060701，一个"测试连接"按钮；
+> 2、点击后调用后端接口 /api/db-test，把用户名密码发给后端；
+> 3、后端用 mysql2 尝试连接 MySQL，成功返回 { code:0, msg:"数据库连接成功", data:{ 数据库版本 } }，失败返回 code 非 0 和错误信息；
+> 4、前端把结果显示在页面上：成功用绿色，失败用红色，同时在控制台输出；
+> 5、数据库凭据从 backend/.env 读取，不要写死在代码里；
+> 6、完成后在 frontend/index.html 加上本页面的超链接入口。
+---
+---
+时间：2026-12-09
+大模型名称：Trae 大模型
+提示词全文：
+> 完成科技新闻列表页面：
+> 1、在 MySQL 中建表 sp_news，字段包含：id、title、summary、content、source、publish_time、cover_img；
+> 2、插入至少 8 条真实的科技新闻测试数据；
+> 3、后端提供 GET /api/news 接口，返回全部新闻（按发布时间倒序），统一 JSON 格式 { code, msg, data }；
+> 4、新建 frontend/news.html，页面顶部显示当前调用的接口地址，下方以列表展示新闻标题、摘要、来源、时间；
+> 5、数据用 fetch 获取，控制台输出返回数据；
+> 6、把建表与插入数据的 SQL 追加写入 backend/sp_database.md，接口信息追加写入 backend/sp_interface.md，本次提示词追加写入 supeng_prompt.md；
+> 7、在 frontend/index.html 增加入口链接。
+---
+---
+时间：2026-12-09
+大模型名称：Trae 大模型
+提示词全文：
+> 完成图文列表，图片可以使用网络图片或创建图片，创建一个新的表，网页显示后端接口链接和数据内容。
+> 完成图文列表页面：
+> 1、在 MySQL 中新建表 sp_gallery，字段：id、title、description、img_url、category、create_time，插入至少 8 条测试数据；
+> 2、后端提供 GET /api/gallery 接口，返回全部图文数据；
+> 3、新建 frontend/gallery.html，页面顶部显示接口地址，下方用网格布局展示"上图下文"卡片：图片、标题、描述；
+> 4、图片加载失败时显示占位色块，不要出现破图图标；
+> 5、页面适配手机宽度；
+> 6、记录写入 backend/sp_database.md、backend/sp_interface.md 和 supeng_prompt.md，并在首页加入口。
+---
+---
+时间：2026-12-09
+大模型名称：Trae 大模型
+提示词全文：
+> 好的，按这个方案修改后端代码
+> （背景：数据库连接测试页出现"请求异常"，诊断为直接双击用 file:// 打开页面时，
+> 前端相对路径 /api/db-test 被解析到 file:// 导致请求失败。方案：后端显式放开 CORS
+> 放行 file:// 的 null origin，前端把请求地址改为兼容 file:// 的绝对地址，使直接双击
+> 打开页面也能调用后端。）
+---
+---
+时间：2026-12-09
+大模型名称：Trae 大模型
+提示词全文：
+> 这是我要做的三级项目你先看看然后先帮我完成一、项目需求和实现；
+> git@github.com:10jr/supeng412.git 这是 git 地址先告诉我二、项目实现与发布要做什么；
+> 八个前端页面都是什么；
+> 没有注册页咋办帮我换一个（改为登录/注册 tab 合一，第 8 页换成打车页）；
+> 这是要做的三级项目的八个前端页的原图，帮我根据原图新建一个文件夹在里面做实现图，要求互通互相之间能点开。
+> （执行：从报告 .doc 提取 8 张原图，存入 frontend/images/reference/；新建公共样式 sp_gaode.css；
+> 完成 8 个前台页面 index/list/detail/profile/login/search/ai/taxi，模仿原图设计，移动端布局，
+> 底部导航栏互通；后端重启验证 8 页均可访问、页面间链接互通。）
+---
+---
+时间：2026-12-09
+大模型名称：DeepSeek-V4.1-Flash
+提示词全文：
+> 前端 JS API Key（页面地图渲染用）位置：frontend/js/config.js
+> AMAP_JS_KEY（Web端 JS API Key）：54e9c0328153453d65e2acc2e68d8393
+> AMAP_JS_CODE（安全密钥 jscode）：19e39ebe892f8ce6bc99ab6104baa251
+> 后端 Web 服务 Key（路线规划 / POI 搜索 / 地理编码，走后端代理）
+> AMAP_WEB_KEY：976f580cde73076fc3b0af9b2d318a8a
+> 这是高德地图的 key 可以使用这样就可以看到地图了
+> （执行：新建 frontend/js/config.js 存放 JS API Key 与安全密钥并动态加载 AMap 2.0；
+> 首页 index.html 与打车页 taxi.html 的地图区改为真实高德地图渲染 + 地点标注；
+> 后端 AMAP_WEB_KEY 写入 backend/.env 与 .env.example；浏览器验证地图渲染成功、控制台无报错。）
+---
+---
+时间：2026-12-09
+大模型名称：DeepSeek-V4.1-Flash
+提示词全文：
+> 可以让页面有搜索功能吗像高德地图一样搜索位置
+> （执行：后端新增 GET /api/amap/search，用 .env 的 AMAP_WEB_KEY 代理高德 place/text 接口，
+> 返回统一 { code, msg, data } 且字段 sp_ 前缀；search.html 改为按 URL 参数 keyword 动态搜索并渲染，
+> 支持城市切换、首条大卡片 + 列表；首页与探索页搜索框改为可输入并跳转 search.html?keyword=；
+> detail.html 支持 name/addr/tel/type/lng/lat/photo/rating 参数渲染并显示位置地图；
+> 接口文档追加到 sp_interface.md；验证：关键词「咖啡」返回真实 POI 20 条，空关键词返回 code=2。）
+---
+---
+时间：2026-12-09
+大模型名称：DeepSeek-V4.1-Flash
+提示词全文：
+> 把定位修改一下呗首页那个不是在大连东软信息学院
+> （执行：首页地图去掉写死的校园坐标，改用 AMap.Geolocation 浏览器真实定位，
+> 定位成功后按实际地址打点并居中；定位失败 / 拒绝授权时回落到大连市中山区青泥洼桥；
+> 右下角定位按钮改为重新定位；比例尺文字显示定位状态。）
+---
+---
+时间：2026-12-09
+大模型名称：DeepSeek-V4.1-Flash
+提示词全文：
+> 帮我检查其他页面的地图定位逻辑是否一致
+> （检查结论：首页已用真实定位；打车页 taxi.html 仍写死校园坐标且文字写死校名；
+> 详情页 detail.html 无经纬度时回落到旧校园坐标；list.html、search.html 无地图。
+> 修正：打车页改用 AMap.Geolocation 真实定位，上车点文字与地图标注联动更新，失败回落大连市中山区；
+> 详情页无坐标时回落大连市中心并使用 13 级缩放；验证 5 个页面均无写死校园坐标、无「东软」残留。）
+---
+---
+时间：2026-12-09
+大模型名称：DeepSeek-V4.1-Flash
+提示词全文：
+> 在当前项目根目录创建 AGENTS.md，写入以下规则：项目结构与技术栈（frontend 原生 HTML/CSS/JS 禁第三方库与 CDN、
+> backend Node.js+Express RESTful+MVC、接口 /api/ 前缀、端口 8412、express.static 托管 frontend、cors 全开放、
+> npm 镜像 npmmirror、MySQL 凭据写入 backend/.env 且不得出现在代码或 AGENTS.md 中、每表至少 8 条测试数据）、
+> 命名与注释（CSS 类名/JS 变量与函数名/数据库表名字段一律 sp_ 前缀、文件头注释块含姓名学号时间大模型）、
+> 记录文件（supeng_prompt.md、backend/sp_interface.md、backend/sp_database.md 一律追加写入、
+> 统一 JSON 响应 { code, msg, data }）、前端约定（数据与错误输出到控制台、新建页面在 frontend/index.html 加入口，
+> 文件名含 detail 的除外）。别忘了这个规则啊
+> （执行：重写项目根目录 AGENTS.md，密码按规则仍以 backend/.env 的 DB_PASSWORD 引用、不写明文；
+> 顺带核对首页入口规则，index.html 补「更多页面入口」链接 login.html、search.html、database.html、news.html、gallery.html，
+> 使除 detail.html 外所有页面均可从首页进入。）
+---
+---
+时间：2026-12-09
+大模型名称：DeepSeek-V4.1-Flash
+提示词全文：
+> 怎么我打开的所有接口不是以 /api/ 为前缀，端口固定为 8412（附截图：地址栏为
+> C:/Users/苏鹏/Desktop/三级项目/frontend/index.html）
+> （排查：地址栏是本地文件路径，说明页面是用 file:// 双击打开的，没有经过 Express 服务，
+> 所以看不到 http://localhost:8412 与 /api/ 前缀；后端 8412 实际在运行，/api/news 返回 code=0。
+> 处理：说明正确访问方式为 http://localhost:8412/；并让 sp_news.js、sp_gallery.js 增加 file:// 兜底，
+> 双击打开时也指向 http://localhost:8412，接口地址展示与请求统一走 8412 + /api/ 前缀。）
+---
+---
+时间：2026-12-09
+大模型名称：DeepSeek-V4.1-Flash
+提示词全文：
+> 能不能做到双击文件也是这样
+> （执行：新建 frontend/js/sp_boot.js，检测到 file:// 打开时先用 XHR 请求
+> http://localhost:8412/api/health 做健康检查，可用则 location.replace 跳转到
+> http://localhost:8412/同名页面（保留查询参数与 hash），后端未启动则显示「请先双击 start-backend.bat」提示页；
+> 在 frontend 下 11 个 HTML 页面的 head 中统一引入该脚本；验证脚本 200、/api/health code=0。）
+---
+---
+时间：2026-12-09
+大模型名称：DeepSeek-V4.1-Flash
+提示词全文：
+> AI智能助手那可以添加硅基运动sk-qlkystqmmupfwxangqmkqgcapssoyptzptfcmyhqldibyibj硅基运动密钥
+> （执行：SILICONFLOW_API_KEY 与 SILICONFLOW_MODEL 写入 backend/.env 与 .env.example（Key 仅后端持有）；
+> 后端新增 POST /api/ai/chat，用 fetch 代理硅基流动 /v1/chat/completions，system 提示词为高德出行助手、
+> 30 秒超时、统一 { code, msg, data }；ai.html 改为真实调用并用 textContent 渲染问答、失败时显示错误信息；
+> 补充 .sp_ai_user 气泡样式；重启后端实测 code=0 返回真实回答；接口文档追加 sp_interface.md。）
+---
+---
+时间：2026-12-09
+大模型名称：DeepSeek-V4.1-Flash
+提示词全文：
+> 好的，开始开发后台管理和仪表盘功能
+> （执行：新建 sp_poi 地点表并插入 10 条数据；新增 routes/sp_admin.js，提供 /api/admin 登录、news/gallery/poi 三实体
+> 列表搜索分页与增删改查、/api/admin/stats 统计；新建 admin.html（登录 + 选项卡 + 搜索 + 分页 + 弹窗增改 + 删除确认）、
+> dashboard.html（数字卡片 + 原生 Canvas 柱状图/饼图/折线图）、css/sp_admin.css；首页追加后台管理与仪表盘入口；
+> 记录 sp_database.md、sp_interface.md、supeng_prompt.md；重启后端实测登录、CRUD、搜索、统计、401 鉴权均通过。）
+---

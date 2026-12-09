@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!--
+  姓名：【苏鹏】 | 学号：【24002120412】 | 时间：2026-12-09 | 大模型：Trae 大模型
+  功能：高德地图移动端 - 高德打车页
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/sp_boot.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>高德地图 - 打车</title>
+  <link rel="stylesheet" href="css/sp_gaode.css">
+</head>
+<body>
+  <div class="sp_app">
+    <!-- 地图区（高德地图真实渲染） -->
+    <div class="sp_taxi_map">
+      <div id="sp_taxiMap" class="sp_map_canvas"></div>
+      <div class="sp_taxi_tip"><span id="sp_taxiTipName">正在定位…</span><div class="sp_tt_sub">附近最多人使用</div></div>
+      <div style="position:absolute;right:10px;top:14px;display:flex;flex-direction:column;gap:8px;">
+        <span style="width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 1px 4px rgba(0,0,0,0.15);">💬</span>
+        <span style="width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 1px 4px rgba(0,0,0,0.15);">🎟️</span>
+      </div>
+      <div class="sp_taxi_safety">🛡️ 安全出行，建议后排落座</div>
+    </div>
+
+    <!-- 行程面板 -->
+    <div class="sp_taxi_panel">
+      <div class="sp_taxi_row">
+        <div class="sp_dot sp_dot_on"></div>
+        <div class="sp_addr"><span id="sp_taxiPickup">正在定位…</span> <span style="color:#999;font-size:11px;">上车</span></div>
+      </div>
+      <div class="sp_taxi_row">
+        <div class="sp_dot sp_dot_off"></div>
+        <div class="sp_addr sp_addr_placeholder">你要去哪儿</div>
+      </div>
+
+      <!-- 快捷标签 -->
+      <div class="sp_taxi_quick">
+        <span>✨ AI叫车</span><span>✈ 接送机</span><span>⏰ 预约</span><span>👥 帮人叫车</span>
+      </div>
+
+      <!-- 回家/上班 -->
+      <div class="sp_taxi_home">
+        <div class="sp_th"><div class="sp_th_title">🏠 回家</div><div class="sp_th_sub">设置家地址</div></div>
+        <div class="sp_th"><div class="sp_th_title">💼 上班</div><div class="sp_th_sub">设置公司地址</div></div>
+      </div>
+
+      <!-- 车型图标 -->
+      <div class="sp_icon_grid" style="margin:10px 0 0;">
+        <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#2B6CFF">🚗</div><span class="sp_icon_label">高德拼车</span></div>
+        <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#52c41a">🚙</div><span class="sp_icon_label">顺风车</span></div>
+        <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#1890ff">🏢</div><span class="sp_icon_label">企业用车</span></div>
+        <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#722ed1">🧑‍✈️</div><span class="sp_icon_label">代驾</span></div>
+        <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#ff7a00">📦</div><span class="sp_icon_label">秒送</span></div>
+        <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#13c2c2">🌍</div><span class="sp_icon_label">出国游</span></div>
+        <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#faad14">🎁</div><span class="sp_icon_label">禄品中心</span></div>
+        <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#eb2f96">🎙️</div><span class="sp_icon_label">长按说话</span></div>
+        <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#8c8c8c">🚐</div><span class="sp_icon_label">包车</span></div>
+        <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#ff4d4f">👴</div><span class="sp_icon_label">助老打车</span></div>
+      </div>
+    </div>
+
+    <!-- 底部横幅 -->
+    <div style="background:#fff;margin:10px 12px;border-radius:12px;padding:12px;display:flex;align-items:center;gap:10px;">
+      <span style="font-size:22px;">🎯</span>
+      <div style="flex:1;">
+        <div style="font-size:13px;font-weight:600;">领任务完单</div>
+        <div style="font-size:11px;color:#ff7a00;">打车第二单半价 ›</div>
+      </div>
+    </div>
+
+    <!-- 底部导航 -->
+    <nav class="sp_tabbar">
+      <a href="index.html" class="sp_tab"><span class="sp_tab_icon">🏠</span>首页</a>
+      <a href="list.html" class="sp_tab"><span class="sp_tab_icon">🧭</span>探索</a>
+      <a href="ai.html" class="sp_tab sp_tab_ai"><span class="sp_tab_icon">🤖</span>AI</a>
+      <a href="taxi.html" class="sp_tab sp_tab_active"><span class="sp_tab_icon">🚕</span>打车</a>
+      <a href="profile.html" class="sp_tab"><span class="sp_tab_icon">👤</span>我的</a>
+    </nav>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script>
+    /* 初始化打车页地图：与首页一致，使用浏览器真实定位确定上车点 */
+    function sp_initTaxiMap(sp_AMap) {
+      var sp_default = [121.6186, 38.9160]; /* 默认中心：大连市中山区 */
+      var sp_map = new sp_AMap.Map('sp_taxiMap', {
+        zoom: 16,
+        center: sp_default,
+        viewMode: '2D',
+        resizeEnable: true
+      });
+      var sp_marker = null;
+
+      /* 更新上车点标注与文字 */
+      function sp_setPickup(sp_pos, sp_name) {
+        if (sp_marker) {
+          sp_map.remove(sp_marker);
+        }
+        sp_marker = new sp_AMap.Marker({
+          position: sp_pos,
+          title: '上车点：' + sp_name
+        });
+        sp_marker.setMap(sp_map);
+        document.getElementById('sp_taxiTipName').textContent = sp_name;
+        document.getElementById('sp_taxiPickup').textContent = sp_name;
+      }
+
+      sp_setPickup(sp_default, '大连市中山区');
+
+      /* 浏览器真实定位 */
+      var sp_geo = new sp_AMap.Geolocation({
+        enableHighAccuracy: true,
+        timeout: 8000,
+        zoomToAccuracy: true
+      });
+      sp_map.addControl(sp_geo);
+
+      sp_geo.getCurrentPosition(function (sp_status, sp_result) {
+        if (sp_status === 'complete' && sp_result.position) {
+          var sp_pos = [sp_result.position.lng, sp_result.position.lat];
+          var sp_name = sp_result.formattedAddress
+            || (sp_result.addressComponent && sp_result.addressComponent.district)
+            || '当前位置';
+          sp_setPickup(sp_pos, sp_name);
+          sp_map.setZoomAndCenter(16, sp_pos);
+          console.log('上车点定位成功：', sp_result);
+        } else {
+          console.error('上车点定位失败：', sp_status, sp_result);
+        }
+      });
+    }
+
+    sp_onAMapReady(sp_initTaxiMap);
+  </script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!--
+  姓名：【苏鹏】 | 学号：【24002120412】 | 时间：2026-12-09 | 大模型：Trae 大模型
+  功能：数据库连接测试页，输入用户名密码后调用 /api/db-test 测试 MySQL 连接，结果以颜色展示并输出控制台
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <script src="js/sp_boot.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库连接测试 · 三级项目</title>
+  <link rel="stylesheet" href="css/sp_style.css">
+  <style>
+    .sp_formCard { max-width: 460px; margin: 0 auto; padding: 32px 28px; }
+    .sp_formTitle { font-size: 22px; font-weight: 700; margin-bottom: 24px; text-align: center; }
+    .sp_formRow { margin-bottom: 18px; }
+    .sp_formLabel { display: block; font-size: 13px; color: rgba(240,240,245,0.75); margin-bottom: 6px; }
+    .sp_formInput { width: 100%; padding: 11px 14px; font-size: 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); color: #f0f0f5; outline: none; transition: border-color 0.2s; box-sizing: border-box; }
+    .sp_formInput:focus { border-color: #667eea; }
+    .sp_formBtn { width: 100%; padding: 12px; font-size: 15px; border: none; border-radius: 10px; cursor: pointer; color: #fff; background: linear-gradient(135deg,#667eea,#764ba2); transition: opacity 0.2s, transform 0.2s; }
+    .sp_formBtn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .sp_formBtn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .sp_result { margin-top: 20px; padding: 12px 14px; border-radius: 10px; font-size: 14px; min-height: 20px; word-break: break-all; }
+    .sp_resultSuccess { color: #4ade80; background: rgba(74,222,128,0.12); border: 1px solid rgba(74,222,128,0.4); }
+    .sp_resultFail { color: #f87171; background: rgba(248,113,113,0.12); border: 1px solid rgba(248,113,113,0.4); }
+  </style>
+</head>
+<body>
+  <!-- canvas 背景动画层 -->
+  <canvas id="sp_bgCanvas" class="sp_bgCanvas"></canvas>
+
+  <div class="sp_wrapper">
+    <div class="sp_card sp_formCard">
+      <h1 class="sp_formTitle">数据库连接测试</h1>
+      <div class="sp_formRow">
+        <label class="sp_formLabel" for="sp_username">用户名</label>
+        <input type="text" id="sp_username" class="sp_formInput" value="root">
+      </div>
+      <div class="sp_formRow">
+        <label class="sp_formLabel" for="sp_password">密码</label>
+        <input type="password" id="sp_password" class="sp_formInput" value="060701">
+      </div>
+      <button id="sp_testBtn" class="sp_formBtn">测试连接</button>
+      <div id="sp_result" class="sp_result"></div>
+    </div>
+
+    <footer class="sp_footer">© 2026 苏鹏 · 24002120412</footer>
+  </div>
+
+  <script src="js/sp_canvas.js"></script>
+  <script>
+    // 发起数据库连接测试：读取输入框值，POST 到 /api/db-test，按返回码着色展示并输出控制台
+    function sp_testDb() {
+      var sp_username = document.getElementById('sp_username').value;
+      var sp_password = document.getElementById('sp_password').value;
+      var sp_resultEl = document.getElementById('sp_result');
+      var sp_btn = document.getElementById('sp_testBtn');
+
+      sp_btn.disabled = true;
+      sp_resultEl.textContent = '正在测试连接...';
+      sp_resultEl.className = 'sp_result';
+
+      // 兼容直接双击打开（file:// 协议）：此时相对路径会被浏览器解析到 file://，
+      // 导致请求失败；file:// 下显式指向本机后端服务，http(s) 下沿用当前源
+      var sp_apiBase = (window.location.protocol === 'file:') ? 'http://localhost:8412' : window.location.origin;
+      var sp_apiUrl = sp_apiBase + '/api/db-test';
+
+      fetch(sp_apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: sp_username, password: sp_password })
+      })
+        .then(function (sp_res) { return sp_res.json(); })
+        .then(function (sp_data) {
+          console.log('数据库连接测试返回：', sp_data);
+          if (sp_data.code === 0) {
+            sp_resultEl.textContent = sp_data.msg + '（数据库版本：' + sp_data.data.sp_version + '）';
+            sp_resultEl.className = 'sp_result sp_resultSuccess';
+          } else {
+            sp_resultEl.textContent = sp_data.msg;
+            sp_resultEl.className = 'sp_result sp_resultFail';
+            console.error('数据库连接失败：', sp_data);
+          }
+        })
+        .catch(function (sp_err) {
+          console.error('数据库测试请求异常：', sp_err);
+          sp_resultEl.textContent = '请求异常：' + sp_err.message;
+          sp_resultEl.className = 'sp_result sp_resultFail';
+        })
+        .finally(function () { sp_btn.disabled = false; });
+    }
+
+    document.getElementById('sp_testBtn').addEventListener('click', sp_testDb);
+  </script>
+</body>
+</html>

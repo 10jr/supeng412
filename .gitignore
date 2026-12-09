@@ -11,3 +11,4 @@ npm-debug.log*
 
 # IDE / 工具生成目录
 .screenshots/
+.trae-html-share-packages/
