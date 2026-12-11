@@ -239,3 +239,33 @@
 > dashboard.html（数字卡片 + 原生 Canvas 柱状图/饼图/折线图）、css/sp_admin.css；首页追加后台管理与仪表盘入口；
 > 记录 sp_database.md、sp_interface.md、supeng_prompt.md；重启后端实测登录、CRUD、搜索、统计、401 鉴权均通过。）
 ---
+
+---
+时间：2026-12-11
+大模型名称：DeepSeek-V4.1-Flash
+提示词全文：
+> 好的，改成后台静默运行
+> （执行：重写 start-backend.bat，改为双击后在后台静默启动 node server.js，不弹常驻黑窗口；
+> 启动前先做 /api/health 检查，已在运行则直接提示不重复启动；启动后轮询最多 15 秒确认成功并输出日志路径；
+> 保留 UTF-8 with BOM + CRLF 编码；已实测双击启动成功、二次双击提示"已在后台运行"。）
+---
+
+---
+时间：2026-12-11
+大模型名称：DeepSeek-V4.1-Flash
+提示词全文：
+> 可以在探索这块的详情页点击多加几个吗点进去只有七贤岭森林公园
+> （执行：list.html 两个横向区块改为由 sp_oasisData / sp_styleData 两组数据渲染，共 8 张卡片；
+> 每张卡片链接 detail.html 并携带 name/addr/type/rating/lng/lat/photo 参数，
+> 点击可进入各自不同的地点详情页；卡片用 textContent 渲染防 XSS，控制台输出渲染结果。）
+---
+
+---
+时间：2026-12-11
+大模型名称：DeepSeek-V4.1-Flash
+提示词全文：
+> 点开内容也改一下啊
+> （执行：detail.html 正文改为按地点渲染，新增 sp_detailTexts 八处地点的专属介绍，
+> 未匹配时按 name/addr/type 生成通用介绍、无参数时回落七贤岭森林公园；
+> 评分标签 sp_rateTags 随 rating 变化；正文用 textContent 构建并输出到控制台。）
+---

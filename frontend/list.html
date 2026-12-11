@@ -34,39 +34,13 @@
       <div class="sp_icon_item"><div class="sp_icon_circle" style="background:#8c8c8c">⋯</div><span class="sp_icon_label">全部分类</span></div>
     </div>
 
-    <!-- 探索城市绿洲 -->
+    <!-- 探索城市绿洲（卡片由下方脚本按数据渲染，点击进入对应地点详情） -->
     <div class="sp_section_title">探索城市绿洲</div>
-    <div class="sp_hscroll">
-      <a class="sp_card_img" href="detail.html?id=1">
-        <img src="https://picsum.photos/seed/gaode-oasis1/300/220" alt="">
-        <div class="sp_ci_body"><div class="sp_ci_title">低碳公园</div><div class="sp_ci_desc">城市中的绿色氧吧</div><div class="sp_ci_dist">距您 3.2公里</div></div>
-      </a>
-      <a class="sp_card_img" href="detail.html?id=2">
-        <img src="https://picsum.photos/seed/gaode-oasis2/300/220" alt="">
-        <div class="sp_ci_body"><div class="sp_ci_title">西城生态旅游区</div><div class="sp_ci_desc">徒步观景好去处</div><div class="sp_ci_dist">距您 5.8公里</div></div>
-      </a>
-      <a class="sp_card_img" href="detail.html?id=3">
-        <img src="https://picsum.photos/seed/gaode-oasis3/300/220" alt="">
-        <div class="sp_ci_body"><div class="sp_ci_title">滨海木栈道</div><div class="sp_ci_desc">吹海风看日落</div><div class="sp_ci_dist">距您 1.5公里</div></div>
-      </a>
-    </div>
+    <div class="sp_hscroll" id="sp_oasisList"></div>
 
     <!-- 解锁风格灵感 -->
     <div class="sp_section_title">解锁风格灵感</div>
-    <div class="sp_hscroll">
-      <a class="sp_card_img" href="detail.html?id=4">
-        <img src="https://picsum.photos/seed/gaode-style1/300/220" alt="">
-        <div class="sp_ci_body"><div class="sp_ci_title">文艺咖啡馆</div><div class="sp_ci_desc">打卡拍照圣地</div><div class="sp_ci_dist">距您 2.1公里</div></div>
-      </a>
-      <a class="sp_card_img" href="detail.html?id=5">
-        <img src="https://picsum.photos/seed/gaode-style2/300/220" alt="">
-        <div class="sp_ci_body"><div class="sp_ci_title">复古市集</div><div class="sp_ci_desc">周末淘货天堂</div><div class="sp_ci_dist">距您 4.0公里</div></div>
-      </a>
-      <a class="sp_card_img" href="detail.html?id=6">
-        <img src="https://picsum.photos/seed/gaode-style3/300/220" alt="">
-        <div class="sp_ci_body"><div class="sp_ci_title">独立书店</div><div class="sp_ci_desc">安静阅读时光</div><div class="sp_ci_dist">距您 2.7公里</div></div>
-      </a>
-    </div>
+    <div class="sp_hscroll" id="sp_styleList"></div>
 
     <!-- 底部导航 -->
     <nav class="sp_tabbar">
@@ -86,6 +60,74 @@
       window.location.href = 'search.html' + (sp_kw ? ('?keyword=' + encodeURIComponent(sp_kw)) : '');
       return false;
     }
+
+    /* 探索数据：每个地点都带经纬度与详情参数，点击后可进入各自的详情页 */
+    var sp_oasisData = [
+      { sp_title: '七贤岭森林公园', sp_desc: '城市中的绿色氧吧', sp_dist: '距您 3.2公里', sp_addr: '大连市甘井子区七贤岭凌水路', sp_type: '森林公园', sp_rating: '4.6', sp_lng: 121.5310, sp_lat: 38.8560, sp_seed: 'gaode-oasis1' },
+      { sp_title: '星海广场', sp_desc: '亚洲最大城市广场', sp_dist: '距您 6.8公里', sp_addr: '大连市沙河口区中山路572号', sp_type: '城市广场', sp_rating: '4.8', sp_lng: 121.5876, sp_lat: 38.8805, sp_seed: 'gaode-oasis2' },
+      { sp_title: '滨海路木栈道', sp_desc: '吹海风看日落', sp_dist: '距您 1.5公里', sp_addr: '大连市中山区滨海路', sp_type: '海滨步道', sp_rating: '4.7', sp_lng: 121.6400, sp_lat: 38.8700, sp_seed: 'gaode-oasis3' },
+      { sp_title: '劳动公园', sp_desc: '市中心的老牌公园', sp_dist: '距您 4.3公里', sp_addr: '大连市中山区解放路5号', sp_type: '综合公园', sp_rating: '4.5', sp_lng: 121.6180, sp_lat: 38.9080, sp_seed: 'gaode-oasis4' }
+    ];
+
+    var sp_styleData = [
+      { sp_title: '文艺咖啡馆', sp_desc: '打卡拍照圣地', sp_dist: '距您 2.1公里', sp_addr: '大连市中山区南山路', sp_type: '咖啡馆', sp_rating: '4.4', sp_lng: 121.6250, sp_lat: 38.9060, sp_seed: 'gaode-style1' },
+      { sp_title: '东港威尼斯水城', sp_desc: '欧式风情街区', sp_dist: '距您 5.2公里', sp_addr: '大连市中山区港浦路20号', sp_type: '特色街区', sp_rating: '4.6', sp_lng: 121.6700, sp_lat: 38.9250, sp_seed: 'gaode-style2' },
+      { sp_title: '十五库艺术中心', sp_desc: '老仓库改造文创园', sp_dist: '距您 6.1公里', sp_addr: '大连市中山区港湾街1号', sp_type: '文创园区', sp_rating: '4.3', sp_lng: 121.6570, sp_lat: 38.9290, sp_seed: 'gaode-style3' },
+      { sp_title: '老虎滩海洋公园', sp_desc: '亲子游玩首选', sp_dist: '距您 8.4公里', sp_addr: '大连市中山区滨海中路9号', sp_type: '海洋公园', sp_rating: '4.7', sp_lng: 121.6753, sp_lat: 38.8732, sp_seed: 'gaode-style4' }
+    ];
+
+    /* 生成单张卡片，点击后携带该地点参数进入详情页 */
+    function sp_createCard(sp_item) {
+      var sp_photo = 'https://picsum.photos/seed/' + sp_item.sp_seed + '/300/220';
+      var sp_href = 'detail.html?' + [
+        'name=' + encodeURIComponent(sp_item.sp_title),
+        'addr=' + encodeURIComponent(sp_item.sp_addr),
+        'type=' + encodeURIComponent(sp_item.sp_type),
+        'rating=' + encodeURIComponent(sp_item.sp_rating),
+        'lng=' + sp_item.sp_lng,
+        'lat=' + sp_item.sp_lat,
+        'photo=' + encodeURIComponent(sp_photo)
+      ].join('&');
+
+      var sp_a = document.createElement('a');
+      sp_a.className = 'sp_card_img';
+      sp_a.href = sp_href;
+
+      var sp_img = document.createElement('img');
+      sp_img.src = sp_photo;
+      sp_img.alt = sp_item.sp_title;
+
+      var sp_body = document.createElement('div');
+      sp_body.className = 'sp_ci_body';
+      var sp_t = document.createElement('div');
+      sp_t.className = 'sp_ci_title';
+      sp_t.textContent = sp_item.sp_title;
+      var sp_d = document.createElement('div');
+      sp_d.className = 'sp_ci_desc';
+      sp_d.textContent = sp_item.sp_desc;
+      var sp_s = document.createElement('div');
+      sp_s.className = 'sp_ci_dist';
+      sp_s.textContent = sp_item.sp_dist;
+      sp_body.appendChild(sp_t);
+      sp_body.appendChild(sp_d);
+      sp_body.appendChild(sp_s);
+
+      sp_a.appendChild(sp_img);
+      sp_a.appendChild(sp_body);
+      return sp_a;
+    }
+
+    /* 渲染两组卡片 */
+    function sp_renderList(sp_boxId, sp_data) {
+      var sp_box = document.getElementById(sp_boxId);
+      for (var sp_i = 0; sp_i < sp_data.length; sp_i++) {
+        sp_box.appendChild(sp_createCard(sp_data[sp_i]));
+      }
+      console.log('[探索页] ' + sp_boxId + ' 渲染 ' + sp_data.length + ' 张卡片', sp_data);
+    }
+
+    sp_renderList('sp_oasisList', sp_oasisData);
+    sp_renderList('sp_styleList', sp_styleData);
   </script>
 </body>
 </html>

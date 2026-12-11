@@ -1,41 +1,59 @@
 ﻿@echo off
-REM 姓名：【苏鹏】 | 学号：【24002120412】 | 时间：2026-12-09 | 大模型：Trae 大模型
-REM 功能：双击启动后端服务。自动切到 backend 目录（用 %~dp0，不受当前路径影响），
-REM       chcp 65001 防中文乱码，启动命令与 package.json 的 start 脚本一致，结尾 pause 防窗口关闭。
+REM 姓名：【苏鹏】 | 学号：【24002120412】 | 时间：2026-12-11 | 大模型：DeepSeek-V4.1-Flash
+REM 功能：双击后在后台静默启动后端服务（不弹出常驻黑窗口）。
+REM       已运行时直接提示，不重复启动；启动结果会自动检测并显示。
 REM 注意：本文件以 UTF-8 with BOM + CRLF 保存，cmd 才能正确解析其中的中文。
 
 chcp 65001 >nul
-title 三级项目 - 后端服务 (端口 8412)
+title 三级项目 - 启动后端（后台静默）
+setlocal
 
-REM 切换到脚本所在目录下的 backend（pushd 支持跨盘符）
-pushd "%~dp0backend"
+set "SP_BACKEND=%~dp0backend"
+set "SP_LOG=%TEMP%\sp_backend.log"
 
-echo ============================================
-echo   三级项目后端启动中...
-echo   当前目录: %cd%
-echo   访问地址: http://localhost:8412/
-echo   停止服务: 在此窗口按 Ctrl+C
-echo ============================================
-echo.
-
-REM 检测 node 是否在 PATH，若不在则尝试补全常见安装路径（保证双击可用）
+REM 检测 node 是否在 PATH，若不在则补全本地安装路径（保证双击可用）
 where node >nul 2>nul
 if errorlevel 1 (
-    echo [提示] 未在 PATH 中找到 node，正在尝试本地 node 路径...
     if exist "%USERPROFILE%\.local\lib\nodejs\node.exe" (
         set "PATH=%USERPROFILE%\.local\lib\nodejs;%PATH%"
-        echo [提示] 已添加: %USERPROFILE%\.local\lib\nodejs
     ) else (
         echo [错误] 未找到 node.exe，请先安装 Node.js 或将其加入 PATH。
-        goto :sp_end
+        pause
+        exit /b 1
     )
 )
 
-REM 启动命令与 package.json 中 scripts.start 保持一致（call 调用 npm.cmd）
-call npm start
+REM 已在运行则无需重复启动
+powershell -NoProfile -Command "try{$null=Invoke-WebRequest 'http://localhost:8412/api/health' -UseBasicParsing -TimeoutSec 3; exit 0}catch{exit 1}" >nul 2>nul
+if not errorlevel 1 (
+    echo [提示] 后端已在后台运行: http://localhost:8412/
+    timeout /t 3 >nul
+    exit /b 0
+)
 
-:sp_end
-echo.
-echo [服务已退出] 退出码: %errorlevel%
-pause
-popd
+echo 正在后台启动后端服务...
+powershell -NoProfile -WindowStyle Hidden -Command "Start-Process -FilePath 'node' -ArgumentList 'server.js' -WorkingDirectory '%SP_BACKEND%' -WindowStyle Hidden -RedirectStandardOutput '%SP_LOG%' -RedirectStandardError '%SP_LOG%.err'"
+
+REM 最多等待 15 秒，轮询健康检查确认启动成功
+set "SP_OK="
+for /l %%i in (1,1,15) do (
+    powershell -NoProfile -Command "try{$null=Invoke-WebRequest 'http://localhost:8412/api/health' -UseBasicParsing -TimeoutSec 2; exit 0}catch{exit 1}" >nul 2>nul
+    if not errorlevel 1 (set "SP_OK=1" & goto :sp_done)
+    timeout /t 1 >nul
+)
+
+:sp_done
+if defined SP_OK (
+    echo [成功] 后端已静默运行: http://localhost:8412/
+    echo        运行日志: %SP_LOG%
+    echo        停止服务: 任务管理器结束 node.exe
+    echo        访问页面: http://localhost:8412/
+) else (
+    echo [失败] 后端启动超时，请查看日志: %SP_LOG%
+    echo        如需人工查看报错，可在 backend 目录执行: npm start
+    pause
+    exit /b 1
+)
+
+timeout /t 3 >nul
+exit /b 0
