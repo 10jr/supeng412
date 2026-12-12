@@ -7,8 +7,10 @@
 
   var sp_apiBase = (window.location.protocol === 'file:') ? 'http://localhost:8412' : window.location.origin;
   var sp_token = localStorage.getItem('sp_admin_token') || '';
+  /* 线上（GitHub Pages）无后端：改为读取静态快照并本地计算统计 */
+  var sp_isOffline = !((window.location.protocol === 'file:') || /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname));
 
-  if (!sp_token) {
+  if (!sp_token && !sp_isOffline) {
     window.location.href = 'admin.html';
     return;
   }
@@ -214,8 +216,91 @@
     sp_drawLine(document.getElementById('sp_lineChart'), sp_statsData.sp_recent7Days);
   }
 
+  /* ===== 数字卡片 + 图表渲染 ===== */
+  function sp_applyStats(sp_s) {
+    sp_statsData = sp_s;
+    document.getElementById('sp_cardNews').innerHTML = sp_s.sp_cards.sp_newsTotal + '<small>条</small>';
+    document.getElementById('sp_cardGallery').innerHTML = sp_s.sp_cards.sp_galleryTotal + '<small>条</small>';
+    document.getElementById('sp_cardPoi').innerHTML = sp_s.sp_cards.sp_poiTotal + '<small>个</small>';
+    document.getElementById('sp_cardCate').innerHTML = sp_s.sp_cards.sp_categoryTotal + '<small>类</small>';
+    sp_renderAll();
+  }
+
+  /* ===== 线上静态快照：本地计算统计 ===== */
+  function sp_buildStats(sp_news, sp_gallery, sp_poi) {
+    var sp_pad = function (sp_n) { return sp_n < 10 ? '0' + sp_n : '' + sp_n; };
+
+    var sp_groups = {};
+    sp_poi.forEach(function (sp_p) {
+      var sp_c = sp_p.category || '未分类';
+      sp_groups[sp_c] = (sp_groups[sp_c] || 0) + 1;
+    });
+    var sp_poiCategory = Object.keys(sp_groups).map(function (sp_k) {
+      return { sp_name: sp_k, sp_value: sp_groups[sp_k] };
+    });
+
+    var sp_days = [];
+    for (var sp_i = 6; sp_i >= 0; sp_i--) {
+      var sp_d = new Date();
+      sp_d.setDate(sp_d.getDate() - sp_i);
+      sp_days.push({
+        sp_key: sp_d.getFullYear() + '-' + sp_pad(sp_d.getMonth() + 1) + '-' + sp_pad(sp_d.getDate()),
+        sp_name: sp_pad(sp_d.getMonth() + 1) + '-' + sp_pad(sp_d.getDate()),
+        sp_value: 0
+      });
+    }
+    var sp_addDay = function (sp_time) {
+      var sp_t = new Date(sp_time);
+      if (isNaN(sp_t.getTime())) { return; }
+      var sp_key = sp_t.getFullYear() + '-' + sp_pad(sp_t.getMonth() + 1) + '-' + sp_pad(sp_t.getDate());
+      sp_days.forEach(function (sp_day) { if (sp_day.sp_key === sp_key) { sp_day.sp_value++; } });
+    };
+    sp_news.forEach(function (sp_n) { sp_addDay(sp_n.publish_time); });
+    sp_gallery.forEach(function (sp_g) { sp_addDay(sp_g.create_time); });
+
+    var sp_cateSet = {};
+    sp_gallery.concat(sp_poi).forEach(function (sp_r) {
+      if (sp_r.category) { sp_cateSet[sp_r.category] = 1; }
+    });
+
+    return {
+      sp_cards: {
+        sp_newsTotal: sp_news.length,
+        sp_galleryTotal: sp_gallery.length,
+        sp_poiTotal: sp_poi.length,
+        sp_categoryTotal: Object.keys(sp_cateSet).length
+      },
+      sp_poiCategory: sp_poiCategory,
+      sp_typeRatio: [
+        { sp_name: '科技新闻', sp_value: sp_news.length },
+        { sp_name: '图文内容', sp_value: sp_gallery.length },
+        { sp_name: '地点信息', sp_value: sp_poi.length }
+      ],
+      sp_recent7Days: sp_days
+    };
+  }
+
   /* ===== 加载统计数据 ===== */
   function sp_loadStats() {
+    if (sp_isOffline) {
+      Promise.all([
+        fetch('data/sp_news.json').then(function (sp_r) { return sp_r.json(); }),
+        fetch('data/sp_gallery.json').then(function (sp_r) { return sp_r.json(); }),
+        fetch('data/sp_poi.json').then(function (sp_r) { return sp_r.json(); })
+      ]).then(function (sp_all) {
+        var sp_s = sp_buildStats(
+          (sp_all[0].data && sp_all[0].data.list) || [],
+          (sp_all[1].data && sp_all[1].data.list) || [],
+          (sp_all[2].data && sp_all[2].data.list) || []
+        );
+        console.log('线上静态统计：', sp_s);
+        sp_applyStats(sp_s);
+      }).catch(function (sp_err) {
+        console.error('静态统计失败：', sp_err);
+      });
+      return;
+    }
+
     fetch(sp_apiBase + '/api/admin/stats', {
       headers: { 'Authorization': 'Bearer ' + sp_token }
     }).then(function (sp_r) {
@@ -232,14 +317,7 @@
         console.error('统计接口失败：', sp_data.msg);
         return;
       }
-      sp_statsData = sp_data.data;
-
-      document.getElementById('sp_cardNews').innerHTML = sp_statsData.sp_cards.sp_newsTotal + '<small>条</small>';
-      document.getElementById('sp_cardGallery').innerHTML = sp_statsData.sp_cards.sp_galleryTotal + '<small>条</small>';
-      document.getElementById('sp_cardPoi').innerHTML = sp_statsData.sp_cards.sp_poiTotal + '<small>个</small>';
-      document.getElementById('sp_cardCate').innerHTML = sp_statsData.sp_cards.sp_categoryTotal + '<small>类</small>';
-
-      sp_renderAll();
+      sp_applyStats(sp_data.data);
     }).catch(function (sp_err) {
       console.error('统计数据请求异常：', sp_err);
     });

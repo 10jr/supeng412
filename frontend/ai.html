@@ -56,6 +56,16 @@
       document.getElementById('sp_ai_input').value = sp_q;
       sp_sendQuestion();
     }
+    /* 线上演示：按关键词返回预设示例回答（无后端时使用） */
+    function sp_demoAnswer(sp_q) {
+      if (/咖啡|下午茶/.test(sp_q)) return '推荐星海广场附近的咖啡馆，环境安静、适合小坐；也可以到搜索页输入"咖啡"查看地点。';
+      if (/聚餐|吃饭|美食|餐厅/.test(sp_q)) return '朋友聚餐可以去万达广场一带，餐厅选择多、交通便利；想安静些可选海鲜酒楼。';
+      if (/景点|玩|逛|旅游/.test(sp_q)) return '建议路线：星海广场 → 滨海路木栈道 → 老虎滩海洋公园，一天时间刚好。';
+      if (/路线|怎么走|地铁|公交/.test(sp_q)) return '可先乘地铁到市中心，再换乘公交或步行；确定目的地后可在搜索页查看地址。';
+      if (/住|酒店/.test(sp_q)) return '中山区与星海广场周边酒店较多，靠近商圈与海景，出行方便。';
+      return '可以告诉我你想去哪儿、想吃什么或想去哪类地方，我会给出推荐。';
+    }
+
     function sp_sendQuestion() {
       var sp_input = document.getElementById('sp_ai_input');
       var sp_q = sp_input.value.trim();
@@ -75,6 +85,14 @@
       sp_box.appendChild(sp_reply);
 
       sp_input.value = '';
+
+      /* 线上（GitHub Pages）无后端：返回预设演示回答，并明确标注 */
+      var sp_isLocalHost = (window.location.protocol === 'file:') || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+      if (!sp_isLocalHost) {
+        sp_reply.textContent = '【线上演示回答】' + sp_demoAnswer(sp_q)
+          + '\n（线上无后端，此为预设示例；真实大模型回答请在本地运行后端后体验）';
+        return;
+      }
 
       /* 调用后端 /api/ai/chat（后端代理硅基流动大模型） */
       var sp_apiBase = (window.location.protocol === 'file:') ? 'http://localhost:8412' : window.location.origin;

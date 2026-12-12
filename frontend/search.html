@@ -88,6 +88,38 @@
 
       var sp_url = sp_apiBase + '/api/amap/search?keywords=' + encodeURIComponent(sp_kw)
         + '&city=' + encodeURIComponent(sp_city) + '&offset=20';
+
+      /* 线上（GitHub Pages）无后端：在本地静态快照 sp_poi 中做关键字筛选 */
+      var sp_isLocalHost = (window.location.protocol === 'file:') || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+      if (!sp_isLocalHost) {
+        fetch('data/sp_poi.json').then(function (sp_r) { return sp_r.json(); })
+          .then(function (sp_data) {
+            var sp_all = (sp_data.data && sp_data.data.list) || [];
+            var sp_k = sp_kw.toLowerCase();
+            var sp_hit = sp_all.filter(function (sp_p) {
+              return [sp_p.name, sp_p.address, sp_p.category].join(' ').toLowerCase().indexOf(sp_k) !== -1;
+            });
+            sp_hint.textContent = '线上静态演示：在本地地点库（共 ' + sp_all.length + ' 条）中匹配到 ' + sp_hit.length + ' 条';
+            sp_render(sp_kw, sp_hit.map(function (sp_p) {
+              return {
+                sp_name: sp_p.name,
+                sp_address: sp_p.address,
+                sp_type: sp_p.category,
+                sp_tel: sp_p.tel,
+                sp_lng: sp_p.lng,
+                sp_lat: sp_p.lat,
+                sp_rating: sp_p.rating,
+                sp_photo: ''
+              };
+            }));
+          })
+          .catch(function (sp_err) {
+            console.error('静态快照读取失败：', sp_err);
+            sp_hint.textContent = '静态快照读取失败：' + sp_err.message;
+          });
+        return;
+      }
+
       fetch(sp_url)
         .then(function (sp_r) { return sp_r.json(); })
         .then(function (sp_res) {
