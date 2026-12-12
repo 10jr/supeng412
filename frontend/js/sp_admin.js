@@ -24,6 +24,7 @@
       columns: [
         { k: 'id', t: 'ID' },
         { k: 'title', t: '标题' },
+        { k: 'summary', t: '摘要' },
         { k: 'source', t: '来源' },
         { k: 'publish_time', t: '发布时间' }
       ],
@@ -41,6 +42,7 @@
       columns: [
         { k: 'id', t: 'ID' },
         { k: 'title', t: '标题' },
+        { k: 'description', t: '描述' },
         { k: 'category', t: '分类' },
         { k: 'create_time', t: '创建时间' }
       ],
@@ -119,7 +121,9 @@
       })
       .catch(function (sp_err) {
         console.error('登录请求异常：', sp_err);
-        sp_msg.textContent = '请求异常，请确认后端已启动（http://localhost:8412）';
+        sp_msg.textContent = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
+          ? '请求异常，请确认后端已启动（http://localhost:8412）'
+          : '当前为线上静态演示版：后台管理需在本地运行后端（http://localhost:8412）';
       });
   };
 
@@ -210,6 +214,12 @@
 
       var sp_tdOp = document.createElement('td');
       sp_tdOp.className = 'sp_op';
+
+      var sp_view = document.createElement('a');
+      sp_view.textContent = '详情';
+      sp_view.className = 'sp_view';
+      sp_view.onclick = function () { sp_openDetail(sp_row); };
+      sp_tdOp.appendChild(sp_view);
 
       var sp_edit = document.createElement('a');
       sp_edit.textContent = '编辑';
@@ -363,6 +373,116 @@
         alert('删除异常：' + sp_err.message);
       });
   }
+
+  /* ===== 详情查看 ===== */
+  var sp_detailRow = null;
+
+  function sp_addEl(sp_parent, sp_tag, sp_cls, sp_text) {
+    var sp_el = document.createElement(sp_tag);
+    if (sp_cls) {
+      sp_el.className = sp_cls;
+    }
+    if (sp_text !== undefined && sp_text !== null) {
+      sp_el.textContent = sp_text;
+    }
+    sp_parent.appendChild(sp_el);
+    return sp_el;
+  }
+
+  /* 封面图：加载失败时隐藏，不显示破图 */
+  function sp_addCover(sp_parent, sp_src) {
+    if (!sp_src) {
+      return;
+    }
+    var sp_img = document.createElement('img');
+    sp_img.className = 'sp_detailCover';
+    sp_img.src = sp_src;
+    sp_img.alt = '封面图';
+    sp_img.onerror = function () { sp_img.style.display = 'none'; };
+    sp_parent.appendChild(sp_img);
+  }
+
+  function sp_addChips(sp_parent, sp_items) {
+    var sp_wrap = sp_addEl(sp_parent, 'div', 'sp_chips');
+    sp_items.forEach(function (sp_item) {
+      if (sp_item) {
+        sp_addEl(sp_wrap, 'span', 'sp_chip', sp_item);
+      }
+    });
+  }
+
+  /* 长文本按换行拆成段落，段落过多时只保留前 6 段 */
+  function sp_addParagraphs(sp_parent, sp_text) {
+    var sp_box = sp_addEl(sp_parent, 'div', 'sp_detailText');
+    var sp_lines = String(sp_text || '').split(/\n+/).filter(function (sp_l) {
+      return sp_l.trim() !== '';
+    });
+    if (!sp_lines.length) {
+      sp_addEl(sp_box, 'p', 'sp_detailEmpty', '暂无更多内容');
+      return;
+    }
+    sp_lines.slice(0, 6).forEach(function (sp_l) {
+      sp_addEl(sp_box, 'p', '', sp_l.trim());
+    });
+  }
+
+  function sp_starText(sp_rating) {
+    var sp_n = Math.max(0, Math.min(5, Math.round(Number(sp_rating) || 0)));
+    var sp_full = '★★★★★'.slice(0, sp_n);
+    var sp_empty = '☆☆☆☆☆'.slice(0, 5 - sp_n);
+    return sp_full + sp_empty;
+  }
+
+  window.sp_openDetail = function (sp_row) {
+    sp_detailRow = sp_row;
+    var sp_cfg = sp_entityCfg[sp_entity];
+    var sp_box = document.getElementById('sp_detailBox');
+    document.getElementById('sp_detailModalTitle').textContent = sp_cfg.label + ' 详情';
+    sp_box.innerHTML = '';
+
+    if (sp_entity === 'news') {
+      sp_addCover(sp_box, sp_row.cover_img);
+      sp_addEl(sp_box, 'div', 'sp_detailName', sp_row.title);
+      sp_addChips(sp_box, ['来源：' + (sp_row.source || '未填写'), '发布：' + sp_fmtTime(sp_row.publish_time), '#' + sp_row.id]);
+      if (sp_row.summary) {
+        sp_addEl(sp_box, 'div', 'sp_summaryBox', '摘要：' + sp_row.summary);
+      }
+      sp_addParagraphs(sp_box, sp_row.content);
+    } else if (sp_entity === 'gallery') {
+      sp_addCover(sp_box, sp_row.img_url);
+      sp_addEl(sp_box, 'div', 'sp_detailName', sp_row.title);
+      sp_addChips(sp_box, ['分类：' + (sp_row.category || '未分类'), '创建：' + sp_fmtTime(sp_row.create_time), '#' + sp_row.id]);
+      sp_addParagraphs(sp_box, sp_row.description);
+    } else {
+      sp_addEl(sp_box, 'div', 'sp_detailName', sp_row.name);
+      var sp_starRow = sp_addEl(sp_box, 'div', 'sp_starRow');
+      sp_addEl(sp_starRow, 'span', 'sp_starBig', sp_starText(sp_row.rating));
+      sp_addEl(sp_starRow, 'span', 'sp_starNum', (sp_row.rating || '-') + ' 分');
+      sp_addChips(sp_box, ['分类：' + (sp_row.category || '未分类'), '电话：' + (sp_row.tel || '暂无'), '坐标：' + (sp_row.lng || '-') + ', ' + (sp_row.lat || '-'), '#' + sp_row.id]);
+      sp_addEl(sp_box, 'div', 'sp_addrLine', '地址：' + (sp_row.address || '未填写'));
+      if (sp_row.lng && sp_row.lat) {
+        var sp_link = sp_addEl(sp_box, 'a', 'sp_mapLink', '在高德地图中查看该位置 →');
+        sp_link.href = 'https://uri.amap.com/marker?position=' + sp_row.lng + ',' + sp_row.lat
+          + '&name=' + encodeURIComponent(sp_row.name || '地点');
+        sp_link.target = '_blank';
+      }
+    }
+
+    console.log('[后台详情] ' + sp_entity, sp_row);
+    document.getElementById('sp_detailMask').classList.remove('sp_hide');
+  };
+
+  window.sp_closeDetail = function () {
+    document.getElementById('sp_detailMask').classList.add('sp_hide');
+  };
+
+  window.sp_editFromDetail = function () {
+    var sp_row = sp_detailRow;
+    sp_closeDetail();
+    if (sp_row) {
+      sp_openModal('edit', sp_row);
+    }
+  };
 
   /* ===== 选项卡切换 ===== */
   document.getElementById('sp_tabs').addEventListener('click', function (sp_e) {

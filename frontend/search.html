@@ -101,7 +101,9 @@
         })
         .catch(function (sp_err) {
           console.error('搜索请求异常：', sp_err);
-          sp_hint.textContent = '搜索请求异常，请确认后端已启动（http://localhost:8412）';
+          sp_hint.textContent = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
+            ? '搜索请求异常，请确认后端已启动（http://localhost:8412）'
+            : '当前为线上静态演示版：地点搜索需在本地运行后端（http://localhost:8412）';
         });
     }
 

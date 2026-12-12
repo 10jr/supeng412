@@ -1,0 +1,89 @@
+{
+  "code": 0,
+  "msg": "静态快照数据（GitHub Pages 演示）",
+  "data": {
+    "list": [
+      {
+        "id": 1,
+        "title": "未来科技城市",
+        "description": "夜幕下的未来都市，霓虹灯光与飞行汽车交织，展现科技与城市生活的融合之美。",
+        "img_url": "https://picsum.photos/seed/tech-city/600/400",
+        "category": "科技",
+        "create_time": "2026-12-09T01:00:00.000Z"
+      },
+      {
+        "id": 2,
+        "title": "雪山日出",
+        "description": "清晨第一缕阳光洒在雪峰之巅，云海翻涌，宁静而壮阔的自然奇观。",
+        "img_url": "https://picsum.photos/seed/snow-mountain/600/400",
+        "category": "自然",
+        "create_time": "2026-12-08T06:30:00.000Z"
+      },
+      {
+        "id": 3,
+        "title": "海滨日落",
+        "description": "金色夕阳缓缓沉入海平面，波光粼粼，沙滩上留下长长的影子。",
+        "img_url": "https://picsum.photos/seed/beach-sunset/600/400",
+        "category": "旅行",
+        "create_time": "2026-12-07T10:20:00.000Z"
+      },
+      {
+        "id": 4,
+        "title": "城市天际线",
+        "description": "现代摩天大楼群拔地而起，玻璃幕墙倒映着天空，彰显城市的蓬勃发展。",
+        "img_url": "https://picsum.photos/seed/city-skyline/600/400",
+        "category": "建筑",
+        "create_time": "2026-12-06T03:00:00.000Z"
+      },
+      {
+        "id": 5,
+        "title": "森林小径",
+        "description": "阳光透过茂密的树叶洒落在林间小道，空气中弥漫着清新的草木气息。",
+        "img_url": "https://picsum.photos/seed/forest-path/600/400",
+        "category": "自然",
+        "create_time": "2026-12-05T00:15:00.000Z"
+      },
+      {
+        "id": 6,
+        "title": "美食拼盘",
+        "description": "精致摆盘的中西美食拼盘，色彩丰富，令人垂涎欲滴的味觉与视觉盛宴。",
+        "img_url": "https://picsum.photos/seed/food-platter/600/400",
+        "category": "美食",
+        "create_time": "2026-12-04T11:45:00.000Z"
+      },
+      {
+        "id": 7,
+        "title": "萌宠猫咪",
+        "description": "一只慵懒的橘猫蜷缩在窗边，享受着午后温暖的阳光，治愈感十足。",
+        "img_url": "https://picsum.photos/seed/cute-cat/600/400",
+        "category": "动物",
+        "create_time": "2026-12-03T07:00:00.000Z"
+      },
+      {
+        "id": 8,
+        "title": "抽象艺术",
+        "description": "大胆的色块与流动的线条交织，展现现代抽象艺术的独特魅力与张力。",
+        "img_url": "https://picsum.photos/seed/abstract-art/600/400",
+        "category": "艺术",
+        "create_time": "2026-12-02T02:30:00.000Z"
+      },
+      {
+        "id": 9,
+        "title": "星空银河",
+        "description": "远离城市光污染的高原之夜，璀璨银河横跨天际，繁星点点如梦似幻。",
+        "img_url": "https://picsum.photos/seed/starry-galaxy/600/400",
+        "category": "自然",
+        "create_time": "2026-12-01T14:00:00.000Z"
+      },
+      {
+        "id": 10,
+        "title": "复古街道",
+        "description": "石板铺就的老街两旁是百年建筑，时光在这里放慢了脚步，充满历史韵味。",
+        "img_url": "https://picsum.photos/seed/vintage-street/600/400",
+        "category": "旅行",
+        "create_time": "2026-11-30T05:20:00.000Z"
+      }
+    ],
+    "total": 10
+  }
+}

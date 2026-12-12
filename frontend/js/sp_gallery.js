@@ -5,14 +5,15 @@
 (function () {
   'use strict';
 
+  // 是否本机运行（本机走后端接口，线上 GitHub Pages 读取静态数据快照）
+  var sp_isLocal = (window.location.protocol === 'file:') || /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
   // 接口基地址：直接双击（file://）打开时指向本地后端，保证仍走 http://localhost:8412
   var sp_apiBase = (window.location.protocol === 'file:') ? 'http://localhost:8412' : window.location.origin;
-  // 接口路径，最终展示的地址 = 接口基地址 + 接口路径
-  var sp_apiPath = '/api/gallery';
-  var sp_apiUrl = sp_apiBase + sp_apiPath;
+  // 本机调用接口，线上读取静态快照
+  var sp_apiUrl = sp_isLocal ? (sp_apiBase + '/api/gallery') : 'data/sp_gallery.json';
 
-  // 顶部展示当前调用的接口地址
-  document.getElementById('sp_galleryApiUrl').textContent = 'GET ' + sp_apiUrl;
+  // 顶部展示当前调用的地址
+  document.getElementById('sp_galleryApiUrl').textContent = 'GET ' + sp_apiUrl + (sp_isLocal ? '' : '（线上静态快照）');
 
   var sp_gridEl = document.getElementById('sp_galleryGrid');
 
