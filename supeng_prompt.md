@@ -288,3 +288,25 @@
 > （处理：GitHub Pages 无 Node 后端导致接口不可用。导出 sp_news / sp_gallery / sp_poi 三张表的静态快照到 frontend/data/，
 > sp_news.js 与 sp_gallery.js 在非本机环境自动改读静态 JSON；ai.html、search.html、sp_admin.js 的失败提示按环境区分文案。）
 ---
+
+---
+时间：2026-12-12
+大模型名称：DeepSeek-V4.1-Flash
+提示词全文：
+> 地点搜索、AI 对话、后台管理、仪表盘 ⚠️ 需本地后端这些能改成发送的网页也能直接看吗
+> （执行：四处页面增加线上只读演示模式。sp_admin.js 新增 sp_isOffline 判定，线上跳过登录直接进入管理界面，
+> 顶部插入黄色只读提示条，列表改读 data/sp_news|sp_gallery|sp_poi.json 并在前端完成关键字过滤与分页，
+> 新增/编辑/删除按钮提示"需本地运行后端"；sp_dashboard.js 抽出 sp_applyStats，线上用 Promise.all 读取三份快照，
+> 由 sp_buildStats 本地计算分类柱状图、类型占比与近 7 天新增折线数据后渲染；search.html 在线上于 sp_poi 快照内做关键字匹配；
+> ai.html 新增 sp_demoAnswer 按关键词返回预设演示回答并标注"线上演示"。全部改动保留本机走真实接口的逻辑。）
+---
+
+---
+时间：2026-12-12
+大模型名称：DeepSeek-V4.1-Flash
+提示词全文：
+> （接续验证）核对线上四个页面能否直接看到数据
+> （处理：headless Edge 截图复验，发现需加 --virtual-time-budget 等待异步 fetch 完成，否则截图为"加载中"。
+> 复验结果：线上后台列表 8 行 + "共 10 条 · 第 1 / 2 页"、仪表盘四卡片与三图表、搜索页匹配到瑞幸咖啡、AI 页布局正常。
+> 另推送此前未提交的 admin.html 详情弹窗与 sp_admin.css 详情样式，修复线上点"详情"缺 DOM 的问题。）
+---

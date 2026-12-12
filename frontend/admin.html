@@ -88,6 +88,18 @@
     </div>
   </div>
 
+  <!-- 详情查看弹窗 -->
+  <div class="sp_mask sp_hide" id="sp_detailMask">
+    <div class="sp_modal sp_modalWide">
+      <div class="sp_modalTitle" id="sp_detailModalTitle">详情</div>
+      <div id="sp_detailBox"></div>
+      <div class="sp_modalFoot">
+        <button class="sp_btn sp_btnGhost" onclick="sp_closeDetail()">关闭</button>
+        <button class="sp_btn" onclick="sp_editFromDetail()">编辑这条</button>
+      </div>
+    </div>
+  </div>
+
   <script src="js/sp_admin.js"></script>
 </body>
 </html>

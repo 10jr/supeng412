@@ -117,3 +117,21 @@ body {
   .sp_charts { grid-template-columns: 1fr; }
   .sp_adminBody { padding: 12px; }
 }
+
+/* ===== 详情查看弹窗 ===== */
+.sp_modalWide { width: min(680px, 94vw); max-height: 86vh; overflow: auto; }
+.sp_detailCover { display: block; width: 100%; height: 210px; object-fit: cover; border-radius: 10px; background: #eef2f8; margin-bottom: 14px; }
+.sp_detailName { font-size: 18px; font-weight: 700; color: #222; line-height: 1.5; margin-bottom: 10px; }
+.sp_chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.sp_chip { background: #eef4ff; color: #2b6cff; font-size: 12px; padding: 3px 10px; border-radius: 999px; }
+.sp_summaryBox { background: #f7f9ff; border-left: 3px solid #2b6cff; border-radius: 6px; padding: 10px 12px; font-size: 13px; color: #555; line-height: 1.8; margin-bottom: 12px; }
+.sp_detailText p { font-size: 13.5px; line-height: 1.95; color: #444; margin: 0 0 12px; }
+.sp_detailEmpty { color: #999; }
+.sp_starRow { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.sp_starBig { color: #ffb400; letter-spacing: 2px; font-size: 17px; }
+.sp_starNum { font-size: 12px; color: #888; }
+.sp_addrLine { font-size: 13px; color: #444; margin-bottom: 10px; }
+.sp_mapLink { display: inline-block; font-size: 12.5px; color: #2b6cff; text-decoration: none; border: 1px solid #cfe0ff; border-radius: 8px; padding: 7px 12px; background: #f7faff; }
+.sp_table .sp_op a.sp_view { color: #0aa06e; }
+.sp_table th { position: sticky; top: 0; z-index: 1; }
+.sp_table tbody tr { transition: background 0.2s; }
