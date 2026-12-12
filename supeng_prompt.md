@@ -269,3 +269,22 @@
 > 未匹配时按 name/addr/type 生成通用介绍、无参数时回落七贤岭森林公园；
 > 评分标签 sp_rateTags 随 rating 变化；正文用 textContent 构建并输出到控制台。）
 ---
+
+---
+时间：2026-12-11
+大模型名称：DeepSeek-V4.1-Flash
+提示词全文：
+> 在后台管理那能改改吗能看详情再多加点内容好看点
+> （执行：admin.html 新增详情弹窗 sp_detailMask；sp_admin.js 增加"详情"操作与 sp_openDetail/sp_closeDetail/sp_editFromDetail，
+> 按实体渲染封面图、标题、来源/分类/时间/坐标等标签、摘要块、正文分段，地点额外显示星级评分与高德地图跳转链接；
+> 新闻列表增加摘要列、图集列表增加描述列；sp_admin.css 追加详情弹窗与表格美化样式，封面图加载失败自动隐藏。）
+---
+
+---
+时间：2026-12-12
+大模型名称：DeepSeek-V4.1-Flash
+提示词全文：
+> 上传GitHub之后的网页打开怎么这样什么请确认后端已启动
+> （处理：GitHub Pages 无 Node 后端导致接口不可用。导出 sp_news / sp_gallery / sp_poi 三张表的静态快照到 frontend/data/，
+> sp_news.js 与 sp_gallery.js 在非本机环境自动改读静态 JSON；ai.html、search.html、sp_admin.js 的失败提示按环境区分文案。）
+---
