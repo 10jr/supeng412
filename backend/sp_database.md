@@ -142,3 +142,34 @@ INSERT INTO sp_poi (name, address, category, lng, lat, tel, rating, create_time)
 ('大连东软信息学院', '大连市甘井子区软件园路8号', '教育', 121.539500, 38.889700, '0411-88880010', 4.6, '2026-11-29 18:40:00');
 ```
 
+
+### 2026-12-18 新增用户信息表 sp_user（后台管理“用户信息”实体）
+
+```sql
+CREATE TABLE IF NOT EXISTS sp_user (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '用户ID',
+  username VARCHAR(50) NOT NULL COMMENT '登录账号',
+  nickname VARCHAR(50) NOT NULL DEFAULT '' COMMENT '昵称',
+  phone VARCHAR(20) NOT NULL DEFAULT '' COMMENT '手机号',
+  password VARCHAR(100) NOT NULL DEFAULT '' COMMENT '登录密码',
+  avatar VARCHAR(255) NOT NULL DEFAULT '' COMMENT '头像地址',
+  status TINYINT NOT NULL DEFAULT 1 COMMENT '状态：1正常 0禁用',
+  create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '注册时间',
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_sp_username (username)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户信息表';
+
+INSERT INTO sp_user (username, nickname, phone, password, avatar, status, create_time) VALUES
+('supeng', '苏鹏', '13800000001', 'e10adc3949ba59abbe56e057f20f883e', '', 1, '2026-12-01 09:15:00'),
+('wangfang', '王芳', '13800000002', 'e10adc3949ba59abbe56e057f20f883e', '', 1, '2026-12-02 10:20:00'),
+('lixin', '李鑫', '13800000003', 'e10adc3949ba59abbe56e057f20f883e', '', 1, '2026-12-03 11:05:00'),
+('zhangyu', '张宇', '13800000004', 'e10adc3949ba59abbe56e057f20f883e', '', 1, '2026-12-05 14:30:00'),
+('liuyang', '刘洋', '13800000005', 'e10adc3949ba59abbe56e057f20f883e', '', 1, '2026-12-07 16:40:00'),
+('chenjing', '陈静', '13800000006', 'e10adc3949ba59abbe56e057f20f883e', '', 1, '2026-12-09 08:50:00'),
+('zhaolei', '赵磊', '13800000007', 'e10adc3949ba59abbe56e057f20f883e', '', 0, '2026-12-11 19:10:00'),
+('sunqi', '孙琦', '13800000008', 'e10adc3949ba59abbe56e057f20f883e', '', 1, '2026-12-13 21:25:00'),
+('zhoumin', '周敏', '13800000009', 'e10adc3949ba59abbe56e057f20f883e', '', 1, '2026-12-15 12:35:00');
+```
+
+- 说明：密码字段存储的是 MD5 值（示例数据为 123456 的 MD5），仅用于课程演示，不做真实登录校验。
+- 同步导出静态快照 frontend/data/sp_user.json，供 GitHub Pages 线上后台演示使用。

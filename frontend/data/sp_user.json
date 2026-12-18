@@ -1,0 +1,99 @@
+{
+  "code": 0,
+  "msg": "静态快照数据（GitHub Pages 演示）",
+  "data": {
+    "list": [
+      {
+        "id": 1,
+        "username": "supeng",
+        "nickname": "苏鹏",
+        "phone": "13800000001",
+        "password": "e10adc3949ba59abbe56e057f20f883e",
+        "avatar": "",
+        "status": 1,
+        "create_time": "2026-12-01 09:15:00"
+      },
+      {
+        "id": 2,
+        "username": "wangfang",
+        "nickname": "王芳",
+        "phone": "13800000002",
+        "password": "e10adc3949ba59abbe56e057f20f883e",
+        "avatar": "",
+        "status": 1,
+        "create_time": "2026-12-02 10:20:00"
+      },
+      {
+        "id": 3,
+        "username": "lixin",
+        "nickname": "李鑫",
+        "phone": "13800000003",
+        "password": "e10adc3949ba59abbe56e057f20f883e",
+        "avatar": "",
+        "status": 1,
+        "create_time": "2026-12-03 11:05:00"
+      },
+      {
+        "id": 4,
+        "username": "zhangyu",
+        "nickname": "张宇",
+        "phone": "13800000004",
+        "password": "e10adc3949ba59abbe56e057f20f883e",
+        "avatar": "",
+        "status": 1,
+        "create_time": "2026-12-05 14:30:00"
+      },
+      {
+        "id": 5,
+        "username": "liuyang",
+        "nickname": "刘洋",
+        "phone": "13800000005",
+        "password": "e10adc3949ba59abbe56e057f20f883e",
+        "avatar": "",
+        "status": 1,
+        "create_time": "2026-12-07 16:40:00"
+      },
+      {
+        "id": 6,
+        "username": "chenjing",
+        "nickname": "陈静",
+        "phone": "13800000006",
+        "password": "e10adc3949ba59abbe56e057f20f883e",
+        "avatar": "",
+        "status": 1,
+        "create_time": "2026-12-09 08:50:00"
+      },
+      {
+        "id": 7,
+        "username": "zhaolei",
+        "nickname": "赵磊",
+        "phone": "13800000007",
+        "password": "e10adc3949ba59abbe56e057f20f883e",
+        "avatar": "",
+        "status": 0,
+        "create_time": "2026-12-11 19:10:00"
+      },
+      {
+        "id": 8,
+        "username": "sunqi",
+        "nickname": "孙琦",
+        "phone": "13800000008",
+        "password": "e10adc3949ba59abbe56e057f20f883e",
+        "avatar": "",
+        "status": 1,
+        "create_time": "2026-12-13 21:25:00"
+      },
+      {
+        "id": 9,
+        "username": "zhoumin",
+        "nickname": "周敏",
+        "phone": "13800000009",
+        "password": "e10adc3949ba59abbe56e057f20f883e",
+        "avatar": "",
+        "status": 1,
+        "create_time": "2026-12-15 12:35:00"
+      }
+    ],
+    "total": 9
+  }
+}

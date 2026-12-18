@@ -1,6 +1,6 @@
 /*
   姓名：【苏鹏】 | 学号：【24002120412】 | 时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash
-  功能：后台管理接口（挂载于 /api/admin），包含管理员登录、新闻/图集/地点三实体增删改查、仪表盘统计
+  功能：后台管理接口（挂载于 /api/admin），包含管理员登录、用户/图集/地点三实体增删改查、仪表盘统计
 */
 const sp_express = require('express');
 const sp_pool = require('../config/sp_db');
@@ -17,11 +17,11 @@ function sp_fail(sp_msg, sp_code) {
 
 // 三个业务实体的表结构白名单配置（表名、字段、搜索字段、排序）
 const sp_entities = {
-  news: {
-    table: 'sp_news',
-    fields: ['title', 'summary', 'content', 'source', 'publish_time', 'cover_img'],
-    search: ['title', 'source'],
-    order: 'publish_time DESC, id DESC'
+  user: {
+    table: 'sp_user',
+    fields: ['username', 'nickname', 'phone', 'password', 'avatar', 'status', 'create_time'],
+    search: ['username', 'nickname', 'phone'],
+    order: 'id ASC'
   },
   gallery: {
     table: 'sp_gallery',

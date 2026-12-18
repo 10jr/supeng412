@@ -12,7 +12,7 @@
   /* 线上（GitHub Pages）演示模式：没有后端，数据取自静态快照，增删改只写入本机浏览器 */
   var sp_isOffline = !((window.location.protocol === 'file:') || /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname));
 
-  /* 线上演示数据：{ news: [], gallery: [], poi: [] }，首次从静态快照加载，之后保存在 localStorage */
+  /* 线上演示数据：{ user: [], gallery: [], poi: [] }，首次从静态快照加载，之后保存在 localStorage */
   var sp_offlineStore = null;
   var sp_offlineKey = 'sp_offline_data';
 
@@ -34,23 +34,23 @@
     } catch (sp_err) {
       sp_saved = null;
     }
-    if (sp_saved && sp_saved.news && sp_saved.gallery && sp_saved.poi) {
+    if (sp_saved && sp_saved.user && sp_saved.gallery && sp_saved.poi) {
       sp_offlineStore = sp_saved;
       return Promise.resolve(sp_offlineStore);
     }
-    return Promise.all(['news', 'gallery', 'poi'].map(function (sp_k) {
+    return Promise.all(['user', 'gallery', 'poi'].map(function (sp_k) {
       return fetch('data/sp_' + sp_k + '.json')
         .then(function (sp_r) { return sp_r.json(); })
         .then(function (sp_d) { return (sp_d.data && sp_d.data.list) || []; });
     })).then(function (sp_res) {
-      sp_offlineStore = { news: sp_res[0], gallery: sp_res[1], poi: sp_res[2] };
+      sp_offlineStore = { user: sp_res[0], gallery: sp_res[1], poi: sp_res[2] };
       sp_saveOfflineStore();
       return sp_offlineStore;
     });
   }
 
   var sp_token = localStorage.getItem('sp_admin_token') || '';
-  var sp_entity = 'news';
+  var sp_entity = 'user';
   var sp_page = 1;
   var sp_pageSize = 8;
   var sp_keyword = '';
@@ -59,22 +59,23 @@
 
   /* 三个实体的表格列与表单字段配置 */
   var sp_entityCfg = {
-    news: {
-      label: '科技新闻',
+    user: {
+      label: '用户信息',
       columns: [
         { k: 'id', t: 'ID' },
-        { k: 'title', t: '标题' },
-        { k: 'summary', t: '摘要' },
-        { k: 'source', t: '来源' },
-        { k: 'publish_time', t: '发布时间' }
+        { k: 'username', t: '账号' },
+        { k: 'nickname', t: '昵称' },
+        { k: 'phone', t: '手机号' },
+        { k: 'status', t: '状态' },
+        { k: 'create_time', t: '注册时间' }
       ],
       fields: [
-        { k: 'title', t: '标题', type: 'text', required: true },
-        { k: 'source', t: '来源', type: 'text' },
-        { k: 'publish_time', t: '发布时间', type: 'datetime-local' },
-        { k: 'cover_img', t: '封面图地址', type: 'text' },
-        { k: 'summary', t: '摘要', type: 'textarea' },
-        { k: 'content', t: '正文', type: 'textarea' }
+        { k: 'username', t: '账号', type: 'text', required: true },
+        { k: 'nickname', t: '昵称', type: 'text' },
+        { k: 'phone', t: '手机号', type: 'text' },
+        { k: 'avatar', t: '头像地址', type: 'text' },
+        { k: 'status', t: '状态（1 正常 / 0 禁用）', type: 'number' },
+        { k: 'create_time', t: '注册时间', type: 'datetime-local' }
       ]
     },
     gallery: {
@@ -195,7 +196,7 @@
         if (sp_keyword) {
           var sp_k = sp_keyword.toLowerCase();
           sp_all = sp_all.filter(function (sp_row) {
-            return ['title', 'name', 'summary', 'source', 'category', 'description', 'address'].some(function (sp_f) {
+            return ['username', 'nickname', 'phone', 'title', 'name', 'summary', 'source', 'category', 'description', 'address'].some(function (sp_f) {
               return String(sp_row[sp_f] || '').toLowerCase().indexOf(sp_k) !== -1;
             });
           });
@@ -236,6 +237,13 @@
     }
     var sp_str = String(sp_val);
     if (/^\d{4}-\d{2}-\d{2}T/.test(sp_str)) {
+      /* 接口返回的是 UTC 的 ISO 时间，转成本地时间显示 */
+      var sp_date = new Date(sp_str);
+      if (/Z$|[+-]\d{2}:?\d{2}$/.test(sp_str) && !isNaN(sp_date.getTime())) {
+        var sp_pad = function (sp_n) { return (sp_n < 10 ? '0' : '') + sp_n; };
+        return sp_date.getFullYear() + '-' + sp_pad(sp_date.getMonth() + 1) + '-' + sp_pad(sp_date.getDate())
+          + ' ' + sp_pad(sp_date.getHours()) + ':' + sp_pad(sp_date.getMinutes());
+      }
       return sp_str.replace('T', ' ').slice(0, 16);
     }
     return sp_str;
@@ -546,14 +554,13 @@
     document.getElementById('sp_detailModalTitle').textContent = sp_cfg.label + ' 详情';
     sp_box.innerHTML = '';
 
-    if (sp_entity === 'news') {
-      sp_addCover(sp_box, sp_row.cover_img);
-      sp_addEl(sp_box, 'div', 'sp_detailName', sp_row.title);
-      sp_addChips(sp_box, ['来源：' + (sp_row.source || '未填写'), '发布：' + sp_fmtTime(sp_row.publish_time), '#' + sp_row.id]);
-      if (sp_row.summary) {
-        sp_addEl(sp_box, 'div', 'sp_summaryBox', '摘要：' + sp_row.summary);
-      }
-      sp_addParagraphs(sp_box, sp_row.content);
+    if (sp_entity === 'user') {
+      sp_addEl(sp_box, 'div', 'sp_detailName', sp_row.nickname || sp_row.username || '未命名用户');
+      sp_addChips(sp_box, ['账号：' + (sp_row.username || '-'), '手机号：' + (sp_row.phone || '未填写'),
+        '状态：' + (Number(sp_row.status) === 1 ? '正常' : '已禁用'),
+        '注册：' + sp_fmtTime(sp_row.create_time), '#' + sp_row.id]);
+      sp_addEl(sp_box, 'div', 'sp_addrLine', '头像：' + (sp_row.avatar || '未设置'));
+      sp_addParagraphs(sp_box, '状态为“正常”表示该账号可正常使用，状态为“已禁用”表示账号被锁定；可在列表中编辑昵称、手机号与状态，或删除该账号。');
     } else if (sp_entity === 'gallery') {
       sp_addCover(sp_box, sp_row.img_url);
       sp_addEl(sp_box, 'div', 'sp_detailName', sp_row.title);

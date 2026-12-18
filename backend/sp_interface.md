@@ -460,3 +460,36 @@ GET /api/amap/search?keywords=%E5%92%96%E5%95%A1&city=%E5%A4%A7%E8%BF%9E&offset=
 ### 修改时间
 2026-12-09
 
+
+### 2026-12-18 后台管理实体调整为“用户信息”（/api/admin/user）
+
+- 接口路径：/api/admin/user
+- HTTP 方法：GET（列表，支持 keyword 模糊搜索 username/nickname/phone + page/pageSize 分页）、POST（新增）、PUT /api/admin/user/:id（修改）、DELETE /api/admin/user/:id（删除）
+- 请求头：Authorization: Bearer <token>（登录 /api/admin/login 获得）
+- 请求参数示例（列表）：
+
+```
+GET /api/admin/user?page=1&pageSize=8&keyword=王
+```
+
+- 响应格式示例：
+
+```json
+{
+  "code": 0,
+  "msg": "查询成功",
+  "data": {
+    "sp_entity": "user",
+    "sp_total": 9,
+    "sp_page": 1,
+    "sp_pageSize": 8,
+    "sp_list": [
+      { "id": 1, "username": "supeng", "nickname": "苏鹏", "phone": "13800000001", "avatar": "", "status": 1, "create_time": "2026-12-01T01:15:00.000Z" }
+    ]
+  }
+}
+```
+
+- 说明：原 /api/admin/news 实体已从后台管理中移除，科技新闻页面仍通过 /api/news 读取数据；后台管理三个选项卡调整为“用户信息 / 图文内容 / 地点信息”。
+- 前端调用方：frontend/admin.html（列表、搜索、分页、新增、编辑、删除、详情）。
+- 修改时间：2026-12-18
