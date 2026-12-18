@@ -380,3 +380,13 @@
 > 修复：后端新增 GET /api/poi；list.html 改为读 /api/poi（线上优先 localStorage，兜底快照）；
 > search.html 本地合并本地地点库命中项、线上优先 localStorage；sp_gallery.js 线上优先 localStorage 中的图文演示数据。）
 ---
+
+---
+时间：2026-12-18
+大模型名称：DeepSeek-V4.1-Flash
+提示词全文：
+> 数据库表帮我最一下（整理建库脚本）
+> （处理：用 SHOW CREATE TABLE + 实际数据导出四张表 sp_news / sp_gallery / sp_poi / sp_user 的完整重建脚本，
+> 含 CREATE DATABASE、DROP/CREATE TABLE 与全部测试数据 INSERT，追加到 backend/sp_database.md；
+> 在临时库 sp_verify 中执行验证通过：news 10 / gallery 10 / poi 10 / user 9，验证后已删除临时库。）
+---
