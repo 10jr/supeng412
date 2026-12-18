@@ -56,14 +56,62 @@
       document.getElementById('sp_ai_input').value = sp_q;
       sp_sendQuestion();
     }
-    /* 线上演示：按关键词返回预设示例回答（无后端时使用） */
-    function sp_demoAnswer(sp_q) {
-      if (/咖啡|下午茶/.test(sp_q)) return '推荐星海广场附近的咖啡馆，环境安静、适合小坐；也可以到搜索页输入"咖啡"查看地点。';
-      if (/聚餐|吃饭|美食|餐厅/.test(sp_q)) return '朋友聚餐可以去万达广场一带，餐厅选择多、交通便利；想安静些可选海鲜酒楼。';
-      if (/景点|玩|逛|旅游/.test(sp_q)) return '建议路线：星海广场 → 滨海路木栈道 → 老虎滩海洋公园，一天时间刚好。';
-      if (/路线|怎么走|地铁|公交/.test(sp_q)) return '可先乘地铁到市中心，再换乘公交或步行；确定目的地后可在搜索页查看地址。';
-      if (/住|酒店/.test(sp_q)) return '中山区与星海广场周边酒店较多，靠近商圈与海景，出行方便。';
-      return '可以告诉我你想去哪儿、想吃什么或想去哪类地方，我会给出推荐。';
+    /* 线上演示：基于 sp_poi 静态数据生成回答（无后端时使用） */
+    var sp_poiCache = null;
+
+    function sp_loadPoi() {
+      if (sp_poiCache) {
+        return Promise.resolve(sp_poiCache);
+      }
+      return fetch('data/sp_poi.json').then(function (sp_r) { return sp_r.json(); })
+        .then(function (sp_d) {
+          sp_poiCache = (sp_d.data && sp_d.data.list) || [];
+          return sp_poiCache;
+        });
+    }
+
+    function sp_poiLine(sp_p) {
+      return sp_p.name + '（' + sp_p.category + '，评分 ' + sp_p.rating + '，' + sp_p.address + '，电话 ' + sp_p.tel + '）';
+    }
+
+    function sp_pick(sp_list, sp_filter, sp_n) {
+      return sp_list.filter(sp_filter).slice(0, sp_n || 1).map(sp_poiLine).join('；');
+    }
+
+    function sp_demoAnswer(sp_q, sp_list) {
+      var sp_byCat = function (sp_cat, sp_n) {
+        return sp_pick(sp_list, function (sp_p) { return sp_p.category === sp_cat; }, sp_n);
+      };
+      if (/滑雪/.test(sp_q)) {
+        return '大连十五冬越野滑雪场设有初、中、高级雪道和夜场，雪具可现场租借，市区自驾约 40 分钟；建议提前一天购票，并留意当天雪况与索道开放时间。';
+      }
+      if (/海底隧道|室内乐园/.test(sp_q)) {
+        return '沈阳的室内海洋主题乐园里有海底隧道，适合带孩子玩半天；建议提前查开放时间与门票，避开周末高峰。';
+      }
+      if (/咖啡|下午茶/.test(sp_q)) {
+        return '附近可以选 ' + sp_byCat('美食', 1) + '；想安静坐一会儿，建议工作日下午去。';
+      }
+      if (/聚餐|吃饭|美食|餐厅|烤鱼/.test(sp_q)) {
+        return '朋友聚餐可以看 ' + sp_pick(sp_list, function (sp_p) {
+          return sp_p.category === '美食' && !/咖啡/.test(sp_p.name);
+        }, 2) + '。';
+      }
+      if (/景点|玩|逛|旅游|一日游/.test(sp_q)) {
+        return '推荐路线：' + sp_byCat('景点', 3) + '，一天时间刚好。';
+      }
+      if (/购物|商场|万达/.test(sp_q)) {
+        return '购物可以去 ' + sp_byCat('购物', 1) + '，餐饮和停车都方便。';
+      }
+      if (/住|酒店/.test(sp_q)) {
+        return '住宿可以选 ' + sp_byCat('酒店', 1) + '，靠近海边与商圈。';
+      }
+      if (/路线|怎么走|地铁|公交|车站|机场|打车/.test(sp_q)) {
+        return '可以先到 ' + sp_byCat('交通', 2) + '，再换乘公交或步行前往目的地。';
+      }
+      if (/学校|学院|大学|教育/.test(sp_q)) {
+        return '附近的学校有 ' + sp_byCat('教育', 1) + '。';
+      }
+      return '可以先去 ' + sp_byCat('景点', 2) + '；也可以告诉我你想去哪儿、想吃什么，我再帮你找具体地点。';
     }
 
     function sp_sendQuestion() {
@@ -86,10 +134,16 @@
 
       sp_input.value = '';
 
-      /* 线上（GitHub Pages）无后端：返回预设演示回答，并明确标注 */
+      /* 线上（GitHub Pages）无后端：用地点快照生成推荐回答 */
       var sp_isLocalHost = (window.location.protocol === 'file:') || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
       if (!sp_isLocalHost) {
-        sp_reply.textContent = '【演示回答】' + sp_demoAnswer(sp_q);
+        sp_loadPoi().then(function (sp_list) {
+          sp_reply.textContent = sp_demoAnswer(sp_q, sp_list);
+          console.log('AI 演示回答：', sp_q, sp_reply.textContent);
+        }).catch(function (sp_err) {
+          console.error('AI 演示数据读取失败：', sp_err);
+          sp_reply.textContent = '暂时读取不到地点数据，请稍后重试。';
+        });
         return;
       }
 
