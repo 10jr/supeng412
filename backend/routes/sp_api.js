@@ -80,6 +80,28 @@ sp_router.get('/gallery', async function (sp_req, sp_res) {
   }
 });
 
+// 获取地点库数据：可按 keyword 模糊匹配名称/地址/分类，供探索页与搜索结果页使用
+sp_router.get('/poi', async function (sp_req, sp_res) {
+  const sp_keyword = (sp_req.query.keyword || '').trim();
+  const sp_limit = Math.min(50, Math.max(1, Number(sp_req.query.limit) || 50));
+  let sp_where = '';
+  const sp_params = [];
+  if (sp_keyword) {
+    sp_where = ' WHERE name LIKE ? OR address LIKE ? OR category LIKE ?';
+    sp_params.push('%' + sp_keyword + '%', '%' + sp_keyword + '%', '%' + sp_keyword + '%');
+  }
+  try {
+    const [sp_rows] = await sp_pool.query(
+      'SELECT id, name, address, category, lng, lat, tel, rating, create_time FROM sp_poi'
+      + sp_where + ' ORDER BY id ASC LIMIT ?', sp_params.concat([sp_limit])
+    );
+    return sp_res.json(sp_ok({ list: sp_rows, total: sp_rows.length }, '获取地点列表成功'));
+  } catch (sp_err) {
+    console.error('[poi] 异常：', sp_err);
+    return sp_res.json(sp_fail('获取地点列表失败：' + sp_err.message, 1));
+  }
+});
+
 // 高德 POI 关键字搜索（后端代理）：Key 从 .env 读取，不下发到前端
 sp_router.get('/amap/search', async function (sp_req, sp_res) {
   const sp_keywords = (sp_req.query.keywords || '').trim();

@@ -493,3 +493,34 @@ GET /api/admin/user?page=1&pageSize=8&keyword=王
 - 说明：原 /api/admin/news 实体已从后台管理中移除，科技新闻页面仍通过 /api/news 读取数据；后台管理三个选项卡调整为“用户信息 / 图文内容 / 地点信息”。
 - 前端调用方：frontend/admin.html（列表、搜索、分页、新增、编辑、删除、详情）。
 - 修改时间：2026-12-18
+
+### 2026-12-18 新增地点库接口 /api/poi（前台读取后台新增的地点）
+
+- 接口路径：/api/poi
+- HTTP 方法：GET
+- 请求参数：keyword（可选，模糊匹配名称/地址/分类）、limit（可选，默认 50）
+- 请求示例：
+
+```
+GET /api/poi?keyword=咖啡&limit=20
+```
+
+- 响应格式：
+
+```json
+{
+  "code": 0,
+  "msg": "获取地点列表成功",
+  "data": {
+    "total": 1,
+    "list": [
+      { "id": 5, "name": "瑞幸咖啡(泰华大厦店)", "address": "大连市中山区新开路91号", "category": "美食",
+        "lng": "121.616667", "lat": "38.916929", "tel": "0411-88880005", "rating": "4.1",
+        "create_time": "2026-11-24T05:50:00.000Z" }
+    ]
+  }
+}
+```
+
+- 说明：后台管理新增/修改/删除地点后，探索页（list.html）与搜索结果页（search.html）会同步变化；线上演示模式下这三个页面优先读取浏览器中的后台演示数据（localStorage: sp_offline_data）。
+- 修改时间：2026-12-18

@@ -85,6 +85,20 @@
     sp_gridEl.appendChild(sp_err);
   }
 
+  // 线上：优先使用后台管理的演示数据（localStorage），后台新增的图文可即时看到
+  if (!sp_isLocal) {
+    try {
+      var sp_saved = JSON.parse(localStorage.getItem('sp_offline_data') || 'null');
+      if (sp_saved && sp_saved.gallery && sp_saved.gallery.length) {
+        console.log('图文列表使用后台演示数据：', sp_saved.gallery);
+        sp_renderGallery(sp_saved.gallery);
+        return;
+      }
+    } catch (sp_e) {
+      console.warn('演示图文数据解析失败，改用静态快照', sp_e);
+    }
+  }
+
   // 前端约定：服务器返回的数据输出到浏览器控制台
   fetch(sp_apiUrl)
     .then(function (sp_res) {

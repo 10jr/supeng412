@@ -62,6 +62,46 @@
     }
 
     /* 探索数据：每个地点都带经纬度与详情参数，点击后可进入各自的详情页 */
+    /* 数据源：本机走后端 /api/poi；线上优先用后台演示数据（localStorage），没有则用静态快照 */
+    var sp_isLocalPage = (window.location.protocol === 'file:') || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+
+    function sp_loadPoi() {
+      var sp_base = (window.location.protocol === 'file:') ? 'http://localhost:8412' : window.location.origin;
+      if (sp_isLocalPage) {
+        return fetch(sp_base + '/api/poi').then(function (sp_r) { return sp_r.json(); })
+          .then(function (sp_d) {
+            console.log('/api/poi 返回：', sp_d);
+            return (sp_d.data && (sp_d.data.sp_list || sp_d.data.list)) || [];
+          });
+      }
+      try {
+        var sp_saved = JSON.parse(localStorage.getItem('sp_offline_data') || 'null');
+        if (sp_saved && sp_saved.poi && sp_saved.poi.length) {
+          console.log('探索页使用后台演示数据（localStorage）：', sp_saved.poi.length + ' 条');
+          return Promise.resolve(sp_saved.poi);
+        }
+      } catch (sp_err) {
+        console.warn('本地演示数据解析失败，改用静态快照', sp_err);
+      }
+      return fetch('data/sp_poi.json').then(function (sp_r) { return sp_r.json(); })
+        .then(function (sp_d) { return (sp_d.data && sp_d.data.list) || []; });
+    }
+
+    /* 把地点记录转成卡片数据 */
+    function sp_toCard(sp_p) {
+      return {
+        sp_title: sp_p.name,
+        sp_desc: (sp_p.category || '地点') + ' · ' + (sp_p.rating || '-') + '分',
+        sp_dist: sp_p.address || '',
+        sp_addr: sp_p.address || '',
+        sp_type: sp_p.category || '',
+        sp_rating: sp_p.rating || '',
+        sp_lng: sp_p.lng,
+        sp_lat: sp_p.lat,
+        sp_seed: 'poi-' + sp_p.id
+      };
+    }
+
     var sp_oasisData = [
       { sp_title: '七贤岭森林公园', sp_desc: '城市中的绿色氧吧', sp_dist: '距您 3.2公里', sp_addr: '大连市甘井子区七贤岭凌水路', sp_type: '森林公园', sp_rating: '4.6', sp_lng: 121.5310, sp_lat: 38.8560, sp_seed: 'gaode-oasis1' },
       { sp_title: '星海广场', sp_desc: '亚洲最大城市广场', sp_dist: '距您 6.8公里', sp_addr: '大连市沙河口区中山路572号', sp_type: '城市广场', sp_rating: '4.8', sp_lng: 121.5876, sp_lat: 38.8805, sp_seed: 'gaode-oasis2' },
@@ -126,8 +166,14 @@
       console.log('[探索页] ' + sp_boxId + ' 渲染 ' + sp_data.length + ' 张卡片', sp_data);
     }
 
-    sp_renderList('sp_oasisList', sp_oasisData);
+    /* 地点卡片来自后端 / 后台演示数据；风格卡片仍用页面内置数据 */
     sp_renderList('sp_styleList', sp_styleData);
+    sp_loadPoi().then(function (sp_list) {
+      sp_renderList('sp_oasisList', sp_list.map(sp_toCard));
+    }).catch(function (sp_err) {
+      console.error('地点数据读取失败，改用页面内置数据：', sp_err);
+      sp_renderList('sp_oasisList', sp_oasisData);
+    });
   </script>
 </body>
 </html>

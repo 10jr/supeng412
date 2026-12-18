@@ -370,3 +370,13 @@
 > （处理：新建 sp_user 表并插入 9 条测试数据；后端 /api/admin 实体 news 改为 user，支持列表/搜索/分页/新增/编辑/删除；
 > 前端后台管理首个选项卡改为“用户信息”，详情弹窗支持用户字段；导出 frontend/data/sp_user.json 静态快照，线上演示同样能看到并增删改。）
 ---
+
+---
+时间：2026-12-18
+大模型名称：DeepSeek-V4.1-Flash
+提示词全文：
+> 为啥后台管理新增内容前端看不到
+> （处理：原因——探索页用写死数组、搜索页走高德接口、线上后台写的是浏览器 localStorage，前台读的是静态 json，三处都不通。
+> 修复：后端新增 GET /api/poi；list.html 改为读 /api/poi（线上优先 localStorage，兜底快照）；
+> search.html 本地合并本地地点库命中项、线上优先 localStorage；sp_gallery.js 线上优先 localStorage 中的图文演示数据。）
+---
