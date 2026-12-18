@@ -60,6 +60,15 @@
       sp_resultEl.textContent = '正在测试连接...';
       sp_resultEl.className = 'sp_result';
 
+      // 线上（GitHub Pages）只有静态托管，没有 Node 后端，接口必然不可达
+      var sp_isLocalHost = (window.location.protocol === 'file:') || /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
+      if (!sp_isLocalHost) {
+        sp_btn.disabled = false;
+        sp_resultEl.textContent = '当前为线上静态演示版：数据库连接测试需在本地运行后端（http://localhost:8412）后执行。';
+        sp_resultEl.className = 'sp_result sp_resultFail';
+        return;
+      }
+
       // 兼容直接双击打开（file:// 协议）：此时相对路径会被浏览器解析到 file://，
       // 导致请求失败；file:// 下显式指向本机后端服务，http(s) 下沿用当前源
       var sp_apiBase = (window.location.protocol === 'file:') ? 'http://localhost:8412' : window.location.origin;
@@ -70,7 +79,14 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username: sp_username, password: sp_password })
       })
-        .then(function (sp_res) { return sp_res.json(); })
+        .then(function (sp_res) {
+          // 非 JSON 响应（如 404 的 HTML 页面）时给出可读提示，避免 "Unexpected token '<'"
+          var sp_type = sp_res.headers.get('content-type') || '';
+          if (sp_type.indexOf('application/json') === -1) {
+            throw new Error('接口返回的不是 JSON（HTTP ' + sp_res.status + '），请确认后端已在 http://localhost:8412 启动');
+          }
+          return sp_res.json();
+        })
         .then(function (sp_data) {
           console.log('数据库连接测试返回：', sp_data);
           if (sp_data.code === 0) {
@@ -84,7 +100,13 @@
         })
         .catch(function (sp_err) {
           console.error('数据库测试请求异常：', sp_err);
-          sp_resultEl.textContent = '请求异常：' + sp_err.message;
+          var sp_msg = sp_err.message;
+          if (/Failed to fetch|NetworkError|Load failed/i.test(sp_msg)) {
+            sp_msg = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
+              ? '无法连接后端，请确认后端已启动（http://localhost:8412）'
+              : '当前为线上静态演示版：数据库连接测试需在本地运行后端（http://localhost:8412）';
+          }
+          sp_resultEl.textContent = '请求异常：' + sp_msg;
           sp_resultEl.className = 'sp_result sp_resultFail';
         })
         .finally(function () { sp_btn.disabled = false; });

@@ -310,3 +310,13 @@
 > 复验结果：线上后台列表 8 行 + "共 10 条 · 第 1 / 2 页"、仪表盘四卡片与三图表、搜索页匹配到瑞幸咖啡、AI 页布局正常。
 > 另推送此前未提交的 admin.html 详情弹窗与 sp_admin.css 详情样式，修复线上点"详情"缺 DOM 的问题。）
 ---
+
+---
+时间：2026-12-18
+大模型名称：DeepSeek-V4.1-Flash
+提示词全文：
+> 怎么变得请求异常了（截图：database.html 数据库连接测试提示"请求异常：Unexpected token '<', '<!html> <he...' is not valid JSON"）
+> （处理：定位为线上静态站点把 /api/db-test 当成不存在的路径，返回 404 的 HTML 页面导致 JSON 解析失败。
+> database.html 增加 sp_isLocalHost 环境判定，线上直接提示"需在本地运行后端"；fetch 后校验响应 Content-Type，
+> 非 JSON 时抛出可读提示；catch 中对 Failed to fetch / NetworkError 按本地与线上分别给出中文说明。）
+---
