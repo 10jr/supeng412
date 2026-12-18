@@ -9,8 +9,45 @@
   var sp_apiBase = (window.location.protocol === 'file:') ? 'http://localhost:8412' : window.location.origin;
   var sp_adminApi = sp_apiBase + '/api/admin';
 
-  /* 线上（GitHub Pages）只读演示模式：无后端，改读静态数据快照 */
+  /* 线上（GitHub Pages）演示模式：没有后端，数据取自静态快照，增删改只写入本机浏览器 */
   var sp_isOffline = !((window.location.protocol === 'file:') || /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname));
+
+  /* 线上演示数据：{ news: [], gallery: [], poi: [] }，首次从静态快照加载，之后保存在 localStorage */
+  var sp_offlineStore = null;
+  var sp_offlineKey = 'sp_offline_data';
+
+  function sp_saveOfflineStore() {
+    try {
+      localStorage.setItem(sp_offlineKey, JSON.stringify(sp_offlineStore));
+    } catch (sp_err) {
+      console.error('本地演示数据写入失败：', sp_err);
+    }
+  }
+
+  function sp_loadOfflineStore() {
+    if (sp_offlineStore) {
+      return Promise.resolve(sp_offlineStore);
+    }
+    var sp_saved = null;
+    try {
+      sp_saved = JSON.parse(localStorage.getItem(sp_offlineKey) || 'null');
+    } catch (sp_err) {
+      sp_saved = null;
+    }
+    if (sp_saved && sp_saved.news && sp_saved.gallery && sp_saved.poi) {
+      sp_offlineStore = sp_saved;
+      return Promise.resolve(sp_offlineStore);
+    }
+    return Promise.all(['news', 'gallery', 'poi'].map(function (sp_k) {
+      return fetch('data/sp_' + sp_k + '.json')
+        .then(function (sp_r) { return sp_r.json(); })
+        .then(function (sp_d) { return (sp_d.data && sp_d.data.list) || []; });
+    })).then(function (sp_res) {
+      sp_offlineStore = { news: sp_res[0], gallery: sp_res[1], poi: sp_res[2] };
+      sp_saveOfflineStore();
+      return sp_offlineStore;
+    });
+  }
 
   var sp_token = localStorage.getItem('sp_admin_token') || '';
   var sp_entity = 'news';
@@ -151,28 +188,26 @@
     var sp_body = document.getElementById('sp_tableBody');
     sp_body.innerHTML = '<tr><td colspan="9" class="sp_empty">加载中…</td></tr>';
 
-    /* 线上只读模式：读取静态快照并在前端完成搜索与分页 */
+    /* 线上演示模式：读取本地演示数据（首次来自静态快照），在前端完成搜索与分页 */
     if (sp_isOffline) {
-      fetch('data/sp_' + sp_entity + '.json').then(function (sp_r) { return sp_r.json(); })
-        .then(function (sp_data) {
-          var sp_all = (sp_data.data && sp_data.data.list) || [];
-          if (sp_keyword) {
-            var sp_k = sp_keyword.toLowerCase();
-            sp_all = sp_all.filter(function (sp_row) {
-              return ['title', 'name', 'summary', 'source', 'category', 'description', 'address'].some(function (sp_f) {
-                return String(sp_row[sp_f] || '').toLowerCase().indexOf(sp_k) !== -1;
-              });
+      sp_loadOfflineStore().then(function (sp_store) {
+        var sp_all = sp_store[sp_entity].slice();
+        if (sp_keyword) {
+          var sp_k = sp_keyword.toLowerCase();
+          sp_all = sp_all.filter(function (sp_row) {
+            return ['title', 'name', 'summary', 'source', 'category', 'description', 'address'].some(function (sp_f) {
+              return String(sp_row[sp_f] || '').toLowerCase().indexOf(sp_k) !== -1;
             });
-          }
-          sp_total = sp_all.length;
-          var sp_start = (sp_page - 1) * sp_pageSize;
-          sp_renderTable(sp_all.slice(sp_start, sp_start + sp_pageSize));
-          sp_renderPager();
-        })
-        .catch(function (sp_err) {
-          console.error('静态快照读取失败：', sp_err);
-          sp_body.innerHTML = '<tr><td colspan="9" class="sp_empty">读取静态数据失败：' + sp_err.message + '</td></tr>';
-        });
+          });
+        }
+        sp_total = sp_all.length;
+        var sp_start = (sp_page - 1) * sp_pageSize;
+        sp_renderTable(sp_all.slice(sp_start, sp_start + sp_pageSize));
+        sp_renderPager();
+      }).catch(function (sp_err) {
+        console.error('演示数据读取失败：', sp_err);
+        sp_body.innerHTML = '<tr><td colspan="9" class="sp_empty">读取演示数据失败：' + sp_err.message + '</td></tr>';
+      });
       return;
     }
 
@@ -289,10 +324,6 @@
 
   /* ===== 新增 / 编辑弹窗 ===== */
   window.sp_openModal = function (sp_mode, sp_row) {
-    if (sp_isOffline) {
-      alert('线上为只读演示模式：新增/编辑需在本地运行后端（http://localhost:8412）后操作。');
-      return;
-    }
     sp_editing = (sp_mode === 'edit') ? sp_row : null;
     var sp_cfg = sp_entityCfg[sp_entity];
     document.getElementById('sp_modalTitle').textContent =
@@ -362,6 +393,35 @@
       sp_payload[sp_f.k] = sp_v;
     }
 
+    /* 线上演示模式：直接改写本机浏览器中的演示数据 */
+    if (sp_isOffline) {
+      sp_loadOfflineStore().then(function (sp_store) {
+        var sp_arr = sp_store[sp_entity];
+        if (sp_editing) {
+          sp_payload.id = sp_editing.id;
+          for (var sp_j = 0; sp_j < sp_arr.length; sp_j++) {
+            if (sp_arr[sp_j].id === sp_editing.id) {
+              sp_arr[sp_j] = sp_payload;
+              break;
+            }
+          }
+        } else {
+          var sp_maxId = 0;
+          sp_arr.forEach(function (sp_it) {
+            sp_maxId = Math.max(sp_maxId, Number(sp_it.id) || 0);
+          });
+          sp_payload.id = sp_maxId + 1;
+          sp_arr.unshift(sp_payload);
+        }
+        sp_saveOfflineStore();
+        console.log('演示数据已保存（本机浏览器）：', sp_entity, sp_payload);
+        sp_closeModal();
+        sp_page = 1;
+        sp_loadList();
+      });
+      return;
+    }
+
     var sp_url = sp_adminApi + '/' + sp_entity;
     var sp_method = 'POST';
     if (sp_editing) {
@@ -389,7 +449,17 @@
   /* ===== 删除 ===== */
   function sp_deleteRow(sp_id) {
     if (sp_isOffline) {
-      alert('线上为只读演示模式：删除需在本地运行后端（http://localhost:8412）后操作。');
+      if (!window.confirm('确定要删除这条记录吗？（演示数据保存在本机浏览器，删除后可在浏览器中清除缓存恢复初始快照）')) {
+        return;
+      }
+      sp_loadOfflineStore().then(function (sp_store) {
+        sp_store[sp_entity] = sp_store[sp_entity].filter(function (sp_it) {
+          return sp_it.id !== sp_id;
+        });
+        sp_saveOfflineStore();
+        console.log('演示数据已删除（本机浏览器）：', sp_entity, sp_id);
+        sp_loadList();
+      });
       return;
     }
     if (!window.confirm('确定要删除这条记录吗？删除后不可恢复。')) {
@@ -553,7 +623,7 @@
     var sp_tip = document.createElement('div');
     sp_tip.style.cssText = 'background:#fff7e6;border:1px solid #ffd591;color:#a86b00;font-size:12.5px;'
       + 'padding:9px 12px;border-radius:8px;margin-bottom:12px;line-height:1.7;';
-    sp_tip.textContent = '线上只读演示模式：数据来自静态快照，支持查看 / 搜索 / 分页 / 详情；新增、编辑、删除需在本地运行后端（http://localhost:8412）。';
+    sp_tip.textContent = '演示模式：数据来自静态快照，新增、编辑、删除会保存在本机浏览器（localStorage），不影响服务器数据库；清除浏览器数据后恢复初始快照。';
     sp_view.insertBefore(sp_tip, sp_view.firstChild);
     sp_loadList();
   } else if (sp_token) {
