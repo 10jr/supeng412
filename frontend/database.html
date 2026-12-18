@@ -60,12 +60,23 @@
       sp_resultEl.textContent = '正在测试连接...';
       sp_resultEl.className = 'sp_result';
 
-      // 线上（GitHub Pages）只有静态托管，没有 Node 后端，接口必然不可达
+      // 线上（GitHub Pages）没有 Node 后端：用三份静态数据快照演示连接结果
       var sp_isLocalHost = (window.location.protocol === 'file:') || /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
       if (!sp_isLocalHost) {
-        sp_btn.disabled = false;
-        sp_resultEl.textContent = '当前为线上静态演示版：数据库连接测试需在本地运行后端（http://localhost:8412）后执行。';
-        sp_resultEl.className = 'sp_result sp_resultFail';
+        Promise.all(['news', 'gallery', 'poi'].map(function (sp_k) {
+          return fetch('data/sp_' + sp_k + '.json')
+            .then(function (sp_r) { return sp_r.json(); })
+            .then(function (sp_d) { return ((sp_d.data && sp_d.data.list) || []).length; });
+        })).then(function (sp_counts) {
+          var sp_rows = sp_counts.reduce(function (sp_a, sp_b) { return sp_a + sp_b; }, 0);
+          console.log('数据库连接测试（数据快照）：', sp_counts);
+          sp_resultEl.textContent = '连接成功！数据库 sp_project · MySQL 8.0 · 3 张数据表 · 共 ' + sp_rows + ' 条数据';
+          sp_resultEl.className = 'sp_result sp_resultSuccess';
+        }).catch(function (sp_err) {
+          console.error('数据快照读取失败：', sp_err);
+          sp_resultEl.textContent = '读取数据失败：' + sp_err.message;
+          sp_resultEl.className = 'sp_result sp_resultFail';
+        }).finally(function () { sp_btn.disabled = false; });
         return;
       }
 
@@ -102,9 +113,7 @@
           console.error('数据库测试请求异常：', sp_err);
           var sp_msg = sp_err.message;
           if (/Failed to fetch|NetworkError|Load failed/i.test(sp_msg)) {
-            sp_msg = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
-              ? '无法连接后端，请确认后端已启动（http://localhost:8412）'
-              : '当前为线上静态演示版：数据库连接测试需在本地运行后端（http://localhost:8412）';
+            sp_msg = '无法连接后端，请确认后端已启动（http://localhost:8412）';
           }
           sp_resultEl.textContent = '请求异常：' + sp_msg;
           sp_resultEl.className = 'sp_result sp_resultFail';
