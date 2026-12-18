@@ -1,0 +1,592 @@
+{
+    "code":  0,
+    "msg":  "获取数据库表结构成功",
+    "data":  {
+                 "list":  [
+                              {
+                                  "sp_name":  "sp_news",
+                                  "sp_label":  "科技新闻",
+                                  "sp_comment":  "科技新闻表",
+                                  "sp_total":  10,
+                                  "sp_columns":  [
+                                                     {
+                                                         "sp_field":  "id",
+                                                         "sp_type":  "int unsigned",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "PRI",
+                                                         "sp_default":  null,
+                                                         "sp_comment":  "新闻ID"
+                                                     },
+                                                     {
+                                                         "sp_field":  "title",
+                                                         "sp_type":  "varchar(200)",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "",
+                                                         "sp_default":  null,
+                                                         "sp_comment":  "新闻标题"
+                                                     },
+                                                     {
+                                                         "sp_field":  "summary",
+                                                         "sp_type":  "varchar(500)",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "",
+                                                         "sp_default":  null,
+                                                         "sp_comment":  "新闻摘要"
+                                                     },
+                                                     {
+                                                         "sp_field":  "content",
+                                                         "sp_type":  "text",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "",
+                                                         "sp_default":  null,
+                                                         "sp_comment":  "新闻正文"
+                                                     },
+                                                     {
+                                                         "sp_field":  "source",
+                                                         "sp_type":  "varchar(100)",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "",
+                                                         "sp_default":  null,
+                                                         "sp_comment":  "新闻来源"
+                                                     },
+                                                     {
+                                                         "sp_field":  "publish_time",
+                                                         "sp_type":  "datetime",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "MUL",
+                                                         "sp_default":  null,
+                                                         "sp_comment":  "发布时间"
+                                                     },
+                                                     {
+                                                         "sp_field":  "cover_img",
+                                                         "sp_type":  "varchar(500)",
+                                                         "sp_nullable":  "YES",
+                                                         "sp_key":  "",
+                                                         "sp_default":  null,
+                                                         "sp_comment":  "封面图URL"
+                                                     }
+                                                 ],
+                                  "sp_data":  [
+                                                  {
+                                                      "id":  1,
+                                                      "title":  "苹果发布新一代 M5 芯片：CPU 性能提升 40%，功耗下降 25%",
+                                                      "summary":  "苹果在新品发布会上正式推出 M5 系列芯片，采用第二代 3nm 工艺，CPU 性能较上代提升 40%，同时功耗降低 25%，将率先搭载于新款 MacBook Pro 与 iMac。",
+                                                      "content":  "北京时间 12 月 8 日，苹果公司在线上发布会中正式发布了新一代 M5 系列芯片。该芯片基于台积电第二代 3nm 工艺打造，CPU 部分由 12 核心组成（6 性能核 + 6 能效核），相比 M4 单核性能提升约 40%，多核性能提升 30%。GPU 部分升级为 16 核，支持硬件光追。M5 还内置了新一代 16 核神经网络引擎，AI 算力达到每秒 38 万亿次运算。续航方面，得益于能效核改进与新的电源管理设计，整机功耗较上代下降 25%。新款 M5 将率先搭载于 14 英寸与 16 英寸 MacBook Pro 及 iMac，下月起正式发售。",
+                                                      "source":  "苹果官网",
+                                                      "publish_time":  "2026-12-08T02:30:00.000Z",
+                                                      "cover_img":  ""
+                                                  },
+                                                  {
+                                                      "id":  2,
+                                                      "title":  "OpenAI 正式推出 GPT-6 多模态大模型：支持实时视频理解",
+                                                      "summary":  "OpenAI 发布 GPT-6 大模型，原生支持文本、图像、音频与实时视频理解，推理速度提升 3 倍，在多项基准测试中刷新纪录。",
+                                                      "content":  "OpenAI 于 12 月 7 日宣布推出下一代大模型 GPT-6。该模型在多模态能力上实现重大突破，原生支持文本、图像、音频以及实时视频流的理解与生成。官方称 GPT-6 的推理速度较 GPT-4o 提升 3 倍，上下文窗口扩展至 100 万 tokens。在 MMLU、HumanEval 等学术基准测试中，GPT-6 均取得最高分。此外，模型新增了长视频分析能力，可一次性处理 1 小时以上的视频内容。OpenAI 表示 GPT-6 已通过 API 向 Plus 与企业用户开放，开发者可在平台直接调用。",
+                                                      "source":  "36氪",
+                                                      "publish_time":  "2026-12-07T13:15:00.000Z",
+                                                      "cover_img":  ""
+                                                  },
+                                                  {
+                                                      "id":  3,
+                                                      "title":  "华为 Mate 70 系列销量突破 1000 万台，创系列历史新高",
+                                                      "summary":  "华为官方宣布 Mate 70 系列上市六周全球销量突破 1000 万台，成为该系列有史以来销量最快破千万的机型。",
+                                                      "content":  "华为终端官方 12 月 6 日发布的数据显示，Mate 70 系列自 10 月 22 日开售以来，全球累计销量已突破 1000 万台，仅用时六周，创下 Mate 系列历史最快纪录。其中 Mate 70 Pro 与 Mate 70 Pro+ 占据了约七成销量。分析认为，麒麟 9100 芯片的强劲性能与全新鸿蒙 5.0 系统体验是销量增长的核心驱动力，后置可变光圈镜头与第二代玄武框架也获得用户好评。华为表示将持续提升产能，保障市场供应。",
+                                                      "source":  "第一财经",
+                                                      "publish_time":  "2026-12-06T10:45:00.000Z",
+                                                      "cover_img":  ""
+                                                  },
+                                                  {
+                                                      "id":  4,
+                                                      "title":  "特斯拉向北美用户推送 FSD V13：端到端模型全面升级",
+                                                      "summary":  "特斯拉开始向北美车主推送 FSD V13 版本，采用全新端到端神经网络，城市道路与高速通行能力进一步提升。",
+                                                      "content":  "特斯拉 12 月 5 日起向北美地区 FSD 订阅用户分批推送 V13 版本软件更新。新版本引入了全新的端到端神经网络架构，将感知、预测与规划整合到单一模型中，官方称城市道路接管率降低 40%。在高速场景下，V13 提升了车道变换决策与汇入匝道的流畅度，并优化了雨天与夜间的视觉识别能力。特斯拉表示后续将逐步开放给欧洲与亚太地区用户，中国市场预计将于明年一季度启动测试。",
+                                                      "source":  "雷锋网",
+                                                      "publish_time":  "2026-12-05T01:20:00.000Z",
+                                                      "cover_img":  ""
+                                                  },
+                                                  {
+                                                      "id":  5,
+                                                      "title":  "英伟达发布 RTX 5090 显卡：单精度算力达 100 TFLOPS",
+                                                      "summary":  "英伟达在 GTC 大会上发布旗舰显卡 RTX 5090，采用 Blackwell 架构，单精度浮点算力突破 100 TFLOPS，AI 性能提升 3 倍。",
+                                                      "content":  "英伟达在 12 月 4 日的 GTC 大会上正式发布面向消费级市场的旗舰显卡 GeForce RTX 5090。该卡基于 Blackwell 架构，搭载 32GB GDDR7 显存，显存位宽 512-bit。单精度浮点算力达到 100 TFLOPS，FP8 AI 算力突破 2000 TFLOPS，较上代 RTX 4090 提升约 3 倍。RTX 5090 还支持新一代 DLSS 4 多帧生成技术，可在 4K 分辨率下将游戏帧率提升至 4 倍。官方建议零售价为 1999 美元，将于本月底上市。",
+                                                      "source":  "中关村在线",
+                                                      "publish_time":  "2026-12-04T06:00:00.000Z",
+                                                      "cover_img":  ""
+                                                  },
+                                                  {
+                                                      "id":  6,
+                                                      "title":  "中国科学家实现 1024 量子比特纠缠，刷新世界纪录",
+                                                      "summary":  "中国科学技术大学研究团队成功实现 1024 个超导量子比特的真纠缠，再次刷新量子计算领域世界纪录。",
+                                                      "content":  "由中国科学技术大学潘建伟、朱晓波团队领衔的研究小组 12 月 2 日在国际顶级期刊发表论文，宣布成功实现 1024 个超导量子比特的真纠缠态制备与验证。这一成果将此前的纪录大幅提升，标志着我国在超导量子计算领域继续保持国际领先地位。实验中，研究团队通过高精度的量子调控与纠错技术，有效抑制了比特间的串扰与退相干。专家表示，这一突破为未来实现可容错通用量子计算奠定了重要基础，有望在药物模拟、密码破译等领域发挥关键作用。",
+                                                      "source":  "新华网",
+                                                      "publish_time":  "2026-12-02T08:30:00.000Z",
+                                                      "cover_img":  ""
+                                                  },
+                                                  {
+                                                      "id":  7,
+                                                      "title":  "SpaceX 星舰完成第七次试飞：助推器与飞船同时回收成功",
+                                                      "summary":  "SpaceX 星舰完成第七次综合飞行测试，超重型助推器与飞船均成功返回发射塔架捕获，全流程回收技术取得历史性突破。",
+                                                      "content":  "美东时间 11 月 30 日，SpaceX 在得州星舰基地发射星舰进行第七次综合飞行测试。本次飞行中，超重型助推器 B11 与飞船 S30 均顺利完成点火、分离与受控返回，并由发射塔架的机械臂成功捕获，实现助推器与飞船同时回收。整个飞行持续约 65 分钟，飞船完成了亚轨道飞行并溅落在预定海域。马斯克在社交媒体上表示，这是星舰项目的一个重大里程碑，为未来月球与火星任务铺平了道路。下一次试飞预计将尝试飞船的在轨推进剂加注。",
+                                                      "source":  "澎湃新闻",
+                                                      "publish_time":  "2026-11-30T02:00:00.000Z",
+                                                      "cover_img":  ""
+                                                  },
+                                                  {
+                                                      "id":  8,
+                                                      "title":  "谷歌发布 Gemini 3 大模型：长上下文支持 200 万 tokens",
+                                                      "summary":  "谷歌发布下一代大模型 Gemini 3，原生支持 200 万 tokens 长上下文，多模态理解能力全面增强，面向开发者开放。",
+                                                      "content":  "谷歌 11 月 28 日在开发者大会上发布了下一代旗舰大模型 Gemini 3。新版本原生支持 200 万 tokens 的超长上下文窗口，可一次性处理数百万字的文档或数小时的音视频内容。多模态方面，Gemini 3 增强了对复杂图表、公式与代码的理解能力，数学推理基准成绩提升显著。谷歌同时推出了轻量化版本 Gemini 3 Flash，延迟降低 50%。Gemini 3 已通过 Google AI Studio 与 Vertex AI 向开发者开放，并将深度集成到搜索、Workspace 与安卓系统中。",
+                                                      "source":  "机器之心",
+                                                      "publish_time":  "2026-11-28T03:40:00.000Z",
+                                                      "cover_img":  ""
+                                                  }
+                                              ]
+                              },
+                              {
+                                  "sp_name":  "sp_gallery",
+                                  "sp_label":  "图文内容",
+                                  "sp_comment":  "图文列表表",
+                                  "sp_total":  10,
+                                  "sp_columns":  [
+                                                     {
+                                                         "sp_field":  "id",
+                                                         "sp_type":  "int unsigned",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "PRI",
+                                                         "sp_default":  null,
+                                                         "sp_comment":  "图文ID"
+                                                     },
+                                                     {
+                                                         "sp_field":  "title",
+                                                         "sp_type":  "varchar(200)",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "",
+                                                         "sp_default":  null,
+                                                         "sp_comment":  "标题"
+                                                     },
+                                                     {
+                                                         "sp_field":  "description",
+                                                         "sp_type":  "varchar(500)",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "",
+                                                         "sp_default":  null,
+                                                         "sp_comment":  "描述"
+                                                     },
+                                                     {
+                                                         "sp_field":  "img_url",
+                                                         "sp_type":  "varchar(500)",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "",
+                                                         "sp_default":  null,
+                                                         "sp_comment":  "图片地址"
+                                                     },
+                                                     {
+                                                         "sp_field":  "category",
+                                                         "sp_type":  "varchar(50)",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "MUL",
+                                                         "sp_default":  null,
+                                                         "sp_comment":  "分类"
+                                                     },
+                                                     {
+                                                         "sp_field":  "create_time",
+                                                         "sp_type":  "datetime",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "",
+                                                         "sp_default":  null,
+                                                         "sp_comment":  "创建时间"
+                                                     }
+                                                 ],
+                                  "sp_data":  [
+                                                  {
+                                                      "id":  1,
+                                                      "title":  "未来科技城市",
+                                                      "description":  "夜幕下的未来都市，霓虹灯光与飞行汽车交织，展现科技与城市生活的融合之美。",
+                                                      "img_url":  "https://picsum.photos/seed/tech-city/600/400",
+                                                      "category":  "科技",
+                                                      "create_time":  "2026-12-09T01:00:00.000Z"
+                                                  },
+                                                  {
+                                                      "id":  2,
+                                                      "title":  "雪山日出",
+                                                      "description":  "清晨第一缕阳光洒在雪峰之巅，云海翻涌，宁静而壮阔的自然奇观。",
+                                                      "img_url":  "https://picsum.photos/seed/snow-mountain/600/400",
+                                                      "category":  "自然",
+                                                      "create_time":  "2026-12-08T06:30:00.000Z"
+                                                  },
+                                                  {
+                                                      "id":  3,
+                                                      "title":  "海滨日落",
+                                                      "description":  "金色夕阳缓缓沉入海平面，波光粼粼，沙滩上留下长长的影子。",
+                                                      "img_url":  "https://picsum.photos/seed/beach-sunset/600/400",
+                                                      "category":  "旅行",
+                                                      "create_time":  "2026-12-07T10:20:00.000Z"
+                                                  },
+                                                  {
+                                                      "id":  4,
+                                                      "title":  "城市天际线",
+                                                      "description":  "现代摩天大楼群拔地而起，玻璃幕墙倒映着天空，彰显城市的蓬勃发展。",
+                                                      "img_url":  "https://picsum.photos/seed/city-skyline/600/400",
+                                                      "category":  "建筑",
+                                                      "create_time":  "2026-12-06T03:00:00.000Z"
+                                                  },
+                                                  {
+                                                      "id":  5,
+                                                      "title":  "森林小径",
+                                                      "description":  "阳光透过茂密的树叶洒落在林间小道，空气中弥漫着清新的草木气息。",
+                                                      "img_url":  "https://picsum.photos/seed/forest-path/600/400",
+                                                      "category":  "自然",
+                                                      "create_time":  "2026-12-05T00:15:00.000Z"
+                                                  },
+                                                  {
+                                                      "id":  6,
+                                                      "title":  "美食拼盘",
+                                                      "description":  "精致摆盘的中西美食拼盘，色彩丰富，令人垂涎欲滴的味觉与视觉盛宴。",
+                                                      "img_url":  "https://picsum.photos/seed/food-platter/600/400",
+                                                      "category":  "美食",
+                                                      "create_time":  "2026-12-04T11:45:00.000Z"
+                                                  },
+                                                  {
+                                                      "id":  7,
+                                                      "title":  "萌宠猫咪",
+                                                      "description":  "一只慵懒的橘猫蜷缩在窗边，享受着午后温暖的阳光，治愈感十足。",
+                                                      "img_url":  "https://picsum.photos/seed/cute-cat/600/400",
+                                                      "category":  "动物",
+                                                      "create_time":  "2026-12-03T07:00:00.000Z"
+                                                  },
+                                                  {
+                                                      "id":  8,
+                                                      "title":  "抽象艺术",
+                                                      "description":  "大胆的色块与流动的线条交织，展现现代抽象艺术的独特魅力与张力。",
+                                                      "img_url":  "https://picsum.photos/seed/abstract-art/600/400",
+                                                      "category":  "艺术",
+                                                      "create_time":  "2026-12-02T02:30:00.000Z"
+                                                  }
+                                              ]
+                              },
+                              {
+                                  "sp_name":  "sp_poi",
+                                  "sp_label":  "地点信息",
+                                  "sp_comment":  "地点信息表",
+                                  "sp_total":  10,
+                                  "sp_columns":  [
+                                                     {
+                                                         "sp_field":  "id",
+                                                         "sp_type":  "int unsigned",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "PRI",
+                                                         "sp_default":  null,
+                                                         "sp_comment":  "地点主键"
+                                                     },
+                                                     {
+                                                         "sp_field":  "name",
+                                                         "sp_type":  "varchar(100)",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "",
+                                                         "sp_default":  null,
+                                                         "sp_comment":  "地点名称"
+                                                     },
+                                                     {
+                                                         "sp_field":  "address",
+                                                         "sp_type":  "varchar(200)",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "",
+                                                         "sp_default":  null,
+                                                         "sp_comment":  "详细地址"
+                                                     },
+                                                     {
+                                                         "sp_field":  "category",
+                                                         "sp_type":  "varchar(50)",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "MUL",
+                                                         "sp_default":  null,
+                                                         "sp_comment":  "分类：景点/美食/购物/交通/酒店/教育"
+                                                     },
+                                                     {
+                                                         "sp_field":  "lng",
+                                                         "sp_type":  "decimal(10,6)",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "",
+                                                         "sp_default":  null,
+                                                         "sp_comment":  "经度"
+                                                     },
+                                                     {
+                                                         "sp_field":  "lat",
+                                                         "sp_type":  "decimal(10,6)",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "",
+                                                         "sp_default":  null,
+                                                         "sp_comment":  "纬度"
+                                                     },
+                                                     {
+                                                         "sp_field":  "tel",
+                                                         "sp_type":  "varchar(30)",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "",
+                                                         "sp_default":  "",
+                                                         "sp_comment":  "联系电话"
+                                                     },
+                                                     {
+                                                         "sp_field":  "rating",
+                                                         "sp_type":  "decimal(2,1)",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "",
+                                                         "sp_default":  "0.0",
+                                                         "sp_comment":  "评分"
+                                                     },
+                                                     {
+                                                         "sp_field":  "create_time",
+                                                         "sp_type":  "datetime",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "",
+                                                         "sp_default":  "CURRENT_TIMESTAMP",
+                                                         "sp_comment":  "创建时间"
+                                                     }
+                                                 ],
+                                  "sp_data":  [
+                                                  {
+                                                      "id":  1,
+                                                      "name":  "星海广场",
+                                                      "address":  "大连市沙河口区中山路572号",
+                                                      "category":  "景点",
+                                                      "lng":  "121.587900",
+                                                      "lat":  "38.880700",
+                                                      "tel":  "0411-88880001",
+                                                      "rating":  "4.8",
+                                                      "create_time":  "2026-11-20T01:10:00.000Z"
+                                                  },
+                                                  {
+                                                      "id":  2,
+                                                      "name":  "大连森林动物园",
+                                                      "address":  "大连市西岗区迎春路60号",
+                                                      "category":  "景点",
+                                                      "lng":  "121.639800",
+                                                      "lat":  "38.886300",
+                                                      "tel":  "0411-88880002",
+                                                      "rating":  "4.6",
+                                                      "create_time":  "2026-11-21T02:20:00.000Z"
+                                                  },
+                                                  {
+                                                      "id":  3,
+                                                      "name":  "老虎滩海洋公园",
+                                                      "address":  "大连市中山区滨海中路9号",
+                                                      "category":  "景点",
+                                                      "lng":  "121.681200",
+                                                      "lat":  "38.865700",
+                                                      "tel":  "0411-88880003",
+                                                      "rating":  "4.5",
+                                                      "create_time":  "2026-11-22T03:30:00.000Z"
+                                                  },
+                                                  {
+                                                      "id":  4,
+                                                      "name":  "大连高新万达广场",
+                                                      "address":  "大连市甘井子区黄浦路500号",
+                                                      "category":  "购物",
+                                                      "lng":  "121.525600",
+                                                      "lat":  "38.866900",
+                                                      "tel":  "0411-88880004",
+                                                      "rating":  "4.3",
+                                                      "create_time":  "2026-11-23T04:40:00.000Z"
+                                                  },
+                                                  {
+                                                      "id":  5,
+                                                      "name":  "瑞幸咖啡(泰华大厦店)",
+                                                      "address":  "大连市中山区新开路91号",
+                                                      "category":  "美食",
+                                                      "lng":  "121.616667",
+                                                      "lat":  "38.916929",
+                                                      "tel":  "0411-88880005",
+                                                      "rating":  "4.1",
+                                                      "create_time":  "2026-11-24T05:50:00.000Z"
+                                                  },
+                                                  {
+                                                      "id":  6,
+                                                      "name":  "大福如东海烤鱼",
+                                                      "address":  "大连市中山区人民路35号",
+                                                      "category":  "美食",
+                                                      "lng":  "121.629100",
+                                                      "lat":  "38.921000",
+                                                      "tel":  "0411-88880006",
+                                                      "rating":  "4.4",
+                                                      "create_time":  "2026-11-25T06:00:00.000Z"
+                                                  },
+                                                  {
+                                                      "id":  7,
+                                                      "name":  "大连站",
+                                                      "address":  "大连市中山区长江路259号",
+                                                      "category":  "交通",
+                                                      "lng":  "121.628900",
+                                                      "lat":  "38.924000",
+                                                      "tel":  "0411-88880007",
+                                                      "rating":  "4.2",
+                                                      "create_time":  "2026-11-26T07:10:00.000Z"
+                                                  },
+                                                  {
+                                                      "id":  8,
+                                                      "name":  "大连周水子国际机场",
+                                                      "address":  "大连市甘井子区迎客路100号",
+                                                      "category":  "交通",
+                                                      "lng":  "121.538600",
+                                                      "lat":  "38.965700",
+                                                      "tel":  "0411-88880008",
+                                                      "rating":  "4.5",
+                                                      "create_time":  "2026-11-27T08:20:00.000Z"
+                                                  }
+                                              ]
+                              },
+                              {
+                                  "sp_name":  "sp_user",
+                                  "sp_label":  "用户信息",
+                                  "sp_comment":  "用户信息表",
+                                  "sp_total":  9,
+                                  "sp_columns":  [
+                                                     {
+                                                         "sp_field":  "id",
+                                                         "sp_type":  "int unsigned",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "PRI",
+                                                         "sp_default":  null,
+                                                         "sp_comment":  "用户ID"
+                                                     },
+                                                     {
+                                                         "sp_field":  "username",
+                                                         "sp_type":  "varchar(50)",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "UNI",
+                                                         "sp_default":  null,
+                                                         "sp_comment":  "登录账号"
+                                                     },
+                                                     {
+                                                         "sp_field":  "nickname",
+                                                         "sp_type":  "varchar(50)",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "",
+                                                         "sp_default":  "",
+                                                         "sp_comment":  "昵称"
+                                                     },
+                                                     {
+                                                         "sp_field":  "phone",
+                                                         "sp_type":  "varchar(20)",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "",
+                                                         "sp_default":  "",
+                                                         "sp_comment":  "手机号"
+                                                     },
+                                                     {
+                                                         "sp_field":  "password",
+                                                         "sp_type":  "varchar(100)",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "",
+                                                         "sp_default":  "",
+                                                         "sp_comment":  "登录密码"
+                                                     },
+                                                     {
+                                                         "sp_field":  "avatar",
+                                                         "sp_type":  "varchar(255)",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "",
+                                                         "sp_default":  "",
+                                                         "sp_comment":  "头像地址"
+                                                     },
+                                                     {
+                                                         "sp_field":  "status",
+                                                         "sp_type":  "tinyint",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "",
+                                                         "sp_default":  "1",
+                                                         "sp_comment":  "状态：1正常 0禁用"
+                                                     },
+                                                     {
+                                                         "sp_field":  "create_time",
+                                                         "sp_type":  "datetime",
+                                                         "sp_nullable":  "NO",
+                                                         "sp_key":  "",
+                                                         "sp_default":  "CURRENT_TIMESTAMP",
+                                                         "sp_comment":  "注册时间"
+                                                     }
+                                                 ],
+                                  "sp_data":  [
+                                                  {
+                                                      "id":  1,
+                                                      "username":  "supeng",
+                                                      "nickname":  "苏鹏",
+                                                      "phone":  "13800000001",
+                                                      "password":  "e10adc3949ba59abbe56e057f20f883e",
+                                                      "avatar":  "",
+                                                      "status":  1,
+                                                      "create_time":  "2026-12-01T01:15:00.000Z"
+                                                  },
+                                                  {
+                                                      "id":  2,
+                                                      "username":  "wangfang",
+                                                      "nickname":  "王芳",
+                                                      "phone":  "13800000002",
+                                                      "password":  "e10adc3949ba59abbe56e057f20f883e",
+                                                      "avatar":  "",
+                                                      "status":  1,
+                                                      "create_time":  "2026-12-02T02:20:00.000Z"
+                                                  },
+                                                  {
+                                                      "id":  3,
+                                                      "username":  "lixin",
+                                                      "nickname":  "李鑫",
+                                                      "phone":  "13800000003",
+                                                      "password":  "e10adc3949ba59abbe56e057f20f883e",
+                                                      "avatar":  "",
+                                                      "status":  1,
+                                                      "create_time":  "2026-12-03T03:05:00.000Z"
+                                                  },
+                                                  {
+                                                      "id":  4,
+                                                      "username":  "zhangyu",
+                                                      "nickname":  "张宇",
+                                                      "phone":  "13800000004",
+                                                      "password":  "e10adc3949ba59abbe56e057f20f883e",
+                                                      "avatar":  "",
+                                                      "status":  1,
+                                                      "create_time":  "2026-12-05T06:30:00.000Z"
+                                                  },
+                                                  {
+                                                      "id":  5,
+                                                      "username":  "liuyang",
+                                                      "nickname":  "刘洋",
+                                                      "phone":  "13800000005",
+                                                      "password":  "e10adc3949ba59abbe56e057f20f883e",
+                                                      "avatar":  "",
+                                                      "status":  1,
+                                                      "create_time":  "2026-12-07T08:40:00.000Z"
+                                                  },
+                                                  {
+                                                      "id":  6,
+                                                      "username":  "chenjing",
+                                                      "nickname":  "陈静",
+                                                      "phone":  "13800000006",
+                                                      "password":  "e10adc3949ba59abbe56e057f20f883e",
+                                                      "avatar":  "",
+                                                      "status":  1,
+                                                      "create_time":  "2026-12-09T00:50:00.000Z"
+                                                  },
+                                                  {
+                                                      "id":  7,
+                                                      "username":  "zhaolei",
+                                                      "nickname":  "赵磊",
+                                                      "phone":  "13800000007",
+                                                      "password":  "e10adc3949ba59abbe56e057f20f883e",
+                                                      "avatar":  "",
+                                                      "status":  0,
+                                                      "create_time":  "2026-12-11T11:10:00.000Z"
+                                                  },
+                                                  {
+                                                      "id":  8,
+                                                      "username":  "sunqi",
+                                                      "nickname":  "孙琦",
+                                                      "phone":  "13800000008",
+                                                      "password":  "e10adc3949ba59abbe56e057f20f883e",
+                                                      "avatar":  "",
+                                                      "status":  1,
+                                                      "create_time":  "2026-12-13T13:25:00.000Z"
+                                                  }
+                                              ]
+                              }
+                          ]
+             }
+}

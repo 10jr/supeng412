@@ -524,3 +524,35 @@ GET /api/poi?keyword=咖啡&limit=20
 
 - 说明：后台管理新增/修改/删除地点后，探索页（list.html）与搜索结果页（search.html）会同步变化；线上演示模式下这三个页面优先读取浏览器中的后台演示数据（localStorage: sp_offline_data）。
 - 修改时间：2026-12-18
+
+### 2026-12-18 新增数据库表结构接口 /api/db/tables（前端 db.html 展示）
+
+- 接口路径：/api/db/tables
+- HTTP 方法：GET
+- 请求参数：无
+- 响应格式（节选一张表）：
+
+```json
+{
+  "code": 0,
+  "msg": "获取数据库表结构成功",
+  "data": {
+    "list": [
+      {
+        "sp_name": "sp_user",
+        "sp_label": "用户信息",
+        "sp_comment": "用户信息表",
+        "sp_total": 9,
+        "sp_columns": [
+          { "sp_field": "id", "sp_type": "int unsigned", "sp_nullable": "NO", "sp_key": "PRI", "sp_default": null, "sp_comment": "用户ID" }
+        ],
+        "sp_data": [ { "id": 1, "username": "supeng", "nickname": "苏鹏", "create_time": "2026-12-01T01:15:00.000Z" } ]
+      }
+    ]
+  }
+}
+```
+
+- 说明：字段结构来自 information_schema（字段名/类型/是否可空/键/默认值/注释），sp_data 为每张表前 8 条记录；线上展示读取静态快照 frontend/data/sp_tables.json。
+- 前端页面：frontend/db.html（首页“数据库表结构”入口）。
+- 修改时间：2026-12-18

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<!--
+  姓名：【苏鹏】 | 学号：【24002120412】 | 时间：2026-12-18 | 大模型：DeepSeek-V4.1-Flash
+  功能：数据库表展示页，调用 /api/db/tables 展示四张表的字段结构与测试数据（线上读静态快照）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库表结构 · 三级项目</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0 0 40px;
+      background: #f5f6f8;
+      font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      color: #1f2329;
+    }
+    .sp_db_page { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+    .sp_db_head { padding: 20px 0 12px; }
+    .sp_db_back { color: #2b6cff; text-decoration: none; font-size: 14px; }
+    .sp_db_title { margin: 10px 0 6px; font-size: 22px; }
+    .sp_db_hint { margin: 0; font-size: 13px; color: #646a73; }
+    .sp_db_tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .sp_db_tab {
+      padding: 8px 16px; border-radius: 18px; background: #fff; border: 1px solid #e5e6eb;
+      font-size: 14px; cursor: pointer; color: #4e5969;
+    }
+    .sp_db_tab.sp_active { background: #2b6cff; border-color: #2b6cff; color: #fff; }
+    .sp_db_card { background: #fff; border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.04); }
+    .sp_db_cardHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+    .sp_db_tableName { font-size: 17px; font-weight: 600; color: #1f2329; }
+    .sp_db_tag { font-size: 12px; color: #2b6cff; background: #eef4ff; border-radius: 10px; padding: 2px 8px; }
+    .sp_db_desc { font-size: 13px; color: #86909c; }
+    .sp_db_scroll { overflow-x: auto; }
+    table.sp_db_table { border-collapse: collapse; width: 100%; font-size: 13px; }
+    table.sp_db_table th, table.sp_db_table td {
+      border-bottom: 1px solid #f0f1f3; padding: 8px 10px; text-align: left; white-space: nowrap;
+    }
+    table.sp_db_table th { background: #fafbfc; color: #4e5969; font-weight: 600; }
+    table.sp_db_table td.sp_db_cellText { white-space: normal; min-width: 220px; color: #4e5969; }
+    .sp_db_key { color: #f5317f; font-weight: 600; }
+    .sp_db_null { color: #c9cdd4; }
+    .sp_db_empty { padding: 24px; text-align: center; color: #86909c; font-size: 14px; }
+    .sp_db_state { font-size: 13px; color: #86909c; margin: 8px 0 0; }
+  </style>
+</head>
+<body>
+  <div class="sp_db_page">
+    <div class="sp_db_head">
+      <a class="sp_db_back" href="index.html?v=20261218">‹ 返回首页</a>
+      <h1 class="sp_db_title">数据库表结构与测试数据</h1>
+      <p class="sp_db_hint" id="sp_db_hint">正在读取数据…</p>
+    </div>
+
+    <nav class="sp_db_tabs" id="sp_db_tabs"></nav>
+    <section id="sp_db_body">
+      <div class="sp_db_empty">加载中…</div>
+    </section>
+  </div>
+
+  <script>
+    /* 本机走后端接口，线上（GitHub Pages）读静态快照 */
+    var sp_db_isLocal = (window.location.protocol === 'file:') || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    var sp_db_base = (window.location.protocol === 'file:') ? 'http://localhost:8412' : window.location.origin;
+    var sp_db_tables = [];
+    var sp_db_current = '';
+
+    /* ISO 时间转本地可读格式 */
+    function sp_db_fmt(sp_val) {
+      if (sp_val === null || sp_val === undefined) return '';
+      var sp_str = String(sp_val);
+      if (/^\d{4}-\d{2}-\d{2}T/.test(sp_str)) {
+        var sp_date = new Date(sp_str);
+        if (!isNaN(sp_date.getTime())) {
+          var sp_pad = function (sp_n) { return (sp_n < 10 ? '0' : '') + sp_n; };
+          return sp_date.getFullYear() + '-' + sp_pad(sp_date.getMonth() + 1) + '-' + sp_pad(sp_date.getDate())
+            + ' ' + sp_pad(sp_date.getHours()) + ':' + sp_pad(sp_date.getMinutes()) + ':' + sp_pad(sp_date.getSeconds());
+        }
+      }
+      return sp_str;
+    }
+
+    /* 单元格：长文本截断显示，鼠标悬停看全文 */
+    function sp_db_cell(sp_text) {
+      var sp_td = document.createElement('td');
+      var sp_str = String(sp_text === null || sp_text === undefined ? '' : sp_text);
+      if (sp_str === '') {
+        sp_td.innerHTML = '<span class="sp_db_null">NULL</span>';
+        return sp_td;
+      }
+      sp_td.className = 'sp_db_cellText';
+      sp_td.textContent = sp_str.length > 60 ? sp_str.slice(0, 60) + '…' : sp_str;
+      sp_td.title = sp_str;
+      return sp_td;
+    }
+
+    /* 渲染字段结构表 */
+    function sp_db_renderColumns(sp_table) {
+      var sp_card = document.createElement('div');
+      sp_card.className = 'sp_db_card';
+
+      var sp_head = document.createElement('div');
+      sp_head.className = 'sp_db_cardHead';
+      var sp_name = document.createElement('span');
+      sp_name.className = 'sp_db_tableName';
+      sp_name.textContent = sp_table.sp_name;
+      var sp_tag = document.createElement('span');
+      sp_tag.className = 'sp_db_tag';
+      sp_tag.textContent = sp_table.sp_label;
+      var sp_desc = document.createElement('span');
+      sp_desc.className = 'sp_db_desc';
+      sp_desc.textContent = (sp_table.sp_comment || '') + ' · 共 ' + sp_table.sp_total + ' 条数据 · ' + sp_table.sp_columns.length + ' 个字段';
+      sp_head.appendChild(sp_name);
+      sp_head.appendChild(sp_tag);
+      sp_head.appendChild(sp_desc);
+      sp_card.appendChild(sp_head);
+
+      var sp_wrap = document.createElement('div');
+      sp_wrap.className = 'sp_db_scroll';
+      var sp_tbl = document.createElement('table');
+      sp_tbl.className = 'sp_db_table';
+      var sp_thead = document.createElement('thead');
+      var sp_tr = document.createElement('tr');
+      ['字段名', '类型', '允许空', '键', '默认值', '注释'].forEach(function (sp_t) {
+        var sp_th = document.createElement('th');
+        sp_th.textContent = sp_t;
+        sp_tr.appendChild(sp_th);
+      });
+      sp_thead.appendChild(sp_tr);
+      sp_tbl.appendChild(sp_thead);
+
+      var sp_tbody = document.createElement('tbody');
+      sp_table.sp_columns.forEach(function (sp_c) {
+        var sp_row = document.createElement('tr');
+        var sp_v = [sp_c.sp_field, sp_c.sp_type, sp_c.sp_nullable, sp_c.sp_key,
+          sp_c.sp_default === null ? 'NULL' : sp_c.sp_default, sp_c.sp_comment];
+        sp_v.forEach(function (sp_text, sp_i) {
+          var sp_td = document.createElement('td');
+          sp_td.textContent = sp_text === null || sp_text === undefined || sp_text === '' ? '-' : sp_text;
+          if (sp_i === 3 && sp_c.sp_key) sp_td.className = 'sp_db_key';
+          sp_row.appendChild(sp_td);
+        });
+        sp_tbody.appendChild(sp_row);
+      });
+      sp_tbl.appendChild(sp_tbody);
+      sp_wrap.appendChild(sp_tbl);
+      sp_card.appendChild(sp_wrap);
+      return sp_card;
+    }
+
+    /* 渲染数据预览表（最多 8 条） */
+    function sp_db_renderData(sp_table) {
+      var sp_card = document.createElement('div');
+      sp_card.className = 'sp_db_card';
+      var sp_head = document.createElement('div');
+      sp_head.className = 'sp_db_cardHead';
+      var sp_name = document.createElement('span');
+      sp_name.className = 'sp_db_tableName';
+      sp_name.textContent = 'SELECT * FROM ' + sp_table.sp_name;
+      var sp_desc = document.createElement('span');
+      sp_desc.className = 'sp_db_desc';
+      sp_desc.textContent = '数据预览（前 ' + sp_table.sp_data.length + ' 条 / 共 ' + sp_table.sp_total + ' 条）';
+      sp_head.appendChild(sp_name);
+      sp_head.appendChild(sp_desc);
+      sp_card.appendChild(sp_head);
+
+      if (!sp_table.sp_data.length) {
+        var sp_empty = document.createElement('div');
+        sp_empty.className = 'sp_db_empty';
+        sp_empty.textContent = '暂无数据';
+        sp_card.appendChild(sp_empty);
+        return sp_card;
+      }
+
+      var sp_cols = Object.keys(sp_table.sp_data[0]);
+      var sp_wrap = document.createElement('div');
+      sp_wrap.className = 'sp_db_scroll';
+      var sp_tbl = document.createElement('table');
+      sp_tbl.className = 'sp_db_table';
+      var sp_thead = document.createElement('thead');
+      var sp_tr = document.createElement('tr');
+      sp_cols.forEach(function (sp_c) {
+        var sp_th = document.createElement('th');
+        sp_th.textContent = sp_c;
+        sp_tr.appendChild(sp_th);
+      });
+      sp_thead.appendChild(sp_tr);
+      sp_tbl.appendChild(sp_thead);
+
+      var sp_tbody = document.createElement('tbody');
+      sp_table.sp_data.forEach(function (sp_rowData) {
+        var sp_row = document.createElement('tr');
+        sp_cols.forEach(function (sp_c) {
+          sp_row.appendChild(sp_db_cell(sp_db_fmt(sp_rowData[sp_c])));
+        });
+        sp_tbody.appendChild(sp_row);
+      });
+      sp_tbl.appendChild(sp_tbody);
+      sp_wrap.appendChild(sp_tbl);
+      sp_card.appendChild(sp_wrap);
+      return sp_card;
+    }
+
+    /* 切换选项卡 */
+    function sp_db_select(sp_name) {
+      sp_db_current = sp_name;
+      var sp_tabs = document.getElementById('sp_db_tabs').querySelectorAll('.sp_db_tab');
+      for (var sp_i = 0; sp_i < sp_tabs.length; sp_i++) {
+        var sp_el = sp_tabs[sp_i];
+        sp_el.className = 'sp_db_tab' + (sp_el.getAttribute('data-name') === sp_name ? ' sp_active' : '');
+      }
+      var sp_table = null;
+      sp_db_tables.forEach(function (sp_t) {
+        if (sp_t.sp_name === sp_name) sp_table = sp_t;
+      });
+      var sp_body = document.getElementById('sp_db_body');
+      sp_body.innerHTML = '';
+      if (!sp_table) return;
+      sp_body.appendChild(sp_db_renderColumns(sp_table));
+      sp_body.appendChild(sp_db_renderData(sp_table));
+    }
+
+    /* 渲染选项卡 */
+    function sp_db_renderTabs() {
+      var sp_box = document.getElementById('sp_db_tabs');
+      sp_box.innerHTML = '';
+      sp_db_tables.forEach(function (sp_t) {
+        var sp_el = document.createElement('span');
+        sp_el.className = 'sp_db_tab';
+        sp_el.setAttribute('data-name', sp_t.sp_name);
+        sp_el.textContent = sp_t.sp_name + '（' + sp_t.sp_label + '）';
+        sp_el.onclick = function () { sp_db_select(sp_t.sp_name); };
+        sp_box.appendChild(sp_el);
+      });
+      if (sp_db_tables.length) sp_db_select(sp_db_tables[0].sp_name);
+    }
+
+    /* 读取数据 */
+    function sp_db_load() {
+      var sp_url = sp_db_isLocal ? (sp_db_base + '/api/db/tables') : 'data/sp_tables.json';
+      var sp_hint = document.getElementById('sp_db_hint');
+      fetch(sp_url)
+        .then(function (sp_r) { return sp_r.json(); })
+        .then(function (sp_res) {
+          console.log('数据库表结构返回：', sp_res);
+          if (!sp_res || sp_res.code !== 0) {
+            throw new Error((sp_res && sp_res.msg) || '接口返回失败');
+          }
+          sp_db_tables = (sp_res.data && sp_res.data.list) || [];
+          sp_hint.textContent = (sp_db_isLocal ? '数据来自后端接口 /api/db/tables' : '数据来自静态快照 data/sp_tables.json')
+            + ' · 本机数据库：sp_project（MySQL）';
+          sp_db_renderTabs();
+        })
+        .catch(function (sp_err) {
+          console.error('数据库表结构读取失败：', sp_err);
+          sp_hint.textContent = '读取失败：' + sp_err.message;
+          document.getElementById('sp_db_body').innerHTML =
+            '<div class="sp_db_empty">读取失败：' + sp_err.message
+            + '<br>本机请先启动后端（http://localhost:8412）</div>';
+        });
+    }
+
+    sp_db_load();
+  </script>
+</body>
+</html>

@@ -102,6 +102,44 @@ sp_router.get('/poi', async function (sp_req, sp_res) {
   }
 });
 
+// 数据库表结构总览：返回四张表的字段结构与前 8 条数据，供 db.html 展示
+sp_router.get('/db/tables', async function (sp_req, sp_res) {
+  const sp_tables = [
+    { sp_name: 'sp_news', sp_label: '科技新闻' },
+    { sp_name: 'sp_gallery', sp_label: '图文内容' },
+    { sp_name: 'sp_poi', sp_label: '地点信息' },
+    { sp_name: 'sp_user', sp_label: '用户信息' }
+  ];
+  try {
+    const sp_out = [];
+    for (const sp_t of sp_tables) {
+      const [[sp_meta]] = await sp_pool.query(
+        'SELECT TABLE_COMMENT AS sp_comment FROM information_schema.tables '
+        + 'WHERE table_schema = DATABASE() AND table_name = ?', [sp_t.sp_name]);
+      const [sp_cols] = await sp_pool.query(
+        'SELECT COLUMN_NAME AS sp_field, COLUMN_TYPE AS sp_type, IS_NULLABLE AS sp_nullable, '
+        + 'COLUMN_KEY AS sp_key, COLUMN_DEFAULT AS sp_default, COLUMN_COMMENT AS sp_comment '
+        + 'FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = ? '
+        + 'ORDER BY ORDINAL_POSITION', [sp_t.sp_name]);
+      const [sp_data] = await sp_pool.query('SELECT * FROM `' + sp_t.sp_name + '` ORDER BY id ASC LIMIT 8');
+      const [[sp_cnt]] = await sp_pool.query('SELECT COUNT(*) AS sp_total FROM `' + sp_t.sp_name + '`');
+      sp_out.push({
+        sp_name: sp_t.sp_name,
+        sp_label: sp_t.sp_label,
+        sp_comment: sp_meta ? sp_meta.sp_comment : '',
+        sp_total: Number(sp_cnt.sp_total),
+        sp_columns: sp_cols,
+        sp_data: sp_data
+      });
+    }
+    console.log('[db/tables] 返回 ' + sp_out.length + ' 张表的结构');
+    return sp_res.json(sp_ok({ list: sp_out }, '获取数据库表结构成功'));
+  } catch (sp_err) {
+    console.error('[db/tables] 异常：', sp_err);
+    return sp_res.json(sp_fail('获取数据库表结构失败：' + sp_err.message, 5));
+  }
+});
+
 // 高德 POI 关键字搜索（后端代理）：Key 从 .env 读取，不下发到前端
 sp_router.get('/amap/search', async function (sp_req, sp_res) {
   const sp_keywords = (sp_req.query.keywords || '').trim();

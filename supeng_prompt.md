@@ -390,3 +390,14 @@
 > 含 CREATE DATABASE、DROP/CREATE TABLE 与全部测试数据 INSERT，追加到 backend/sp_database.md；
 > 在临时库 sp_verify 中执行验证通过：news 10 / gallery 10 / poi 10 / user 9，验证后已删除临时库。）
 ---
+
+---
+时间：2026-12-18
+大模型名称：DeepSeek-V4.1-Flash
+提示词全文：
+> 数据库表帮我做一下放在网页
+> （处理：后端新增 GET /api/db/tables，返回四张表的字段结构与前 8 条数据；
+> 新建 frontend/db.html：顶部四个选项卡切换 sp_news / sp_gallery / sp_poi / sp_user，
+> 每张表展示字段结构表 + 数据预览表，本机读接口、线上读 data/sp_tables.json 快照；
+> 首页"更多入口"增加"数据库表结构"链接。）
+---
